@@ -17,6 +17,7 @@
   --hover: #eff2f5;
   --add: #dafbe1;
   --primary: #1f883d;
+  --draft: #59636e;
 }
 
 .dark {
@@ -33,6 +34,7 @@
   --hover: #212830;
   --add: rgb(46 160 67 / 0.15);
   --primary: #238636;
+  --draft: #656c76;
 }
 
 @theme inline {
@@ -48,6 +50,7 @@
   --color-done: var(--done);
   --color-hover: var(--hover);
   --color-add: var(--add);
+  --color-draft: var(--draft);
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
     Arial, sans-serif;

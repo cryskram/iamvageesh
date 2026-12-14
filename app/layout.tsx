@@ -102,8 +102,9 @@ export default function RootLayout({
         <header className="border-rule bg-paper-2/95 sticky top-0 z-30 border-b backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
             <a href="#" className="flex min-w-0 items-center gap-2 text-[15px]">
-              <span className="text-ink-2">cryskram</span>
-              <span className="text-ink-2">/</span>
+              <span className="text-ink-2 hidden min-[360px]:inline">
+                cryskram /
+              </span>
               <span className="truncate font-semibold">vageesh.in</span>
               <span className="border-rule text-ink-2 hidden rounded-full border px-2 text-xs sm:inline">
                 Public

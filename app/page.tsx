@@ -55,8 +55,8 @@ export default function Home() {
     <>
       <header className="px-5 pt-14 pb-12 sm:px-8 md:pt-16 md:pb-14">
         <p className="text-ink-2 font-mono text-sm">README.md</p>
-        <h1 className="semi-wide mt-6 text-[clamp(2.8rem,9vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.03em]">
-          Vageesh G N
+        <h1 className="semi-wide mt-6 text-[clamp(2.3rem,9vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.015em]">
+          Vageesh G&nbsp;N
         </h1>
         <p className="mt-6 max-w-[34ch] text-xl leading-snug md:text-2xl">
           I build backend services, and the platforms other engineers ship them
@@ -65,7 +65,7 @@ export default function Home() {
         <p className="text-ink-2 mt-8 font-mono text-sm">
           <span className="text-accent">HEAD -&gt; main</span>, {log.length}{" "}
           commits since {since}.{" "}
-          <a href="#log" className={`${link} text-ink`}>
+          <a href="#log" className={link}>
             Read the log
           </a>
         </p>
@@ -126,7 +126,7 @@ export default function Home() {
         <div className="box">
           <div className="border-rule bg-paper-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-t-md border-b px-5 py-3">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
-              <span className="bg-ink-2 rounded-full px-3 py-1 font-medium text-white">
+              <span className="bg-draft rounded-full px-3 py-1 font-medium text-white">
                 Draft
               </span>
               <span className="text-ink-2">
@@ -144,8 +144,10 @@ export default function Home() {
             </a>
           </div>
           <div className="px-5 py-6">
-            <p className="semi-wide max-w-[26ch] text-[clamp(1.4rem,3.2vw,2.2rem)] leading-tight font-semibold tracking-tight">
-              git push, and it&apos;s live at https://&lt;app&gt;.vageesh.in
+            <p className="semi-wide max-w-[26ch] text-[clamp(1.4rem,3.2vw,2.2rem)] leading-tight font-semibold">
+              git push, and it&apos;s live at https://
+              <wbr />
+              &lt;app&gt;.vageesh.in
             </p>
             <div className="mt-8">
               <OrbitRoute />
