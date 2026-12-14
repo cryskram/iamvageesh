@@ -2,21 +2,24 @@
 
 @variant dark (&:where(.dark, .dark *));
 
-/* Drafting set: one ink, one paper. Selection is shown by inverting, never by hue. */
+/* Whiteprint (light) and blueprint (dark, the default): one line colour on one paper colour.
+   Selection is shown by inverting, never by a second hue. */
 :root {
-  --paper: #e9ecea;
-  --ink: #15191b;
-  --ink-2: #545c60;
-  --rule: #aeb5b3;
-  --grid: rgb(21 25 27 / 0.045);
+  --paper: #f2f5fa;
+  --ink: #1c3f78;
+  --ink-2: #5872a0;
+  --rule: rgb(28 63 120 / 0.32);
+  --grid-minor: rgb(28 63 120 / 0.06);
+  --grid-major: rgb(28 63 120 / 0.13);
 }
 
 .dark {
-  --paper: #171b1d;
-  --ink: #dfe4e1;
-  --ink-2: #8d979a;
-  --rule: #3d4548;
-  --grid: rgb(223 228 225 / 0.04);
+  --paper: #13396a;
+  --ink: #eaf2ff;
+  --ink-2: #a8bfe2;
+  --rule: rgb(234 242 255 / 0.3);
+  --grid-minor: rgb(234 242 255 / 0.055);
+  --grid-major: rgb(234 242 255 / 0.12);
 }
 
 @theme inline {
@@ -38,9 +41,15 @@ html.dark {
 body {
   background-color: var(--paper);
   background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    60px 60px,
+    60px 60px,
+    12px 12px,
+    12px 12px;
   color: var(--ink);
 }
 
@@ -103,5 +112,31 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(10 12 13 / 0.45);
+  background: rgb(8 24 48 / 0.55);
+}
+
+/* Registration marks at the corners of the sheet. */
+.reg {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.reg::before,
+.reg::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+.reg::before {
+  left: 6px;
+  top: 0;
+  width: 1px;
+  height: 14px;
+}
+.reg::after {
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 1px;
 }

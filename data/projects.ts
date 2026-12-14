@@ -19,15 +19,6 @@ export const projects: Project[] = [
     live: "https://commitfm.vercel.app",
   },
   {
-    id: "phoenix",
-    name: "Phoenix",
-    tier: "selected",
-    summary:
-      "An internal staging platform: every developer deploys a full copy of the product with one command.",
-    tools: ["Go", "Ansible", "Docker", "Traefik", "Kafka", "Linux"],
-    note: "Private, built at work. Play with it above.",
-  },
-  {
     id: "orbit",
     name: "Orbit",
     tier: "vision",

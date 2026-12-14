@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Azeret_Mono } from "next/font/google";
 import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
+import CursorReadout from "@/components/CursorReadout";
 import ThemeToggle, { themeScript } from "@/components/ThemeToggle";
 import { SITE_URL, links } from "@/data/site";
 
@@ -100,12 +101,25 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <div className="border-ink mx-auto min-h-screen max-w-6xl sm:border-x">
+        <div className="border-ink relative mx-auto min-h-screen max-w-6xl sm:border-x">
+          {[
+            "-top-[7px] -left-[7px]",
+            "-top-[7px] -right-[7px]",
+            "-bottom-[7px] -left-[7px]",
+            "-bottom-[7px] -right-[7px]",
+          ].map((c) => (
+            <span
+              key={c}
+              aria-hidden="true"
+              className={`reg hidden sm:block ${c}`}
+            />
+          ))}
           <header className="border-ink bg-paper/90 sticky top-0 z-30 flex items-center justify-between border-b px-5 py-3 backdrop-blur sm:px-8">
             <a href="#" className="semi-wide font-semibold">
               vageesh.in
             </a>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
+              <CursorReadout />
               <CommandPalette />
               <ThemeToggle />
             </div>

@@ -1,4 +1,4 @@
-import DeploySim from "@/components/DeploySim";
+import Measure from "@/components/Measure";
 import OrbitRoute from "@/components/OrbitRoute";
 import Stack from "@/components/Stack";
 import Toc from "@/components/Toc";
@@ -34,7 +34,7 @@ function Section({
           id={`${id}-title`}
           className="semi-wide flex items-baseline gap-3 text-2xl font-semibold md:text-3xl"
         >
-          <span className="text-ink-2 font-mono text-sm font-normal">
+          <span className="border-ink inline-flex h-8 w-8 shrink-0 translate-y-[-2px] items-center justify-center self-center rounded-full border font-mono text-sm font-normal">
             {n + 1}
           </span>
           {sections[n].title}
@@ -57,9 +57,11 @@ export default function Home() {
 
       <div className="min-w-0">
         <header className="px-5 pt-14 pb-12 sm:px-8 md:pt-20 md:pb-16">
-          <h1 className="wide text-[clamp(2.6rem,9.2vw,7rem)] leading-[0.9] font-semibold tracking-[-0.035em]">
-            Vageesh G N
-          </h1>
+          <Measure>
+            <h1 className="wide text-[clamp(2.6rem,9.2vw,7rem)] leading-[0.9] font-semibold tracking-[-0.035em]">
+              Vageesh G N
+            </h1>
+          </Measure>
           <p className="mt-6 max-w-[34ch] text-2xl leading-snug md:mt-8 md:text-[1.7rem]">
             I build backend services, and the platforms other engineers ship
             them through.
@@ -67,7 +69,7 @@ export default function Home() {
           <dl className="border-ink mt-10 grid max-w-3xl grid-cols-2 border-t text-sm sm:grid-cols-4">
             {[
               ["Author", "Vageesh G N"],
-              ["Status", "Open to backend and platform roles"],
+              ["Now building", "Orbit"],
               ["Based in", "Bengaluru, India"],
               ["Mostly writes", "Go"],
             ].map(([k, v]) => (
@@ -122,27 +124,8 @@ export default function Home() {
         </Section>
 
         <Section
-          id="phoenix"
-          aside="The staging platform I built at TapInvest: one command gives a developer a full copy of the product to test against. This is its deploy path. The real thing is private, so every name here is made up."
-        >
-          <DeploySim />
-          <ul className="mt-8 grid gap-x-10 gap-y-3 text-[15px] md:grid-cols-2">
-            {[
-              "A Go CLI with the VM-side scripts compiled in, so the tool and the server can never disagree about versions.",
-              "Every VM is built by Ansible: users, Docker, the router, data services, disk limits.",
-              "Builds run on a dedicated machine reached over an SSH key that can run exactly one command.",
-              "Access is per stack and fails closed: if the roster doesn't name you, the deploy doesn't happen.",
-            ].map((t) => (
-              <li key={t} className={dash}>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section
           id="orbit"
-          aside="Phoenix showed me what a team needs from a deploy. Orbit is the open-source version for one person: turn a single VM into a personal cloud."
+          aside="Where all of this is heading: an open-source platform that turns a single VM into a personal cloud."
         >
           <p className="wide max-w-[24ch] text-[clamp(1.5rem,3.4vw,2.4rem)] leading-tight font-semibold tracking-tight">
             git push, and it&apos;s live at https://&lt;app&gt;.vageesh.in
@@ -242,8 +225,8 @@ export default function Home() {
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
             <div>
               <p className="max-w-[44ch] text-lg">
-                Hiring for backend or platform work, or want to talk about
-                deploys? Email is the fastest way to reach me.
+                Want to talk about Go, deploys or Nix? Email is the fastest way
+                to reach me.
               </p>
               <a
                 href={`mailto:${EMAIL}`}

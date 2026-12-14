@@ -15,7 +15,6 @@ export const links = [
 
 export const sections = [
   { id: "about", title: "About" },
-  { id: "phoenix", title: "Phoenix" },
   { id: "orbit", title: "What's next" },
   { id: "work", title: "Work" },
   { id: "stack", title: "Stack" },
@@ -31,7 +30,7 @@ export const jobs: Job[] = [
     when: "Jul 2026 – now",
     points: [
       "Go services behind investments, payments and portfolio management, and the integrations with external financial systems.",
-      "Built Phoenix, the team's staging platform: one command gives a developer a full copy of the product to test against.",
+      "Internal deploy tooling: a Go CLI and Ansible-built VMs that give each developer a full staging copy of the product.",
     ],
     tools: ["Go", "Kafka", "Docker", "Ansible", "Linux"],
   },

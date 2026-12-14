@@ -114,12 +114,7 @@ export default function Work() {
                         Live site
                       </a>
                     )}
-                    {p.id === "phoenix" && (
-                      <a href="#phoenix" className={link}>
-                        Try the deploy
-                      </a>
-                    )}
-                    {!p.repo && !p.live && p.id !== "phoenix" && (
+                    {!p.repo && !p.live && (
                       <span className="text-ink-2">Source is private</span>
                     )}
                   </p>

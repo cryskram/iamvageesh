@@ -5,7 +5,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const ink = "#15191b";
+  const ink = "#eaf2ff";
   return new ImageResponse(
     <div
       style={{
@@ -15,7 +15,7 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 64,
-        background: "#e9ecea",
+        background: "#13396a",
         color: ink,
         border: `12px solid ${ink}`,
       }}
@@ -36,9 +36,9 @@ export default function OpengraphImage() {
           paddingLeft: 20,
         }}
       >
-        <div>$ phoenix deploy s3 api</div>
-        <div>build : cache hit 3f9a1c0e</div>
-        <div>done : api is live on s3</div>
+        <div>$ git push orbit main</div>
+        <div>route : notes.vageesh.in → container</div>
+        <div>done : https://notes.vageesh.in</div>
       </div>
     </div>,
     size,

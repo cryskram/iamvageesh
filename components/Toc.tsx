@@ -12,19 +12,30 @@ export default function Toc() {
       .filter((e): e is HTMLElement => !!e);
     if (els.length !== sections.length)
       console.error("Toc: a section id has no element on the page");
-    const io = new IntersectionObserver(
-      (entries) => {
-        const top = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-          )[0];
-        if (top) setActive(top.target.id);
-      },
-      { rootMargin: "-20% 0px -70% 0px" },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    // Active = last section whose top has passed 30% of the viewport; at the bottom, the last one,
+    // since short final sections never reach that line.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const atBottom =
+        innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const passed = els.filter(
+        (e) => e.getBoundingClientRect().top <= innerHeight * 0.3,
+      );
+      const current = atBottom ? els.at(-1) : passed.at(-1);
+      setActive(current?.id ?? sections[0].id);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
