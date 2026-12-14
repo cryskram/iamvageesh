@@ -39,7 +39,7 @@ export default function CommandPalette() {
         run: () => open(l.href),
       })),
       {
-        label: "Switch blueprint / whiteprint",
+        label: "Switch light / dark",
         hint: "theme",
         run: toggleTheme,
       },

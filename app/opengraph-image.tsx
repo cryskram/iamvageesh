@@ -5,7 +5,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const ink = "#eaf2ff";
+  const ink = "#16181b";
+  const green = "#2c7a4b";
   return new ImageResponse(
     <div
       style={{
@@ -15,9 +16,8 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 64,
-        background: "#13396a",
+        background: "#f7f7f5",
         color: ink,
-        border: `12px solid ${ink}`,
       }}
     >
       <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: -4 }}>
@@ -32,13 +32,15 @@ export default function OpengraphImage() {
           flexDirection: "column",
           fontSize: 26,
           fontFamily: "monospace",
-          borderLeft: `4px solid ${ink}`,
-          paddingLeft: 20,
+          color: "#686f77",
         }}
       >
-        <div>$ git push orbit main</div>
-        <div>route : notes.vageesh.in → container</div>
-        <div>done : https://notes.vageesh.in</div>
+        <div style={{ display: "flex" }}>
+          <span style={{ color: green }}>*&nbsp;</span>(HEAD -&gt; main)
+          feat(commitfm): turn a year of commits into a record
+        </div>
+        <div>|\&nbsp;&nbsp;feat(work): join TapInvest</div>
+        <div>* &nbsp;feat(orbit): start a self-hosted personal cloud</div>
       </div>
     </div>,
     size,

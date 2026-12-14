@@ -13,44 +13,12 @@ export const links = [
   },
 ];
 
-// Each section is a room on the floor plan (data/plan.ts holds the geometry).
 export const sections = [
-  {
-    id: "about",
-    title: "About",
-    room: "Study",
-    caption: "Who I am, in a few paragraphs.",
-  },
-  {
-    id: "orbit",
-    title: "What's next",
-    room: "Drafting room",
-    caption: "Orbit is on the table, half drawn.",
-  },
-  {
-    id: "work",
-    title: "Work",
-    room: "Workshop",
-    caption: "CommitFM on the bench, and everything else I've built.",
-  },
-  {
-    id: "stack",
-    title: "Stack",
-    room: "Plant room",
-    caption: "Every tool, and what it powers.",
-  },
-  {
-    id: "experience",
-    title: "Experience",
-    room: "Archive",
-    caption: "Where I've worked and studied.",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-    room: "Entrance",
-    caption: "Come in, or leave a note.",
-  },
+  { id: "about", title: "About" },
+  { id: "log", title: "Log" },
+  { id: "orbit", title: "Orbit" },
+  { id: "stack", title: "Stack" },
+  { id: "contact", title: "Contact" },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];

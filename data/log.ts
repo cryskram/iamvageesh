@@ -1,0 +1,182 @@
+// The career as `git log --graph`, newest first. SHAs are each repo's real first commit,
+// fetched once on 2026-12-15; dates are when the work started. Jobs and private work have no SHA.
+export type Lane = 0 | 1 | 2;
+
+export interface Commit {
+  id: string;
+  lane: Lane;
+  date: string;
+  subject: string;
+  refs?: string[];
+  sha?: string;
+  repo?: string;
+  project?: string; // id in data/projects.ts, for summary, tools and links
+  job?: string; // id in data/site.ts jobs
+  added?: string[];
+  open?: boolean;
+  kind?: "merge" | "head";
+}
+
+export const LANES = ["main", "work", "projects"] as const;
+
+export const log: Commit[] = [
+  {
+    id: "site",
+    lane: 0,
+    date: "Dec 2026",
+    subject: "docs: rebuild vageesh.in as the log you are reading",
+    refs: ["HEAD -> main"],
+    kind: "head",
+    added: [
+      "Every line here traces to a resume, a README or a commit.",
+      "Next.js, no analytics, no cookies.",
+    ],
+  },
+  {
+    id: "orbit",
+    lane: 2,
+    date: "Dec 2026",
+    subject: "feat(orbit): start a self-hosted personal cloud",
+    refs: ["orbit", "draft"],
+    sha: "e4e071d",
+    repo: "cryskram/orbit",
+    project: "orbit",
+  },
+  {
+    id: "commitfm",
+    lane: 2,
+    date: "Dec 2026",
+    subject: "feat(commitfm): turn a year of commits into a record",
+    refs: ["tag: now-playing"],
+    sha: "c15126c",
+    repo: "cryskram/commitfm",
+    project: "commitfm",
+    open: true,
+  },
+  {
+    id: "bastionzero",
+    lane: 2,
+    date: "Nov 2026",
+    subject:
+      "chore(lab): learn Terraform, Ansible and Kubernetes on a small Go service",
+    sha: "c732886",
+    repo: "cryskram/bastionzero",
+    project: "bastionzero",
+  },
+  {
+    id: "veridb",
+    lane: 2,
+    date: "Oct 2026",
+    subject: "feat(veridb): give AI agents a database they can't misuse",
+    sha: "979cd8f",
+    repo: "cryskram/veridb",
+    project: "veridb",
+  },
+  {
+    id: "kiln-nix",
+    lane: 2,
+    date: "Sep 2026",
+    subject: "chore(nix): make my workstation reproducible",
+    sha: "d3ade72",
+    repo: "cryskram/kiln-nix",
+    project: "kiln-nix",
+  },
+  {
+    id: "relith",
+    lane: 2,
+    date: "Jul 2026",
+    subject: "feat(relith): one code index for every AI tool",
+    sha: "1c32514",
+    repo: "cryskram/relith",
+    project: "relith",
+  },
+  {
+    id: "tapinvest",
+    lane: 1,
+    date: "Jul 2026",
+    subject: "feat(work): join TapInvest as a backend engineering intern",
+    refs: ["tapinvest"],
+    job: "tapinvest",
+  },
+  {
+    id: "samsung-merge",
+    lane: 0,
+    date: "Jul 2026",
+    subject: "Merge branch 'samsung-rnd'",
+    kind: "merge",
+    added: ["Internship complete."],
+  },
+  {
+    id: "echoself",
+    lane: 2,
+    date: "Jan 2026",
+    subject: "feat(echoself): serve image and audio models behind FastAPI",
+    sha: "4ef3be0",
+    repo: "cryskram/echoself",
+    project: "echoself",
+  },
+  {
+    id: "circulet",
+    lane: 2,
+    date: "Jan 2026",
+    subject: "feat(circulet): a marketplace for campus hand-me-downs",
+    sha: "50505df",
+    repo: "cryskram/circulet",
+    project: "circulet",
+  },
+  {
+    id: "samsung",
+    lane: 1,
+    date: "Jan 2026",
+    subject: "feat(work): research intern at Samsung R&D Institute Bangalore",
+    job: "samsung",
+  },
+  {
+    id: "ieeecs",
+    lane: 2,
+    date: "Jun 2025",
+    subject: "feat(ieee): build the chapter's website",
+    sha: "a71262e",
+    repo: "BMSCE-IEEE-CS/bmsceieeecs",
+    project: "ieeecs",
+  },
+  {
+    id: "campuswave",
+    lane: 2,
+    date: "Feb 2024",
+    subject: "feat(campuswave): events and announcements for 1,000+ students",
+    project: "campuswave",
+  },
+  {
+    id: "bmsce",
+    lane: 0,
+    date: "Aug 2023",
+    subject: "feat: start a B.E. in AI and ML at BMSCE, Bengaluru",
+    added: ["CGPA 9.09 / 10, graduating 2027."],
+  },
+  {
+    id: "discogen",
+    lane: 0,
+    date: "Aug 2021",
+    subject: "feat: publish DiscoGen, a Discord bot generator, to npm",
+    sha: "dce3e08",
+    repo: "Discogen/discogen",
+    project: "discogen",
+  },
+  {
+    id: "bilobe",
+    lane: 0,
+    date: "Jun 2021",
+    subject: "Initial commit: write a toy programming language",
+    sha: "26bf775",
+    repo: "cryskram/bilobe",
+    project: "bilobe",
+  },
+];
+
+/** Branch spans on the side lanes, as row indices: `tip` is the newest row, `base` the row it forked from main. */
+export const branches = [
+  { lane: 1 as Lane, tip: "tapinvest", base: "tapinvest", merged: false },
+  { lane: 1 as Lane, tip: "samsung-merge", base: "samsung", merged: true },
+  { lane: 2 as Lane, tip: "orbit", base: "campuswave", merged: false },
+];

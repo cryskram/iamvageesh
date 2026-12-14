@@ -1,18 +1,15 @@
-import Measure from "@/components/Measure";
+import Log from "@/components/Log";
 import OrbitRoute from "@/components/OrbitRoute";
 import Stack from "@/components/Stack";
-import FloorPlan from "@/components/FloorPlan";
-import KeyPlan, { MiniPlan } from "@/components/KeyPlan";
-import Work from "@/components/Work";
+import { log } from "@/data/log";
 import { roadmap } from "@/data/orbit";
-import { EMAIL, RESUME, education, jobs, links, sections } from "@/data/site";
+import { EMAIL, RESUME, links, sections } from "@/data/site";
 import { assertStackIsBacked } from "@/data/stack";
 
 assertStackIsBacked();
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const link = "underline underline-offset-4 hover:no-underline";
-const dash = "relative pl-4 before:absolute before:left-0 before:content-['–']";
 
 function Section({
   id,
@@ -23,26 +20,26 @@ function Section({
   aside?: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const n = sections.findIndex((s) => s.id === id);
+  const title = sections.find((s) => s.id === id)!.title;
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="border-ink scroll-mt-14 border-t px-5 py-14 sm:px-8 md:py-20"
+      className="border-rule scroll-mt-14 border-t px-5 py-14 sm:px-8 md:py-20"
     >
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <div className="flex items-end gap-5">
-          <MiniPlan active={id} />
-          <div>
-            <p className="text-ink-2 text-sm">{sections[n].room}</p>
-            <h2
-              id={`${id}-title`}
-              className="wide text-3xl leading-none font-semibold tracking-tight md:text-4xl"
-            >
-              {sections[n].title}
-            </h2>
-          </div>
-        </div>
+      <div className="mb-10 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
+        <h2
+          id={`${id}-title`}
+          className="semi-wide text-3xl leading-none font-semibold tracking-tight md:text-4xl"
+        >
+          <span
+            aria-hidden="true"
+            className="text-ink-2 mr-3 font-mono font-normal"
+          >
+            ##
+          </span>
+          {title}
+        </h2>
         {aside && <div className="text-ink-2 max-w-[50ch]">{aside}</div>}
       </div>
       {children}
@@ -50,27 +47,28 @@ function Section({
   );
 }
 
-const roadmapMark = { done: "bg-ink", now: "bg-ink/40", next: "" };
+const box = { done: "[x]", now: "[~]", next: "[ ]" };
+const since = log[log.length - 1].date.split(" ")[1];
 
 export default function Home() {
   return (
     <>
-      <KeyPlan />
-      <header className="px-5 pt-14 pb-14 sm:px-8 md:pt-20 md:pb-20">
-        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-          <Measure>
-            <h1 className="wide text-[clamp(2.6rem,9.2vw,7rem)] leading-[0.9] font-semibold tracking-[-0.035em]">
-              Vageesh G N
-            </h1>
-          </Measure>
-          <p className="max-w-[28ch] text-xl leading-snug md:pb-6 md:text-2xl">
-            I build backend services, and the platforms other engineers ship
-            them through.
-          </p>
-        </div>
-        <div className="mt-10 md:mt-12">
-          <FloorPlan />
-        </div>
+      <header className="px-5 pt-16 pb-16 sm:px-8 md:pt-24 md:pb-24">
+        <p className="text-ink-2 font-mono text-sm">README.md</p>
+        <h1 className="semi-wide mt-6 text-[clamp(2.8rem,9vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.03em]">
+          Vageesh G N
+        </h1>
+        <p className="mt-6 max-w-[34ch] text-xl leading-snug md:text-2xl">
+          I build backend services, and the platforms other engineers ship them
+          through.
+        </p>
+        <p className="text-ink-2 mt-10 font-mono text-sm">
+          <span className="text-accent">HEAD -&gt; main</span>, {log.length}{" "}
+          commits since {since}.{" "}
+          <a href="#log" className={`${link} text-ink`}>
+            Read the log
+          </a>
+        </p>
       </header>
 
       <Section id="about">
@@ -92,7 +90,7 @@ export default function Home() {
               things exactly as they were, and READMEs short enough to finish.
             </p>
           </div>
-          <ul className="border-ink self-start border-t text-[15px]">
+          <dl className="border-ink self-start border-t text-[15px]">
             {[
               ["Currently", "Backend at TapInvest"],
               ["Building", "CommitFM and Orbit"],
@@ -102,78 +100,81 @@ export default function Home() {
                 "Cartoons, and more sleep than this site suggests",
               ],
             ].map(([k, v]) => (
-              <li
+              <div
                 key={k}
                 className="border-rule grid grid-cols-[7.5rem_1fr] gap-3 border-b py-2.5"
               >
-                <span className="text-ink-2">{k}</span>
-                <span>{v}</span>
-              </li>
+                <dt className="text-ink-2">{k}</dt>
+                <dd>{v}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
+      </Section>
+
+      <Section
+        id="log"
+        aside="Jobs branch off main, projects run on their own lane. Open a commit to see what it added."
+      >
+        <Log />
       </Section>
 
       <Section
         id="orbit"
         aside="Where all of this is heading: an open-source platform that turns a single VM into a personal cloud."
       >
-        <p className="wide max-w-[24ch] text-[clamp(1.5rem,3.4vw,2.4rem)] leading-tight font-semibold tracking-tight">
-          git push, and it&apos;s live at https://&lt;app&gt;.vageesh.in
-        </p>
-        <div className="mt-8">
-          <OrbitRoute />
-        </div>
-        <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_14rem]">
-          <ol className="grid gap-x-8 sm:grid-cols-2">
-            {roadmap.map((m) => (
-              <li
-                key={m.id}
-                className="border-rule flex items-baseline gap-3 border-b py-2"
-              >
-                <span
-                  aria-hidden="true"
-                  className={`border-ink inline-block h-2.5 w-2.5 shrink-0 translate-y-[1px] border ${roadmapMark[m.status]}`}
-                />
-                <span className="font-mono text-xs">{m.id}</span>
-                <span className={m.status === "next" ? "text-ink-2" : ""}>
-                  {m.title}
-                </span>
-                <span className="sr-only">
-                  {
-                    { done: "done", now: "in progress", next: "planned" }[
-                      m.status
-                    ]
-                  }
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className="text-ink-2 space-y-3 text-sm">
-            <p>
-              Go for the CLI and agent, Docker to run apps, Traefik to route
-              them, Cloudflare Tunnel for ingress, Terraform for the VM.
-            </p>
-            <p className="flex items-center gap-2">
-              <span className="bg-ink inline-block h-2.5 w-2.5" /> done
-              <span className="border-ink bg-ink/40 ml-2 inline-block h-2.5 w-2.5 border" />{" "}
-              now
-              <span className="border-ink ml-2 inline-block h-2.5 w-2.5 border" />{" "}
-              next
+        <div className="border-ink border">
+          <div className="border-rule flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b px-5 py-4">
+            <p className="font-medium">
+              <span className="border-ink-2 text-ink-2 mr-3 border px-1.5 py-0.5 font-mono text-xs">
+                draft
+              </span>
+              orbit into main
             </p>
             <a
               href="https://github.com/cryskram/orbit"
               {...ext}
-              className={`${link} text-ink`}
+              className={`${link} text-sm`}
             >
               Follow along on GitHub
             </a>
           </div>
+          <div className="px-5 py-6">
+            <p className="semi-wide max-w-[26ch] text-[clamp(1.4rem,3.2vw,2.2rem)] leading-tight font-semibold tracking-tight">
+              git push, and it&apos;s live at https://&lt;app&gt;.vageesh.in
+            </p>
+            <div className="mt-8">
+              <OrbitRoute />
+            </div>
+          </div>
+          <div className="border-rule grid gap-8 border-t px-5 py-6 md:grid-cols-[minmax(0,1fr)_15rem]">
+            <ul className="grid gap-x-8 text-sm sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-5">
+              {roadmap.map((m) => (
+                <li key={m.id} className="border-rule flex gap-3 border-b py-2">
+                  <span
+                    aria-hidden="true"
+                    className={`font-mono ${m.status === "done" ? "text-accent" : "text-ink-2"}`}
+                  >
+                    {box[m.status]}
+                  </span>
+                  <span className={m.status === "next" ? "text-ink-2" : ""}>
+                    {m.title}
+                    {m.status === "now" && (
+                      <span className="text-ink-2"> (in progress)</span>
+                    )}
+                  </span>
+                  <span className="sr-only">
+                    {{ done: ", done", now: "", next: ", planned" }[m.status]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-ink-2 text-sm">
+              Go for the CLI and agent, Docker to run apps, Traefik to route
+              them, Cloudflare Tunnel for ingress, Terraform for the VM.
+            </p>
+          </div>
         </div>
-      </Section>
-
-      <Section id="work">
-        <Work />
       </Section>
 
       <Section
@@ -183,62 +184,42 @@ export default function Home() {
         <Stack />
       </Section>
 
-      <Section id="experience">
-        <ol className="border-ink border-t">
-          {[...jobs, { ...education, id: "bmsce", points: [] as string[] }].map(
-            (e) => (
-              <li
-                key={e.id}
-                className="border-ink grid gap-x-8 gap-y-2 border-b py-6 md:grid-cols-[10rem_1fr]"
-              >
-                <p className="text-ink-2 font-mono text-sm">{e.when}</p>
-                <div>
-                  <h3 className="semi-wide text-lg font-semibold">{e.org}</h3>
-                  <p className="text-ink-2">{e.role}</p>
-                  {e.points.length > 0 && (
-                    <ul className="mt-3 max-w-[66ch] space-y-1.5">
-                      {e.points.map((p) => (
-                        <li key={p} className={dash}>
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ),
-          )}
-        </ol>
-      </Section>
-
       <Section id="contact">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
-          <div>
-            <p className="max-w-[44ch] text-lg">
-              Want to talk about Go, deploys or Nix? Email is the fastest way to
-              reach me.
-            </p>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="border-ink hover:bg-ink hover:text-paper mt-5 inline-block border-b-2 text-[clamp(1.1rem,3vw,1.9rem)] font-semibold break-all"
-            >
-              {EMAIL}
-            </a>
-          </div>
-          <ul className="space-y-2 self-end">
-            {[...links, { label: "Resume", handle: "PDF", href: RESUME }].map(
-              (l) => (
-                <li
-                  key={l.label}
-                  className="border-rule flex justify-between gap-6 border-b pb-2"
-                >
-                  <span className="text-ink-2">{l.label}</span>
-                  <a href={l.href} {...ext} className={link}>
-                    {l.handle}
-                  </a>
-                </li>
-              ),
-            )}
+        <p className="max-w-[44ch] text-lg">
+          Want to talk about Go, deploys or Nix? Email is the fastest way to
+          reach me.
+        </p>
+        <a
+          href={`mailto:${EMAIL}`}
+          className="border-ink hover:bg-ink hover:text-paper mt-5 inline-block border-b-2 text-[clamp(1.1rem,3vw,1.9rem)] font-semibold break-all"
+        >
+          {EMAIL}
+        </a>
+        <div className="mt-12 font-mono text-sm">
+          <p className="text-ink-2">$ git remote -v</p>
+          <ul className="mt-2 space-y-1">
+            {[
+              ...links.map((l) => ({
+                label: l.label.toLowerCase(),
+                href: l.href,
+                text: l.href.replace(/^https:\/\/(www\.)?/, ""),
+              })),
+              {
+                label: "resume",
+                href: RESUME,
+                text: "vageesh.in/files/Resume.pdf",
+              },
+            ].map((r) => (
+              <li
+                key={r.label}
+                className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3"
+              >
+                <span className="text-ink-2">{r.label}</span>
+                <a href={r.href} {...ext} className={`${link} truncate`}>
+                  {r.text}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <p className="text-ink-2 mt-16 text-xs">

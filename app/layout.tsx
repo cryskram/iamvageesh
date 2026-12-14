@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Archivo, Azeret_Mono } from "next/font/google";
 import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
-import CursorReadout from "@/components/CursorReadout";
 import ThemeToggle, { themeScript } from "@/components/ThemeToggle";
 import { SITE_URL, links } from "@/data/site";
 
@@ -101,25 +100,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <div className="border-ink relative mx-auto min-h-screen max-w-6xl sm:border-x">
-          {[
-            "-top-[7px] -left-[7px]",
-            "-top-[7px] -right-[7px]",
-            "-bottom-[7px] -left-[7px]",
-            "-bottom-[7px] -right-[7px]",
-          ].map((c) => (
-            <span
-              key={c}
-              aria-hidden="true"
-              className={`reg hidden sm:block ${c}`}
-            />
-          ))}
-          <header className="border-ink bg-paper/90 sticky top-0 z-30 flex items-center justify-between border-b px-5 py-3 backdrop-blur sm:px-8">
+        <div className="relative mx-auto min-h-screen max-w-5xl">
+          <header className="border-rule bg-paper/90 sticky top-0 z-30 flex items-center justify-between border-b px-5 py-3 backdrop-blur sm:px-8">
             <a href="#" className="semi-wide font-semibold">
               vageesh.in
             </a>
             <div className="flex items-center gap-3">
-              <CursorReadout />
               <CommandPalette />
               <ThemeToggle />
             </div>
@@ -127,22 +113,11 @@ export default function RootLayout({
 
           <main id="main">{children}</main>
 
-          {/* Title block, as in the corner of a drawing sheet. */}
-          <footer className="border-ink grid grid-cols-2 border-t text-sm md:grid-cols-4">
-            {[
-              ["Drawn by", "Vageesh G N"],
-              ["Location", "Bengaluru, India"],
-              ["Revision", rev],
-              ["Built", drawn],
-            ].map(([k, v], i) => (
-              <div
-                key={k}
-                className={`px-5 py-3 sm:px-8 ${i % 2 ? "border-l" : ""} ${i >= 2 ? "border-t md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""} border-ink`}
-              >
-                <p className="text-ink-2 text-xs">{k}</p>
-                <p className={k === "Revision" ? "font-mono" : ""}>{v}</p>
-              </div>
-            ))}
+          <footer className="border-rule text-ink-2 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t px-5 py-6 font-mono text-xs sm:px-8">
+            <span>Vageesh G N, Bengaluru</span>
+            <span>
+              rev {rev}, built {drawn}
+            </span>
           </footer>
         </div>
       </body>

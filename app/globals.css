@@ -2,24 +2,21 @@
 
 @variant dark (&:where(.dark, .dark *));
 
-/* Whiteprint (light) and blueprint (dark, the default): one line colour on one paper colour.
-   Selection is shown by inverting, never by a second hue. */
+/* Paper, ink and one muted green kept for HEAD and added lines, as in a diff. */
 :root {
-  --paper: #f2f5fa;
-  --ink: #1c3f78;
-  --ink-2: #5872a0;
-  --rule: rgb(28 63 120 / 0.32);
-  --grid-minor: rgb(28 63 120 / 0.06);
-  --grid-major: rgb(28 63 120 / 0.13);
+  --paper: #f7f7f5;
+  --ink: #16181b;
+  --ink-2: #686f77;
+  --rule: #dcdfe2;
+  --accent: #2c7a4b;
 }
 
 .dark {
-  --paper: #13396a;
-  --ink: #eaf2ff;
-  --ink-2: #a8bfe2;
-  --rule: rgb(234 242 255 / 0.3);
-  --grid-minor: rgb(234 242 255 / 0.055);
-  --grid-major: rgb(234 242 255 / 0.12);
+  --paper: #16191d;
+  --ink: #e5e8eb;
+  --ink-2: #8f979f;
+  --rule: #2c3238;
+  --accent: #7cc196;
 }
 
 @theme inline {
@@ -27,6 +24,7 @@
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-rule: var(--rule);
+  --color-accent: var(--accent);
   --font-sans: var(--font-archivo);
   --font-mono: var(--font-azeret);
 }
@@ -40,16 +38,6 @@ html.dark {
 
 body {
   background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
-  background-size:
-    60px 60px,
-    60px 60px,
-    12px 12px,
-    12px 12px;
   color: var(--ink);
 }
 
@@ -58,9 +46,11 @@ body {
   color: var(--paper);
 }
 
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
 }
 
 .wide {
@@ -68,27 +58,6 @@ body {
 }
 .semi-wide {
   font-variation-settings: "wdth" 112;
-}
-
-/* Hidden/future work is drawn dashed, as on a real drawing. */
-.line-built {
-  border-style: solid;
-}
-.line-planned {
-  border-style: dashed;
-}
-
-@keyframes draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-.draw-in {
-  transform-origin: left;
-  animation: draw 900ms cubic-bezier(0.6, 0, 0.2, 1) both;
 }
 
 @keyframes hop {
@@ -102,7 +71,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .draw-in,
   .hop-in {
     animation: none;
   }
@@ -112,31 +80,5 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(8 24 48 / 0.55);
-}
-
-/* Registration marks at the corners of the sheet. */
-.reg {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-}
-.reg::before,
-.reg::after {
-  content: "";
-  position: absolute;
-  background: var(--ink);
-}
-.reg::before {
-  left: 6px;
-  top: 0;
-  width: 1px;
-  height: 14px;
-}
-.reg::after {
-  top: 6px;
-  left: 0;
-  width: 14px;
-  height: 1px;
+  background: rgb(10 12 14 / 0.45);
 }

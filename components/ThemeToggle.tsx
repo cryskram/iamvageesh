@@ -9,8 +9,8 @@ export function toggleTheme() {
   }
 }
 
-// Blueprint (dark) unless the visitor chose whiteprint. Runs before paint (inlined in <head>) so the page never flashes the wrong theme.
-export const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light")document.documentElement.classList.add("dark")}catch(e){}`;
+// Stored choice, else the system setting. Runs before paint (inlined in <head>) so the page never flashes the wrong theme.
+export const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function ThemeToggle() {
   // Label comes from CSS, so the server and client render the same markup.
@@ -18,10 +18,10 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       className="border-ink hover:bg-ink hover:text-paper border px-2.5 py-1 text-sm"
-      aria-label="Switch between blueprint and whiteprint"
+      aria-label="Switch between light and dark"
     >
-      <span className="dark:hidden">Blueprint</span>
-      <span className="hidden dark:inline">Whiteprint</span>
+      <span className="dark:hidden">Dark</span>
+      <span className="hidden dark:inline">Light</span>
     </button>
   );
 }
