@@ -14,8 +14,8 @@ export const links = [
 ];
 
 export const sections = [
-  { id: "about", title: "About" },
   { id: "log", title: "Log" },
+  { id: "about", title: "About" },
   { id: "orbit", title: "Orbit" },
   { id: "stack", title: "Stack" },
   { id: "contact", title: "Contact" },

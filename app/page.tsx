@@ -53,7 +53,7 @@ const since = log[log.length - 1].date.split(" ")[1];
 export default function Home() {
   return (
     <>
-      <header className="px-5 pt-16 pb-16 sm:px-8 md:pt-24 md:pb-24">
+      <header className="px-5 pt-14 pb-12 sm:px-8 md:pt-16 md:pb-14">
         <p className="text-ink-2 font-mono text-sm">README.md</p>
         <h1 className="semi-wide mt-6 text-[clamp(2.8rem,9vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.03em]">
           Vageesh G N
@@ -62,7 +62,7 @@ export default function Home() {
           I build backend services, and the platforms other engineers ship them
           through.
         </p>
-        <p className="text-ink-2 mt-10 font-mono text-sm">
+        <p className="text-ink-2 mt-8 font-mono text-sm">
           <span className="text-accent">HEAD -&gt; main</span>, {log.length}{" "}
           commits since {since}.{" "}
           <a href="#log" className={`${link} text-ink`}>
@@ -70,6 +70,13 @@ export default function Home() {
           </a>
         </p>
       </header>
+
+      <Section
+        id="log"
+        aside="Jobs branch off main, projects run on their own lane. Open a commit to see what it added."
+      >
+        <Log />
+      </Section>
 
       <Section id="about">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
@@ -110,13 +117,6 @@ export default function Home() {
             ))}
           </dl>
         </div>
-      </Section>
-
-      <Section
-        id="log"
-        aside="Jobs branch off main, projects run on their own lane. Open a commit to see what it added."
-      >
-        <Log />
       </Section>
 
       <Section

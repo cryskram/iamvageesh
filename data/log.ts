@@ -1,4 +1,4 @@
-// The career as `git log --graph`, newest first. SHAs are each repo's real first commit,
+// The career as `git log --graph`, newest first. Subjects are mine; SHAs and `first` are each repo's real first commit,
 // fetched once on 2026-12-15; dates are when the work started. Jobs and private work have no SHA.
 export type Lane = 0 | 1 | 2;
 
@@ -9,6 +9,7 @@ export interface Commit {
   subject: string;
   refs?: string[];
   sha?: string;
+  first?: string; // the repo's real first commit message, shown with its SHA
   repo?: string;
   project?: string; // id in data/projects.ts, for summary, tools and links
   job?: string; // id in data/site.ts jobs
@@ -28,7 +29,7 @@ export const log: Commit[] = [
     refs: ["HEAD -> main"],
     kind: "head",
     added: [
-      "Every line here traces to a resume, a README or a commit.",
+      "Subjects are mine. Each SHA links to that repo's real first commit.",
       "Next.js, no analytics, no cookies.",
     ],
   },
@@ -39,6 +40,7 @@ export const log: Commit[] = [
     subject: "feat(orbit): start a self-hosted personal cloud",
     refs: ["orbit", "draft"],
     sha: "e4e071d",
+    first: "chore: initialize repository foundation",
     repo: "cryskram/orbit",
     project: "orbit",
   },
@@ -49,6 +51,7 @@ export const log: Commit[] = [
     subject: "feat(commitfm): turn a year of commits into a record",
     refs: ["tag: now-playing"],
     sha: "c15126c",
+    first: "chore: begin of project",
     repo: "cryskram/commitfm",
     project: "commitfm",
     open: true,
@@ -60,6 +63,7 @@ export const log: Commit[] = [
     subject:
       "chore(lab): learn Terraform, Ansible and Kubernetes on a small Go service",
     sha: "c732886",
+    first: "chore: initialize bastionzero",
     repo: "cryskram/bastionzero",
     project: "bastionzero",
   },
@@ -69,6 +73,7 @@ export const log: Commit[] = [
     date: "Oct 2026",
     subject: "feat(veridb): give AI agents a database they can't misuse",
     sha: "979cd8f",
+    first: "feat: policy-controlled PostgreSQL MCP server with audit viewer",
     repo: "cryskram/veridb",
     project: "veridb",
   },
@@ -78,6 +83,7 @@ export const log: Commit[] = [
     date: "Sep 2026",
     subject: "chore(nix): make my workstation reproducible",
     sha: "d3ade72",
+    first: "chore: establish nix foundation",
     repo: "cryskram/kiln-nix",
     project: "kiln-nix",
   },
@@ -87,6 +93,7 @@ export const log: Commit[] = [
     date: "Jul 2026",
     subject: "feat(relith): one code index for every AI tool",
     sha: "1c32514",
+    first: "docs: add initial architecture idea",
     repo: "cryskram/relith",
     project: "relith",
   },
@@ -112,6 +119,7 @@ export const log: Commit[] = [
     date: "Jan 2026",
     subject: "feat(echoself): serve image and audio models behind FastAPI",
     sha: "4ef3be0",
+    first: "begin: new project",
     repo: "cryskram/echoself",
     project: "echoself",
   },
@@ -121,6 +129,7 @@ export const log: Commit[] = [
     date: "Jan 2026",
     subject: "feat(circulet): a marketplace for campus hand-me-downs",
     sha: "50505df",
+    first: "begin: start of project circulet",
     repo: "cryskram/circulet",
     project: "circulet",
   },
@@ -137,6 +146,7 @@ export const log: Commit[] = [
     date: "Jun 2025",
     subject: "feat(ieee): build the chapter's website",
     sha: "a71262e",
+    first: "Initial commit from Create Next App",
     repo: "BMSCE-IEEE-CS/bmsceieeecs",
     project: "ieeecs",
   },
@@ -160,6 +170,7 @@ export const log: Commit[] = [
     date: "Aug 2021",
     subject: "feat: publish DiscoGen, a Discord bot generator, to npm",
     sha: "dce3e08",
+    first: "Initial commit",
     repo: "Discogen/discogen",
     project: "discogen",
   },
@@ -167,8 +178,9 @@ export const log: Commit[] = [
     id: "bilobe",
     lane: 0,
     date: "Jun 2021",
-    subject: "Initial commit: write a toy programming language",
+    subject: "feat: write a toy programming language",
     sha: "26bf775",
+    first: "Init Commit",
     repo: "cryskram/bilobe",
     project: "bilobe",
   },

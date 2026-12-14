@@ -36,11 +36,15 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex" }}>
-          <span style={{ color: green }}>*&nbsp;</span>(HEAD -&gt; main)
-          feat(commitfm): turn a year of commits into a record
+          <span style={{ color: green }}>* (HEAD -&gt; main)</span>
+          <span>&nbsp;docs: rebuild vageesh.in as the log you are reading</span>
         </div>
-        <div>|\&nbsp;&nbsp;feat(work): join TapInvest</div>
-        <div>* &nbsp;feat(orbit): start a self-hosted personal cloud</div>
+        <div style={{ display: "flex" }}>
+          * feat(orbit): start a self-hosted personal cloud
+        </div>
+        <div style={{ display: "flex" }}>
+          * feat(commitfm): turn a year of commits into a record
+        </div>
       </div>
     </div>,
     size,

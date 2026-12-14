@@ -122,6 +122,19 @@ function Body({ c }: { c: Commit }) {
           ))}
         </ul>
       )}
+      {c.sha && c.repo && (
+        <p className="text-ink-2 mt-3 font-mono text-xs">
+          started at{" "}
+          <a
+            href={`https://github.com/${c.repo}/commit/${c.sha}`}
+            {...ext}
+            className="text-ink underline underline-offset-4 hover:no-underline"
+          >
+            {c.sha}
+          </a>{" "}
+          &quot;{c.first}&quot;
+        </p>
+      )}
       {tools.length > 0 && (
         <p className="text-ink-2 mt-3 font-mono text-xs">
           uses: {tools.join(", ")}
@@ -285,19 +298,6 @@ export default function Log() {
                     )}
                   </span>
                   <span className="text-ink-2 flex items-start gap-3 font-mono text-xs leading-6">
-                    {c.sha && c.repo ? (
-                      <a
-                        href={`https://github.com/${c.repo}/commit/${c.sha}`}
-                        {...ext}
-                        onClick={(e) => e.stopPropagation()}
-                        className="hidden hover:underline sm:inline"
-                        aria-label={`First commit ${c.sha} on GitHub`}
-                      >
-                        {c.sha}
-                      </a>
-                    ) : (
-                      <span className="hidden sm:inline">·······</span>
-                    )}
                     <span
                       aria-hidden="true"
                       className="transition-transform group-open:rotate-90"
