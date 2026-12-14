@@ -82,8 +82,19 @@ body {
   animation: draw 900ms cubic-bezier(0.6, 0, 0.2, 1) both;
 }
 
+@keyframes hop {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+.hop-in {
+  animation: hop 260ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .draw-in {
+  .draw-in,
+  .hop-in {
     animation: none;
   }
   html {

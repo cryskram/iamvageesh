@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { EMAIL, RESUME, links } from "@/data/site";
+import { EMAIL, RESUME, links, sections } from "@/data/site";
 import { toggleTheme } from "./ThemeToggle";
 
 type Action = { label: string; hint: string; run: () => void };
@@ -19,11 +19,11 @@ export default function CommandPalette() {
 
   const actions: Action[] = useMemo(
     () => [
-      { label: "Pipeline", hint: "jump", run: () => go("pipeline") },
-      { label: "Work", hint: "jump", run: () => go("work") },
-      { label: "Experience", hint: "jump", run: () => go("experience") },
-      { label: "Stack", hint: "jump", run: () => go("stack") },
-      { label: "Contact", hint: "jump", run: () => go("contact") },
+      ...sections.map((sec) => ({
+        label: sec.title,
+        hint: "jump",
+        run: () => go(sec.id),
+      })),
       {
         label: "Copy email address",
         hint: EMAIL,

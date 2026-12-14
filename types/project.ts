@@ -1,20 +1,20 @@
-export type Area = "Infrastructure" | "Backend" | "Web";
-
 export interface Project {
+  id: string;
   name: string;
-  area: Area;
+  tier: "headline" | "selected" | "small" | "vision";
   summary: string;
   details?: string[];
-  stack: string[];
+  tools: string[];
   repo?: string;
   live?: string;
-  inProgress?: boolean;
+  note?: string;
 }
 
-export interface ArchivedProject {
-  name: string;
-  summary: string;
-  stack: string;
-  repo?: string;
-  live?: string;
+export interface Job {
+  id: string;
+  org: string;
+  role: string;
+  when: string;
+  points: string[];
+  tools: string[];
 }

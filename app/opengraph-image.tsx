@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Vageesh G N, backend and infrastructure engineer";
+export const alt = "Vageesh G N, backend and platform engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,25 +24,21 @@ export default function OpengraphImage() {
         Vageesh G N
       </div>
       <div style={{ display: "flex", fontSize: 40, maxWidth: 900 }}>
-        Backend services in Go, and the infrastructure that ships and runs them.
+        Backend services, and the platforms other engineers ship them through.
       </div>
-      <div style={{ display: "flex", gap: 24, fontSize: 28 }}>
-        {[
-          "test",
-          "build",
-          "verify",
-          "provision",
-          "configure",
-          "deploy",
-          "promote",
-        ].map((s) => (
-          <div
-            key={s}
-            style={{ border: `3px solid ${ink}`, padding: "6px 14px" }}
-          >
-            {s}
-          </div>
-        ))}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          fontSize: 26,
+          fontFamily: "monospace",
+          borderLeft: `4px solid ${ink}`,
+          paddingLeft: 20,
+        }}
+      >
+        <div>$ phoenix deploy s3 api</div>
+        <div>build : cache hit 3f9a1c0e</div>
+        <div>done : api is live on s3</div>
       </div>
     </div>,
     size,

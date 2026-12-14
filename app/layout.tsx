@@ -13,12 +13,12 @@ const archivo = Archivo({
 const azeret = Azeret_Mono({ subsets: ["latin"], variable: "--font-azeret" });
 
 const description =
-  "Backend and infrastructure engineer in Bengaluru. Go services, Terraform, Ansible, Kubernetes and Nix.";
+  "Backend and platform engineer in Bengaluru. Go services, deploy platforms, Terraform, Ansible and Nix.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vageesh G N, backend and infrastructure engineer",
+    default: "Vageesh G N, backend and platform engineer",
     template: "%s | Vageesh G N",
   },
   description,
@@ -35,7 +35,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Vageesh G N",
     description,
-    creator: "@gn_vageesh",
   },
   verification: { google: "w5AEpKTK4j7WT2iTr-uW4B__Q29_Vxk27xneiA4XahY" },
   keywords: [
@@ -56,7 +55,7 @@ const jsonLd = {
   "@type": "Person",
   name: "Vageesh G N",
   url: SITE_URL,
-  jobTitle: "Backend and infrastructure engineer",
+  jobTitle: "Backend and platform engineer",
   sameAs: links.map((l) => l.href),
   knowsAbout: [
     "Go",

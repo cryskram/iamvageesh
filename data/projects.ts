@@ -1,141 +1,148 @@
-import type { ArchivedProject, Project } from "@/types/project";
+import type { Project } from "@/types/project";
 
 const gh = (repo: string) => `https://github.com/cryskram/${repo}`;
 
 export const projects: Project[] = [
   {
-    name: "bastionZero",
-    area: "Infrastructure",
+    id: "commitfm",
+    name: "CommitFM",
+    tier: "headline",
     summary:
-      "A DevOps lab: one small Go service taken from commit to production with Terraform, Ansible and Kubernetes.",
+      "Turns a year on GitHub into a vinyl record you can play, scratch and share.",
     details: [
-      "opsbeacon, a Go uptime monitor backed by SQLite, is the workload.",
-      "Terraform modules for the network, a locked remote state backend and the app stack (SQS with a dead-letter queue, Secrets Manager, SSM, IAM), aimed at a local AWS emulator for staging and production.",
-      "Staging and production run side by side; every production recipe asks you to type the environment name first.",
+      "The song is generated in the browser from your commit history, so the same year always plays the same track.",
+      "The whole site is a workstation: type commitfm spin @username in its terminal, or open the command palette.",
+      "Built to survive a launch: Redis calls time out in 1.5 s instead of hanging, like counts are atomic, and builds take a lock.",
     ],
-    stack: ["Terraform", "Ansible", "Kubernetes", "Go", "Docker", "Nix"],
-    repo: gh("bastionzero"),
-    inProgress: true,
+    tools: ["Next.js", "React", "TypeScript", "Redis", "MongoDB"],
+    repo: gh("commitfm"),
+    live: "https://commitfm.vercel.app",
   },
   {
+    id: "phoenix",
+    name: "Phoenix",
+    tier: "selected",
+    summary:
+      "An internal staging platform: every developer deploys a full copy of the product with one command.",
+    tools: ["Go", "Ansible", "Docker", "Traefik", "Kafka", "Linux"],
+    note: "Private, built at work. Play with it above.",
+  },
+  {
+    id: "orbit",
     name: "Orbit",
-    area: "Infrastructure",
+    tier: "vision",
     summary:
       "A self-hosted deployment platform: push from Git, get a container at <service>.vageesh.in on my own VM.",
     details: [
-      "Request path: Cloudflare edge, Cloudflare Tunnel, Traefik, then the container. No open inbound ports on the VM.",
-      "vageesh.in already runs on Cloudflare with DNSSEC; the VM is defined in Terraform and waiting on its first plan.",
+      "Requests go Cloudflare edge, Cloudflare Tunnel, Traefik, container. The VM keeps no inbound ports open.",
+      "vageesh.in already runs on Cloudflare with DNSSEC; the VM is described in Terraform.",
     ],
-    stack: ["Go", "Terraform", "Docker", "Traefik", "Cloudflare"],
+    tools: ["Go", "Terraform", "Docker", "Traefik", "Cloudflare", "NixOS"],
     repo: gh("orbit"),
-    inProgress: true,
+    note: "In progress",
   },
   {
-    name: "kiln-nix",
-    area: "Infrastructure",
-    summary:
-      "My workstation as code: a reproducible NixOS desktop and developer environment, rebuilt from one Git repo.",
-    details: [
-      "Clone and rebuild on compatible hardware to get the same machine back, down to wallpapers pinned by hash.",
-      "Theme tokens live in one Nix file, so the palette is swappable across every app at once.",
-    ],
-    stack: ["Nix", "NixOS", "devenv"],
-    repo: gh("kiln-nix"),
-  },
-  {
+    id: "veridb",
     name: "VeriDB",
-    area: "Backend",
+    tier: "selected",
     summary:
-      "A policy-controlled PostgreSQL server for AI coding agents, speaking the Model Context Protocol.",
+      "Gives AI coding agents real PostgreSQL access while one YAML file stays in charge.",
     details: [
-      "One YAML file decides which databases an agent can reach, which tools exist, what each database permits, what gets redacted and where every call is audited.",
-      "New engines only implement a driver interface.",
+      "The file decides which databases are reachable, which tools exist, what each database permits, what gets redacted and where every call is audited.",
+      "Speaks the Model Context Protocol, so any agent can use it. A new engine only implements a driver interface.",
     ],
-    stack: ["Go", "PostgreSQL", "MCP"],
+    tools: ["Go", "PostgreSQL", "MCP"],
     repo: gh("veridb"),
   },
   {
+    id: "relith",
     name: "Relith",
-    area: "Backend",
+    tier: "selected",
     summary:
-      "A local-first context engine: one SQLite index serves code search, symbols, references and a dependency graph to every AI coding tool.",
-    details: [
-      "Ships as a single self-contained binary; Docker is optional and your code never leaves the machine.",
-    ],
-    stack: ["Go", "SQLite", "MCP"],
+      "One local index of your code that every AI tool can query: search, symbols, references, dependency graph.",
+    details: ["One self-contained binary. Your code never leaves the machine."],
+    tools: ["Go", "MCP"],
     repo: gh("relith"),
   },
   {
-    name: "Hercules",
-    area: "Backend",
+    id: "kiln-nix",
+    name: "kiln-nix",
+    tier: "selected",
     summary:
-      "A REST API for corporate bond listings and wishlists, in layered Go: handlers, services, repositories.",
-    stack: ["Go", "Gin", "GORM", "PostgreSQL", "golang-migrate"],
-    repo: gh("hercules"),
+      "My workstation as code. Clone the repo, rebuild, and get the same machine back.",
+    details: [
+      "Theme tokens live in one Nix file, so the palette changes across every app at once.",
+    ],
+    tools: ["NixOS", "Linux"],
+    repo: gh("kiln-nix"),
   },
   {
+    id: "echoself",
     name: "EchoSelf",
-    area: "Backend",
+    tier: "selected",
     summary:
-      "FastAPI services for AI image and audio generation, containerised with Docker.",
+      "Containerised FastAPI services for AI image and audio generation.",
     details: [
-      "Faster inference and CDN-backed asset delivery cut end-to-end generation time by 30%.",
+      "Faster inference and CDN-backed delivery cut end-to-end generation time by 30%.",
     ],
-    stack: ["Python", "FastAPI", "Docker", "Next.js"],
+    tools: ["Python", "FastAPI", "Docker", "Next.js"],
     repo: gh("echoself"),
   },
   {
+    id: "circulet",
     name: "Circulet",
-    area: "Web",
+    tier: "selected",
     summary:
-      "A campus marketplace for buying, selling and renting used items, with Google sign-in, roles and moderation.",
+      "A campus marketplace for buying, selling and renting used things, with Google sign-in, roles and moderation.",
     details: [
-      "Trimmed over-fetching GraphQL resolvers and added composite indexes, cutting query time by 40%.",
+      "Trimmed over-fetching GraphQL resolvers and added composite indexes: queries 40% faster.",
     ],
-    stack: ["Next.js", "GraphQL", "PostgreSQL", "Cloudinary"],
+    tools: ["Next.js", "TypeScript", "GraphQL", "PostgreSQL"],
     repo: gh("circulet"),
     live: "https://circulet.vercel.app/",
   },
   {
-    name: "CommitFM",
-    area: "Web",
-    summary:
-      "Turns a year of GitHub commits into a song, and the year itself into a vinyl you can scratch.",
-    stack: ["TypeScript", "Web Audio"],
-    repo: gh("commitfm"),
-  },
-];
-
-export const archive: ArchivedProject[] = [
-  {
+    id: "campuswave",
     name: "CampusWave",
-    summary: "Club and event platform used by 1,000+ students",
-    stack: "Flutter, Firestore",
+    tier: "selected",
+    summary:
+      "Clubs and departments post events and announcements; 1,000+ students read them.",
+    tools: ["Flutter", "Dart", "Firebase"],
+    note: "Private",
   },
   {
-    name: "BMSCE IEEE CS",
-    summary: "Chapter website with event management",
-    stack: "Next.js, GraphQL, MongoDB",
-    repo: "https://github.com/BMSCE-IEEE-CS/bmsceieeecs",
-    live: "https://www.bmsceieeecs.in/",
+    id: "bastionzero",
+    name: "bastionZero",
+    tier: "small",
+    summary:
+      "Where I learn Terraform, Ansible and Kubernetes on a small Go service.",
+    tools: ["Terraform", "Ansible", "Kubernetes", "AWS", "GCP", "Go"],
+    repo: gh("bastionzero"),
   },
   {
-    name: "TechX Bangalore 2024",
-    summary: "Event website",
-    stack: "Next.js",
-    live: "https://techx-website-new.vercel.app/",
-  },
-  {
+    id: "discogen",
     name: "DiscoGen",
-    summary: "Generates Discord bots from a few prompts",
-    stack: "JavaScript, npm",
+    tier: "small",
+    summary: "An npm package that generates Discord bots from a few prompts.",
+    tools: [],
     repo: "https://github.com/Discogen/discogen",
     live: "https://www.npmjs.com/package/discogen",
   },
   {
+    id: "bilobe",
     name: "Bilobe",
-    summary: "A toy programming language",
-    stack: "C++, CMake",
+    tier: "small",
+    summary: "A toy programming language, in C++.",
+    tools: [],
     repo: gh("bilobe"),
+  },
+  {
+    id: "ieeecs",
+    name: "BMSCE IEEE CS",
+    tier: "small",
+    summary: "The chapter's website, with event management.",
+    tools: ["Next.js", "GraphQL", "MongoDB"],
+    repo: "https://github.com/BMSCE-IEEE-CS/bmsceieeecs",
+    live: "https://www.bmsceieeecs.in/",
   },
 ];
