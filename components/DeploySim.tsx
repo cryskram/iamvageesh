@@ -218,7 +218,7 @@ export default function DeploySim() {
       run: () => deploy("same"),
       disabled: !live,
     },
-    { label: "Deploy while a teammate is", run: () => deploy("locked") },
+    { label: "Race a teammate", run: () => deploy("locked") },
     { label: "Deploy code that won't build", run: () => deploy("broken") },
     {
       label: "Roll back",
@@ -296,12 +296,12 @@ export default function DeploySim() {
             ref={logEnd}
             aria-live="polite"
             aria-label="Deploy log"
-            className="h-64 overflow-y-auto p-3 font-mono text-[12px] leading-relaxed sm:p-4"
+            className="h-48 overflow-y-auto p-3 font-mono text-[12px] leading-relaxed sm:h-64 sm:p-4"
           >
             {logs.map((l, i) => (
               <li
                 key={i}
-                className={`break-all ${l.startsWith("#") ? "text-ink-2" : ""} ${/failed|being deployed/.test(l) ? "font-semibold" : ""}`}
+                className={`break-words whitespace-pre-wrap ${l.startsWith("#") ? "text-ink-2" : ""} ${/failed|being deployed/.test(l) ? "font-semibold" : ""}`}
               >
                 {l}
               </li>
