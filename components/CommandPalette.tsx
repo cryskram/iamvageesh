@@ -6,8 +6,10 @@ import { toggleTheme } from "./ThemeToggle";
 
 type Action = { label: string; hint: string; run: () => void };
 
-const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-const open = (href: string) => window.open(href, "_blank", "noopener,noreferrer");
+const go = (id: string) =>
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+const open = (href: string) =>
+  window.open(href, "_blank", "noopener,noreferrer");
 
 export default function CommandPalette() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -31,7 +33,11 @@ export default function CommandPalette() {
         },
       },
       { label: "Open resume (PDF)", hint: "new tab", run: () => open(RESUME) },
-      ...links.map((l) => ({ label: `Open ${l.label}`, hint: l.handle, run: () => open(l.href) })),
+      ...links.map((l) => ({
+        label: `Open ${l.label}`,
+        hint: l.handle,
+        run: () => open(l.href),
+      })),
       { label: "Switch light / dark", hint: "theme", run: toggleTheme },
     ],
     [],
@@ -44,7 +50,10 @@ export default function CommandPalette() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement)?.closest("input, textarea");
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+      if (
+        (e.key === "k" && (e.metaKey || e.ctrlKey)) ||
+        (e.key === "/" && !typing)
+      ) {
         e.preventDefault();
         show();
       }
@@ -71,13 +80,16 @@ export default function CommandPalette() {
     <>
       <button
         onClick={show}
-        className="hidden items-center gap-2 border border-ink px-2.5 py-1 text-sm hover:bg-ink hover:text-paper sm:flex"
+        className="border-ink hover:bg-ink hover:text-paper hidden items-center gap-2 border px-2.5 py-1 text-sm sm:flex"
         aria-keyshortcuts="Control+K Meta+K /"
       >
         Jump to
         <kbd className="font-mono text-[11px] opacity-70">⌘K</kbd>
       </button>
-      <button onClick={show} className="border border-ink px-2.5 py-1 text-sm sm:hidden">
+      <button
+        onClick={show}
+        className="border-ink border px-2.5 py-1 text-sm sm:hidden"
+      >
         Menu
       </button>
 
@@ -85,7 +97,7 @@ export default function CommandPalette() {
         ref={dialog}
         aria-label="Command menu"
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
-        className="m-auto mt-[12vh] w-[min(34rem,calc(100vw-2rem))] border-2 border-ink bg-paper p-0 text-ink"
+        className="border-ink bg-paper text-ink m-auto mt-[12vh] w-[min(34rem,calc(100vw-2rem))] border-2 p-0"
       >
         <input
           autoFocus
@@ -95,17 +107,24 @@ export default function CommandPalette() {
             setIndex(0);
           }}
           onKeyDown={(e) => {
-            if (e.key === "ArrowDown") (e.preventDefault(), setIndex((i) => Math.min(i + 1, shown.length - 1)));
-            if (e.key === "ArrowUp") (e.preventDefault(), setIndex((i) => Math.max(i - 1, 0)));
+            if (e.key === "ArrowDown")
+              (e.preventDefault(),
+                setIndex((i) => Math.min(i + 1, shown.length - 1)));
+            if (e.key === "ArrowUp")
+              (e.preventDefault(), setIndex((i) => Math.max(i - 1, 0)));
             if (e.key === "Enter") (e.preventDefault(), runAt(index));
           }}
           placeholder="Go to a section, copy my email, open a link"
           aria-label="Search commands"
           aria-controls="palette-list"
           aria-activedescendant={shown[index] ? `cmd-${index}` : undefined}
-          className="w-full border-b border-ink bg-transparent px-4 py-3 outline-none placeholder:text-ink-2"
+          className="border-ink placeholder:text-ink-2 w-full border-b bg-transparent px-4 py-3 outline-none"
         />
-        <ul id="palette-list" role="listbox" className="max-h-80 overflow-y-auto py-1">
+        <ul
+          id="palette-list"
+          role="listbox"
+          className="max-h-80 overflow-y-auto py-1"
+        >
           {shown.map((a, i) => (
             <li
               key={a.label}
@@ -119,14 +138,21 @@ export default function CommandPalette() {
               }`}
             >
               <span>{a.label}</span>
-              <span className="truncate font-mono text-xs opacity-70">{a.hint}</span>
+              <span className="truncate font-mono text-xs opacity-70">
+                {a.hint}
+              </span>
             </li>
           ))}
           {shown.length === 0 && (
-            <li className="px-4 py-3 text-sm text-ink-2">No command matches “{query}”.</li>
+            <li className="text-ink-2 px-4 py-3 text-sm">
+              No command matches “{query}”.
+            </li>
           )}
         </ul>
-        <p className="border-t border-ink px-4 py-2 font-mono text-[11px] text-ink-2" role="status">
+        <p
+          className="border-ink text-ink-2 border-t px-4 py-2 font-mono text-[11px]"
+          role="status"
+        >
           {note || "↑↓ to move, enter to run, esc to close"}
         </p>
       </dialog>

@@ -10,7 +10,7 @@ export const projects: Project[] = [
       "A DevOps lab: one small Go service taken from commit to production with Terraform, Ansible and Kubernetes.",
     details: [
       "opsbeacon, a Go uptime monitor backed by SQLite, is the workload.",
-      "Terraform modules for the network, a locked remote state backend and the app stack (SQS with a dead-letter queue, Secrets Manager, SSM, IAM), applied to a local AWS emulator.",
+      "Terraform modules for the network, a locked remote state backend and the app stack (SQS with a dead-letter queue, Secrets Manager, SSM, IAM), aimed at a local AWS emulator for staging and production.",
       "Staging and production run side by side; every production recipe asks you to type the environment name first.",
     ],
     stack: ["Terraform", "Ansible", "Kubernetes", "Go", "Docker", "Nix"],
@@ -107,9 +107,35 @@ export const projects: Project[] = [
 ];
 
 export const archive: ArchivedProject[] = [
-  { name: "CampusWave", summary: "Club and event platform used by 1,000+ students", stack: "Flutter, Firestore" },
-  { name: "BMSCE IEEE CS", summary: "Chapter website with event management", stack: "Next.js, GraphQL, MongoDB", repo: "https://github.com/BMSCE-IEEE-CS/bmsceieeecs", live: "https://www.bmsceieeecs.in/" },
-  { name: "TechX Bangalore 2024", summary: "Event website", stack: "Next.js", live: "https://techx-website-new.vercel.app/" },
-  { name: "DiscoGen", summary: "Generates Discord bots from a few prompts", stack: "JavaScript, npm", repo: "https://github.com/Discogen/discogen", live: "https://www.npmjs.com/package/discogen" },
-  { name: "Bilobe", summary: "A toy programming language", stack: "C++, CMake", repo: gh("bilobe") },
+  {
+    name: "CampusWave",
+    summary: "Club and event platform used by 1,000+ students",
+    stack: "Flutter, Firestore",
+  },
+  {
+    name: "BMSCE IEEE CS",
+    summary: "Chapter website with event management",
+    stack: "Next.js, GraphQL, MongoDB",
+    repo: "https://github.com/BMSCE-IEEE-CS/bmsceieeecs",
+    live: "https://www.bmsceieeecs.in/",
+  },
+  {
+    name: "TechX Bangalore 2024",
+    summary: "Event website",
+    stack: "Next.js",
+    live: "https://techx-website-new.vercel.app/",
+  },
+  {
+    name: "DiscoGen",
+    summary: "Generates Discord bots from a few prompts",
+    stack: "JavaScript, npm",
+    repo: "https://github.com/Discogen/discogen",
+    live: "https://www.npmjs.com/package/discogen",
+  },
+  {
+    name: "Bilobe",
+    summary: "A toy programming language",
+    stack: "C++, CMake",
+    repo: gh("bilobe"),
+  },
 ];

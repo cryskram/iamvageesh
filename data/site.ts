@@ -4,7 +4,11 @@ export const RESUME = "/files/Resume.pdf";
 
 export const links = [
   { label: "GitHub", handle: "cryskram", href: "https://github.com/cryskram" },
-  { label: "LinkedIn", handle: "vageeshgn", href: "https://linkedin.com/in/vageeshgn" },
+  {
+    label: "LinkedIn",
+    handle: "vageeshgn",
+    href: "https://linkedin.com/in/vageeshgn",
+  },
   { label: "X", handle: "gn_vageesh", href: "https://x.com/gn_vageesh" },
 ];
 
@@ -38,7 +42,10 @@ export const experience = [
 export const stack: { area: string; tools: string }[] = [
   { area: "Infrastructure as code", tools: "Terraform, Ansible, Nix flakes" },
   { area: "Containers", tools: "Docker, Kubernetes (kind, Kustomize)" },
-  { area: "Cloud and edge", tools: "AWS, GCP, Cloudflare (DNS, Tunnel), Vercel" },
+  {
+    area: "Cloud and edge",
+    tools: "AWS, GCP, Cloudflare (DNS, Tunnel), Vercel",
+  },
   { area: "Checks", tools: "trivy, kubeconform, golangci-lint, just" },
   { area: "Languages", tools: "Go, Python, TypeScript, C++" },
   { area: "Services", tools: "Gin, GORM, FastAPI, GraphQL, Node.js, MCP" },
@@ -47,8 +54,24 @@ export const stack: { area: string; tools: string }[] = [
 ];
 
 export const leadership = [
-  { what: "Chairperson, IEEE Computer Society, BMSCE", when: "2025 – 26", note: "A 700-member chapter: hackathons, workshops, industry talks." },
-  { what: "Student core coordinator, Phase Shift", when: "2025", note: "Technical operations for a symposium of 10,000+ attendees." },
-  { what: "Web lead and AI co-lead, GDG BMSCE", when: "2024 – 25", note: "Sessions for 500+ students." },
-  { what: "Student leader, IEEE Signal Processing Society Bangalore", when: "2024 – now", note: "" },
+  {
+    what: "Chairperson, IEEE Computer Society, BMSCE",
+    when: "2025 – 26",
+    note: "A 700-member chapter: hackathons, workshops, industry talks.",
+  },
+  {
+    what: "Student core coordinator, Phase Shift",
+    when: "2025",
+    note: "Technical operations for a symposium of 10,000+ attendees.",
+  },
+  {
+    what: "Web lead and AI co-lead, GDG BMSCE",
+    when: "2024 – 25",
+    note: "Sessions for 500+ students.",
+  },
+  {
+    what: "Student leader, IEEE Signal Processing Society Bangalore",
+    when: "2024 – now",
+    note: "",
+  },
 ];

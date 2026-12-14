@@ -6,7 +6,16 @@ type Env = "staging" | "production";
 
 // Commands are the real recipes from bastionZero's justfile.
 const TAG = "7dbfd77";
-const stages = [
+const stages: {
+  id: string;
+  name: string;
+  cmd: string;
+  runs: string[];
+  note: string;
+  built: boolean;
+  guarded?: boolean;
+  status?: string;
+}[] = [
   {
     id: "test",
     name: "Test",
@@ -44,8 +53,10 @@ const stages = [
     name: "Provision",
     cmd: "just tf-apply {env}",
     runs: ["terraform plan -out=tfplan", "terraform apply tfplan"],
-    note: "Modules for the network, a remote state backend with a lock table, and the app stack: SQS with a dead-letter queue, Secrets Manager, SSM and IAM. Applied to a local AWS emulator.",
-    built: true,
+    note: "Modules for the network, a remote state backend with a lock table, and the app stack: SQS with a dead-letter queue, Secrets Manager, SSM and IAM. Staging and production target a local AWS emulator in Docker Compose.",
+    status:
+      "Modules are written and committed; the per-environment roots that apply them are next.",
+    built: false,
     guarded: true,
   },
   {
@@ -83,13 +94,17 @@ const stages = [
   },
 ];
 
-const fill = (s: string, env: Env) => s.replaceAll("{env}", env).replaceAll("{tag}", TAG);
+const fill = (s: string, env: Env) =>
+  s.replaceAll("{env}", env).replaceAll("{tag}", TAG);
 const STEP_MS = 650;
 
 export default function Pipeline() {
   const [env, setEnv] = useState<Env>("staging");
   const [active, setActive] = useState(0);
-  const [run, setRun] = useState<{ at: number; state: "running" | "held" | "done" } | null>(null);
+  const [run, setRun] = useState<{
+    at: number;
+    state: "running" | "held" | "done";
+  } | null>(null);
   const [typed, setTyped] = useState("");
   const [copied, setCopied] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -105,7 +120,11 @@ export default function Pipeline() {
       const next = run.at + 1;
       if (next >= stages.length) return setRun({ at: next, state: "done" });
       setActive(next);
-      if (env === "production" && stages[next].guarded && typed !== "production") {
+      if (
+        env === "production" &&
+        stages[next].guarded &&
+        typed !== "production"
+      ) {
         setRun({ at: next, state: "held" });
       } else {
         setRun({ at: next, state: "running" });
@@ -131,7 +150,9 @@ export default function Pipeline() {
   };
 
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
-    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[
+      e.key
+    ];
     let next = dir ? (i + dir + stages.length) % stages.length : null;
     if (e.key === "Home") next = 0;
     if (e.key === "End") next = stages.length - 1;
@@ -153,15 +174,20 @@ export default function Pipeline() {
 
   const stageState = (i: number) => {
     if (!run) return "idle";
-    if (i < run.at || run.state === "done") return "passed";
+    if (i < run.at || run.state === "done")
+      return stages[i].built ? "passed" : "skipped";
     if (i === run.at) return run.state === "held" ? "held" : "running";
     return "idle";
   };
 
   return (
-    <figure className="border border-ink" aria-labelledby="pipeline-caption">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink px-4 py-3 sm:px-5">
-        <div role="radiogroup" aria-label="Environment" className="flex border border-ink text-sm">
+    <figure className="border-ink border" aria-labelledby="pipeline-caption">
+      <div className="border-ink flex flex-wrap items-center justify-between gap-4 border-b px-4 py-3 sm:px-5">
+        <div
+          role="radiogroup"
+          aria-label="Environment"
+          className="border-ink flex border text-sm"
+        >
           {(["staging", "production"] as const).map((e) => (
             <button
               key={e}
@@ -179,7 +205,7 @@ export default function Pipeline() {
         <button
           onClick={start}
           disabled={run?.state === "running" || guardOpen}
-          className="border border-ink bg-ink px-4 py-1.5 text-sm font-medium text-paper transition-opacity hover:opacity-85 disabled:opacity-40"
+          className="border-ink bg-ink text-paper border px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-85 disabled:opacity-40"
         >
           {run?.state === "done" ? "Run again" : "Run pipeline"}
         </button>
@@ -189,7 +215,7 @@ export default function Pipeline() {
       <div className="relative overflow-x-auto px-4 pt-8 pb-6 sm:px-5">
         <div
           aria-hidden="true"
-          className="draw-in absolute top-[3.35rem] right-8 left-8 hidden h-px bg-ink md:block"
+          className="draw-in bg-ink absolute top-[3.35rem] right-8 left-8 hidden h-px md:block"
         />
         <div
           role="tablist"
@@ -223,13 +249,25 @@ export default function Pipeline() {
                 <span className="flex w-full items-center justify-between font-mono text-[11px] opacity-70">
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   <span aria-hidden="true">
-                    {st === "passed" ? "✓" : st === "held" ? "◼" : env === "production" && s.guarded ? "*" : ""}
+                    {st === "passed"
+                      ? "✓"
+                      : st === "skipped"
+                        ? "–"
+                        : st === "held"
+                          ? "◼"
+                          : env === "production" && s.guarded
+                            ? "*"
+                            : ""}
                   </span>
                 </span>
-                <span className="semi-wide text-[15px] font-semibold">{s.name}</span>
+                <span className="semi-wide text-[15px] font-semibold">
+                  {s.name}
+                </span>
                 <span className="sr-only">
                   {s.built ? "built" : "in progress"}
-                  {env === "production" && s.guarded ? ", guarded in production" : ""}
+                  {env === "production" && s.guarded
+                    ? ", guarded in production"
+                    : ""}
                   {st !== "idle" ? `, ${st}` : ""}
                 </span>
               </button>
@@ -242,26 +280,31 @@ export default function Pipeline() {
         id="stage-panel"
         role="tabpanel"
         aria-labelledby={`tab-${stage.id}`}
-        className="grid gap-6 border-t border-ink px-4 py-5 sm:px-5 md:grid-cols-[1fr_1.15fr]"
+        className="border-ink grid gap-6 border-t px-4 py-5 sm:px-5 md:grid-cols-[1fr_1.15fr]"
       >
         <div>
           <p className="max-w-[60ch] leading-relaxed">{stage.note}</p>
-          <p className="mt-3 text-sm text-ink-2">
-            {stage.built ? "Built and committed." : "In progress: the recipe is written, the files are not yet."}
+          <p className="text-ink-2 mt-3 text-sm">
+            {stage.status ??
+              (stage.built
+                ? "Built and committed."
+                : "In progress: the recipe is written, the files are not yet.")}
             {env === "production" && stage.guarded && " Guarded in production."}
           </p>
         </div>
         <div className="min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <code className="truncate font-mono text-sm font-medium">$ {fill(stage.cmd, env)}</code>
+            <code className="truncate font-mono text-sm font-medium">
+              $ {fill(stage.cmd, env)}
+            </code>
             <button
               onClick={copy}
-              className="shrink-0 border border-ink px-2 py-0.5 font-mono text-xs hover:bg-ink hover:text-paper"
+              className="border-ink hover:bg-ink hover:text-paper shrink-0 border px-2 py-0.5 font-mono text-xs"
             >
               {copied ? "copied" : "copy"}
             </button>
           </div>
-          <ul className="mt-3 space-y-1 border-l border-rule pl-3 font-mono text-[12.5px] leading-relaxed text-ink-2">
+          <ul className="border-rule text-ink-2 mt-3 space-y-1 border-l pl-3 font-mono text-[12.5px] leading-relaxed">
             {stage.runs.map((r) => (
               <li key={r} className="break-all">
                 {fill(r, env)}
@@ -271,14 +314,16 @@ export default function Pipeline() {
 
           {guardOpen && (
             <form
-              className="mt-4 border-2 border-ink p-3"
+              className="border-ink mt-4 border-2 p-3"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (typed === "production") setRun({ at: active, state: "running" });
+                if (typed === "production")
+                  setRun({ at: active, state: "running" });
               }}
             >
               <label htmlFor="guard" className="block font-mono text-[12.5px]">
-                You are changing PRODUCTION. Type &apos;production&apos; to continue:
+                You are changing PRODUCTION. Type &apos;production&apos; to
+                continue:
               </label>
               <div className="mt-2 flex gap-2">
                 <input
@@ -288,20 +333,26 @@ export default function Pipeline() {
                   onChange={(e) => setTyped(e.target.value)}
                   autoComplete="off"
                   spellCheck={false}
-                  className="min-w-0 flex-1 border border-ink bg-paper px-2 py-1 font-mono text-sm"
+                  className="border-ink bg-paper min-w-0 flex-1 border px-2 py-1 font-mono text-sm"
                 />
-                <button className="border border-ink bg-ink px-3 font-mono text-sm text-paper">
+                <button className="border-ink bg-ink text-paper border px-3 font-mono text-sm">
                   continue
                 </button>
               </div>
-              {typed && typed !== "production" && !"production".startsWith(typed) && (
-                <p className="mt-2 font-mono text-xs">aborted: that is not &apos;production&apos;</p>
-              )}
+              {typed &&
+                typed !== "production" &&
+                !"production".startsWith(typed) && (
+                  <p className="mt-2 font-mono text-xs">
+                    aborted: that is not &apos;production&apos;
+                  </p>
+                )}
             </form>
           )}
           {run?.state === "done" && (
             <p className="mt-4 font-mono text-[12.5px]" role="status">
-              opsbeacon:{TAG} is live on {env}.
+              opsbeacon:{TAG} tested and built.{" "}
+              {stages.filter((s) => !s.built).length} stages skipped: still
+              being drawn.
             </p>
           )}
         </div>
@@ -309,19 +360,21 @@ export default function Pipeline() {
 
       <figcaption
         id="pipeline-caption"
-        className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink px-4 py-2.5 text-xs text-ink-2 sm:px-5"
+        className="border-ink text-ink-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t px-4 py-2.5 text-xs sm:px-5"
       >
-        <span>
-          How bastionZero ships opsbeacon, from commit to {env}.
-        </span>
+        <span>How bastionZero ships opsbeacon, from commit to {env}.</span>
         <span className="flex items-center gap-4">
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-3 w-5 border-2 border-ink" /> built
+            <span className="border-ink inline-block h-3 w-5 border-2" /> built,
+            ✓ passed
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-3 w-5 border-2 border-dashed border-ink" /> in progress
+            <span className="border-ink inline-block h-3 w-5 border-2 border-dashed" />{" "}
+            in progress, – skipped
           </span>
-          <span><span className="font-mono">*</span> asks before touching production</span>
+          <span>
+            <span className="font-mono">*</span> asks before touching production
+          </span>
         </span>
       </figcaption>
     </figure>
