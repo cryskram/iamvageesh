@@ -223,7 +223,7 @@ export default function Pipeline() {
                 <span className="flex w-full items-center justify-between font-mono text-[11px] opacity-70">
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   <span aria-hidden="true">
-                    {st === "passed" ? "✓" : st === "held" ? "◼" : env === "production" && s.guarded ? "⚿" : ""}
+                    {st === "passed" ? "✓" : st === "held" ? "◼" : env === "production" && s.guarded ? "*" : ""}
                   </span>
                 </span>
                 <span className="semi-wide text-[15px] font-semibold">{s.name}</span>
@@ -321,7 +321,7 @@ export default function Pipeline() {
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-3 w-5 border-2 border-dashed border-ink" /> in progress
           </span>
-          <span>⚿ asks before touching production</span>
+          <span><span className="font-mono">*</span> asks before touching production</span>
         </span>
       </figcaption>
     </figure>

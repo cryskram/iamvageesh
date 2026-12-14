@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <>
       <section className="px-5 pt-16 pb-14 sm:px-8 md:pt-24 md:pb-20">
-        <h1 className="wide text-[clamp(2.9rem,9.5vw,7.25rem)] leading-[0.9] font-semibold tracking-[-0.035em]">
+        <h1 className="wide text-[clamp(2.6rem,10.4vw,8.4rem)] leading-[0.9] font-semibold tracking-[-0.035em]">
           Vageesh G N
         </h1>
         <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-[1.1fr_1fr] md:gap-12">

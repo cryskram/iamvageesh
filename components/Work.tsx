@@ -35,10 +35,10 @@ export default function Work() {
           <li key={p.name} className="border-b border-ink">
             <details className="group">
               <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-4 hover:bg-ink/5 md:grid-cols-[12rem_1fr_auto] [&::-webkit-details-marker]:hidden">
-                <span className="semi-wide flex items-baseline gap-2 text-lg font-semibold">
+                <span className="semi-wide flex flex-col text-lg font-semibold">
                   {p.name}
                   {p.inProgress && (
-                    <span className="font-mono text-[11px] font-normal text-ink-2">in progress</span>
+                    <span className="font-mono text-[11px] font-normal tracking-normal text-ink-2" style={{ fontVariationSettings: "normal" }}>in progress</span>
                   )}
                 </span>
                 <span
