@@ -1,26 +1,20 @@
+export type Area = "Infrastructure" | "Backend" | "Web";
+
 export interface Project {
   name: string;
-  description: string;
-  tech: string[];
-  github?: string;
-  demo?: string;
-  image: string;
-  category?: ProjectCategory;
-  featured?: boolean;
+  area: Area;
+  summary: string;
+  details?: string[];
+  stack: string[];
+  repo?: string;
+  live?: string;
+  inProgress?: boolean;
 }
 
-export type ProjectCategory =
-  | "Full Stack"
-  | "Frontend"
-  | "Backend"
-  | "Mobile"
-  | "ML/AI"
-  | "DevOps"
-  | "Open Source"
-  | "Other";
-
-export interface TechStackItem {
+export interface ArchivedProject {
   name: string;
-  category: "frontend" | "backend" | "database" | "devops" | "mobile" | "other";
-  icon?: string;
+  summary: string;
+  stack: string;
+  repo?: string;
+  live?: string;
 }

@@ -2,23 +2,95 @@
 
 @variant dark (&:where(.dark, .dark *));
 
-.terminal-scrollbar::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+/* Drafting set: one ink, one paper. Selection is shown by inverting, never by hue. */
+:root {
+  --paper: #e9ecea;
+  --ink: #15191b;
+  --ink-2: #545c60;
+  --rule: #aeb5b3;
+  --grid: rgb(21 25 27 / 0.045);
 }
 
-.terminal-scrollbar {
-  scrollbar-width: none;
+.dark {
+  --paper: #171b1d;
+  --ink: #dfe4e1;
+  --ink-2: #8d979a;
+  --rule: #3d4548;
+  --grid: rgb(223 228 225 / 0.04);
 }
 
-.terminal-glow {
-  box-shadow:
-    0 0 0 1px rgba(71, 85, 105, 0.3),
-    0 0 30px rgba(15, 23, 42, 0.2);
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-azeret);
 }
 
-.dark .terminal-glow {
-  box-shadow:
-    0 0 0 1px rgba(148, 163, 184, 0.2),
-    0 0 30px rgba(56, 189, 248, 0.1);
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.wide {
+  font-variation-settings: "wdth" 125;
+}
+.semi-wide {
+  font-variation-settings: "wdth" 112;
+}
+
+/* Hidden/future work is drawn dashed, as on a real drawing. */
+.line-built {
+  border-style: solid;
+}
+.line-planned {
+  border-style: dashed;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.draw-in {
+  transform-origin: left;
+  animation: draw 900ms cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(10 12 13 / 0.45);
 }

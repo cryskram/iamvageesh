@@ -1,129 +1,93 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { Archivo, Azeret_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "@/components/Footer";
-import ThemeProvider from "@/components/ThemeProvider";
-import ThemeToggle from "@/components/ThemeToggle";
+import CommandPalette from "@/components/CommandPalette";
+import ThemeToggle, { themeScript } from "@/components/ThemeToggle";
+import { SITE_URL, links } from "@/data/site";
 
-const mainFont = Space_Grotesk({ subsets: ["latin"], weight: ["400"] });
-const url = process.env.BASE_URL || "https://iamvageesh.vercel.app";
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+const azeret = Azeret_Mono({ subsets: ["latin"], variable: "--font-azeret" });
+
+const description =
+  "Backend and infrastructure engineer in Bengaluru. Go services, Terraform, Ansible, Kubernetes and Nix.";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Vageesh G N - Full-Stack Developer & Problem Solver",
-    template: "%s | Vageesh G N",
-  },
-  description:
-    "Full-stack developer building beautiful frontends and powerful backends. Explore projects, skills, and open-source work.",
-
-  metadataBase: new URL("https://iamvageesh.vercel.app"),
-
-  alternates: {
-    canonical: url,
-  },
-
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Vageesh G N, backend and infrastructure engineer", template: "%s | Vageesh G N" },
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Vageesh G N - Full-Stack Developer",
-    description:
-      "Full-stack developer building beautiful frontends and powerful backends. Explore projects, skills, and open-source work.",
-    url: url,
+    title: "Vageesh G N",
+    description,
+    url: SITE_URL,
     siteName: "Vageesh G N",
     locale: "en_IN",
     type: "website",
-    images: [
-      {
-        url: "/images/hero.png",
-        width: 1200,
-        height: 630,
-        alt: "Vageesh G N - Portfolio",
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vageesh G N - Full-Stack Developer",
-    description:
-      "Full-stack developer building beautiful frontends and powerful backends.",
-    images: ["/images/hero.png"],
-    creator: "@gn_vageesh",
-  },
-
-  verification: {
-    google: "w5AEpKTK4j7WT2iTr-uW4B__Q29_Vxk27xneiA4XahY",
-  },
-
-  keywords: [
-    "Vageesh G N",
-    "full-stack developer",
-    "web developer",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "portfolio",
-    "open source",
-  ],
-
-  authors: [{ name: "Vageesh G N", url: "https://iamvageesh.vercel.app" }],
-  creator: "Vageesh G N",
-  publisher: "Vageesh G N",
-
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image", title: "Vageesh G N", description, creator: "@gn_vageesh" },
+  verification: { google: "w5AEpKTK4j7WT2iTr-uW4B__Q29_Vxk27xneiA4XahY" },
+  keywords: ["Vageesh G N", "backend engineer", "DevOps", "Go", "Terraform", "Ansible", "Kubernetes", "Nix"],
+  authors: [{ name: "Vageesh G N", url: SITE_URL }],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Vageesh G N",
-    url: "https://iamvageesh.vercel.app",
-    image: "https://iamvageesh.vercel.app/images/hero.png",
-    jobTitle: "Full-Stack Developer",
-    sameAs: [
-      "https://github.com/cryskram",
-      "https://linkedin.com/in/vageeshgn",
-      "https://x.com/gn_vageesh",
-    ],
-    knowsAbout: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "GraphQL",
-      "Prisma",
-      "PostgreSQL",
-      "MongoDB",
-    ],
-  };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Vageesh G N",
+  url: SITE_URL,
+  jobTitle: "Backend and infrastructure engineer",
+  sameAs: links.map((l) => l.href),
+  knowsAbout: ["Go", "Terraform", "Ansible", "Kubernetes", "Docker", "Nix", "PostgreSQL", "AWS", "GCP"],
+};
 
+const rev = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
+const drawn = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className="scroll-smooth" lang="en" suppressHydrationWarning>
-      <body
-        className={`${mainFont.className} bg-slate-200 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-200`}
-      >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <ThemeProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-white"
-          >
-            Skip to content
-          </a>
-          <div className="fixed top-4 right-4 z-40">
-            <ThemeToggle />
-          </div>
-          <div id="main-content">{children}</div>
-          <Footer />
-        </ThemeProvider>
+    <html lang="en" className={`${archivo.variable} ${azeret.variable} scroll-smooth`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="font-sans antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
+        >
+          Skip to content
+        </a>
+        <div className="mx-auto min-h-screen max-w-6xl border-ink sm:border-x">
+          <header className="sticky top-0 z-30 flex items-center justify-between border-b border-ink bg-paper/90 px-5 py-3 backdrop-blur sm:px-8">
+            <a href="#" className="semi-wide font-semibold">
+              vageesh.in
+            </a>
+            <div className="flex items-center gap-2">
+              <CommandPalette />
+              <ThemeToggle />
+            </div>
+          </header>
+
+          <main id="main">{children}</main>
+
+          {/* Title block, as in the corner of a drawing sheet. */}
+          <footer className="grid grid-cols-2 border-t border-ink text-sm md:grid-cols-4">
+            {[
+              ["Drawn by", "Vageesh G N"],
+              ["Location", "Bengaluru, India"],
+              ["Revision", rev],
+              ["Built", drawn],
+            ].map(([k, v], i) => (
+              <div
+                key={k}
+                className={`px-5 py-3 sm:px-8 ${i % 2 ? "border-l" : ""} ${i >= 2 ? "border-t md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""} border-ink`}
+              >
+                <p className="text-xs text-ink-2">{k}</p>
+                <p className={k === "Revision" ? "font-mono" : ""}>{v}</p>
+              </div>
+            ))}
+          </footer>
+        </div>
       </body>
     </html>
   );

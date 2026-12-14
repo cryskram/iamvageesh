@@ -1,28 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { FaMoon, FaSun } from "react-icons/fa";
-import { useTheme } from "./ThemeProvider";
+export function toggleTheme() {
+  const dark = document.documentElement.classList.toggle("dark");
+  try {
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  } catch {
+    /* private mode: the switch still works for this visit */
+  }
+}
+
+// Runs before paint (inlined in <head>) so the page never flashes the wrong theme.
+export const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) {
-    return <div className="h-9 w-9" />;
-  }
-
-  const isDark = theme === "dark";
-
+  // Label comes from CSS, so the server and client render the same markup.
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="rounded-md border border-slate-300 bg-white p-2 text-slate-600 shadow-sm transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      onClick={toggleTheme}
+      className="border border-ink px-2.5 py-1 text-sm hover:bg-ink hover:text-paper"
+      aria-label="Switch between light and dark"
     >
-      {isDark ? <FaSun /> : <FaMoon />}
+      <span className="dark:hidden">Dark</span>
+      <span className="hidden dark:inline">Light</span>
     </button>
   );
 }

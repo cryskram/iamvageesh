@@ -1,26 +1,13 @@
 "use client";
 
-export default function Error({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-200 px-6 text-center text-slate-800">
-      <h1 className="text-4xl font-bold text-slate-400">
-        Something went wrong
-      </h1>
-      <p className="mt-4 text-lg text-slate-600">
-        An unexpected error occurred. Please try again.
-      </p>
-      <button
-        onClick={reset}
-        className="mt-8 rounded-md bg-slate-800 px-6 py-3 text-white transition hover:bg-slate-700"
-      >
-        Try again
+    <section className="px-5 py-24 sm:px-8">
+      <h1 className="wide text-4xl font-semibold">This page failed to render</h1>
+      <p className="mt-4 text-lg text-ink-2">Try loading it again. If it keeps failing, email me and I&apos;ll fix it.</p>
+      <button onClick={reset} className="mt-8 border border-ink bg-ink px-4 py-2 text-paper">
+        Load again
       </button>
-    </div>
+    </section>
   );
 }

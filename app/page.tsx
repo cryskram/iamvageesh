@@ -1,22 +1,188 @@
-import dynamic from "next/dynamic";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
+import Pipeline from "@/components/Pipeline";
+import Work from "@/components/Work";
+import { archive } from "@/data/projects";
+import { EMAIL, RESUME, experience, leadership, links, stack } from "@/data/site";
 
-const Landing = dynamic(() => import("@/components/Landing"), {
-  ssr: true,
-});
+function Section({
+  id,
+  title,
+  aside,
+  children,
+}: {
+  id: string;
+  title: string;
+  aside?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-ink px-5 py-14 sm:px-8 md:py-20">
+      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <h2 id={`${id}-title`} className="semi-wide text-2xl font-semibold md:text-3xl">
+          {title}
+        </h2>
+        {aside && <div className="max-w-[46ch] text-ink-2">{aside}</div>}
+      </div>
+      {children}
+    </section>
+  );
+}
 
-const Projects = dynamic(() => import("@/components/Projects"), {
-  ssr: true,
-});
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function Home() {
   return (
-    <div className="flex w-full flex-col">
-      <Landing />
-      <About />
-      <Projects />
-      <Contact />
-    </div>
+    <>
+      <section className="px-5 pt-16 pb-14 sm:px-8 md:pt-24 md:pb-20">
+        <h1 className="wide text-[clamp(2.9rem,9.5vw,7.25rem)] leading-[0.9] font-semibold tracking-[-0.035em]">
+          Vageesh G N
+        </h1>
+        <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-[1.1fr_1fr] md:gap-12">
+          <p className="max-w-[30ch] text-2xl leading-snug md:text-[1.75rem]">
+            I build backend services in Go, and the infrastructure that ships and runs them.
+          </p>
+          <div className="max-w-[52ch] space-y-4 text-ink-2">
+            <p>
+              Backend intern at TapInvest and research intern at Samsung R&amp;D, in my final year of AI and ML at
+              BMSCE, Bengaluru. Lately my evenings go to Terraform, Ansible, Kubernetes and a NixOS machine I can
+              rebuild from scratch.
+            </p>
+            <p className="flex flex-wrap gap-x-5 gap-y-1 text-ink">
+              {links.map((l) => (
+                <a key={l.label} href={l.href} {...ext} className="underline underline-offset-4 hover:no-underline">
+                  {l.label}
+                </a>
+              ))}
+              <a href={`mailto:${EMAIL}`} className="underline underline-offset-4 hover:no-underline">
+                Email
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <Section
+        id="pipeline"
+        title="From commit to production"
+        aside="The delivery path I'm building in bastionZero. Pick an environment, run it, or open any stage to see the exact command."
+      >
+        <Pipeline />
+      </Section>
+
+      <Section id="work" title="Selected work" aside="Open a row for what I did and how.">
+        <Work />
+        <details className="mt-10 group">
+          <summary className="cursor-pointer list-none text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
+            <span className="font-mono">{"[+] "}</span>Earlier, mostly web ({archive.length})
+          </summary>
+          <table className="mt-4 w-full text-left text-sm">
+            <thead className="sr-only">
+              <tr>
+                <th>Project</th>
+                <th>What it is</th>
+                <th>Built with</th>
+                <th>Links</th>
+              </tr>
+            </thead>
+            <tbody>
+              {archive.map((a) => (
+                <tr key={a.name} className="border-t border-rule align-baseline">
+                  <td className="py-2.5 pr-4 font-medium">{a.name}</td>
+                  <td className="hidden py-2.5 pr-4 text-ink-2 sm:table-cell">{a.summary}</td>
+                  <td className="hidden py-2.5 pr-4 font-mono text-xs text-ink-2 md:table-cell">{a.stack}</td>
+                  <td className="py-2.5 text-right whitespace-nowrap">
+                    {a.repo && (
+                      <a href={a.repo} {...ext} className="underline underline-offset-4 hover:no-underline">
+                        Source
+                      </a>
+                    )}
+                    {a.live && (
+                      <a href={a.live} {...ext} className="ml-4 underline underline-offset-4 hover:no-underline">
+                        Live
+                      </a>
+                    )}
+                    {!a.repo && !a.live && <span className="text-ink-2">Private</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      </Section>
+
+      <Section id="experience" title="Experience">
+        <ol className="border-t border-ink">
+          {experience.map((e) => (
+            <li key={e.org} className="grid gap-x-8 gap-y-2 border-b border-ink py-6 md:grid-cols-[12rem_1fr]">
+              <p className="font-mono text-sm text-ink-2">{e.when}</p>
+              <div>
+                <h3 className="semi-wide text-lg font-semibold">{e.org}</h3>
+                <p className="text-ink-2">{e.role}</p>
+                <ul className="mt-3 max-w-[68ch] space-y-1.5">
+                  {e.points.map((p) => (
+                    <li key={p} className="relative pl-4 before:absolute before:left-0 before:content-['–']">
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h3 className="semi-wide mt-12 mb-3 font-semibold">Leading things</h3>
+        <ul className="grid gap-x-10 gap-y-4 md:grid-cols-2">
+          {leadership.map((l) => (
+            <li key={l.what}>
+              <p>
+                {l.what} <span className="font-mono text-xs text-ink-2">{l.when}</span>
+              </p>
+              {l.note && <p className="text-sm text-ink-2">{l.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="stack" title="Stack" aside="What I reach for, roughly from the metal up.">
+        <dl className="border-t border-ink">
+          {stack.map((s) => (
+            <div key={s.area} className="grid gap-x-8 border-b border-rule py-3 sm:grid-cols-[14rem_1fr]">
+              <dt className="text-ink-2">{s.area}</dt>
+              <dd>{s.tools}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="contact" title="Get in touch">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p className="max-w-[44ch] text-lg">
+              Looking for backend, platform or DevOps work. Email is the fastest way to reach me.
+            </p>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="mt-5 inline-block border-b-2 border-ink text-[clamp(1.15rem,3.2vw,2rem)] font-semibold break-all hover:bg-ink hover:text-paper"
+            >
+              {EMAIL}
+            </a>
+          </div>
+          <ul className="space-y-2 self-end">
+            {links.map((l) => (
+              <li key={l.label} className="flex justify-between gap-6 border-b border-rule pb-2">
+                <span className="text-ink-2">{l.label}</span>
+                <a href={l.href} {...ext} className="underline underline-offset-4 hover:no-underline">
+                  {l.handle}
+                </a>
+              </li>
+            ))}
+            <li className="flex justify-between gap-6 border-b border-rule pb-2">
+              <span className="text-ink-2">Resume</span>
+              <a href={RESUME} {...ext} className="underline underline-offset-4 hover:no-underline">
+                PDF, July 2026
+              </a>
+            </li>
+          </ul>
+        </div>
+      </Section>
+    </>
   );
 }
