@@ -2,21 +2,37 @@
 
 @variant dark (&:where(.dark, .dark *));
 
-/* Paper, ink and one muted green kept for HEAD and added lines, as in a diff. */
+/* GitHub's Primer colours: green for HEAD and added lines, blue for links and labels, purple for merged. */
 :root {
-  --paper: #f7f7f5;
-  --ink: #16181b;
-  --ink-2: #686f77;
-  --rule: #dcdfe2;
-  --accent: #2c7a4b;
+  --paper: #ffffff;
+  --paper-2: #f6f8fa;
+  --ink: #1f2328;
+  --ink-2: #59636e;
+  --rule: #d1d9e0;
+  --accent: #1a7f37;
+  --link: #0969da;
+  --link-strong: #0969da;
+  --label: #ddf4ff;
+  --done: #8250df;
+  --hover: #eff2f5;
+  --add: #dafbe1;
+  --primary: #1f883d;
 }
 
 .dark {
-  --paper: #16191d;
-  --ink: #e5e8eb;
-  --ink-2: #8f979f;
-  --rule: #2c3238;
-  --accent: #7cc196;
+  --paper: #0d1117;
+  --paper-2: #151b23;
+  --ink: #f0f6fc;
+  --ink-2: #9198a1;
+  --rule: #3d444d;
+  --accent: #3fb950;
+  --link: #4493f8;
+  --link-strong: #1f6feb;
+  --label: rgb(56 139 253 / 0.15);
+  --done: #ab7df8;
+  --hover: #212830;
+  --add: rgb(46 160 67 / 0.15);
+  --primary: #238636;
 }
 
 @theme inline {
@@ -25,8 +41,19 @@
   --color-ink-2: var(--ink-2);
   --color-rule: var(--rule);
   --color-accent: var(--accent);
-  --font-sans: var(--font-archivo);
-  --font-mono: var(--font-azeret);
+  --color-paper-2: var(--paper-2);
+  --color-link: var(--link);
+  --color-link-strong: var(--link-strong);
+  --color-label: var(--label);
+  --color-done: var(--done);
+  --color-hover: var(--hover);
+  --color-add: var(--add);
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
+    Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
 }
 
 html {
@@ -42,22 +69,93 @@ body {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: rgb(84 174 255 / 0.4);
 }
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--link-strong);
+    border-radius: 6px;
     outline-offset: 3px;
   }
 }
 
+.wide,
+.semi-wide {
+  font-family: var(--font-hubot), var(--font-sans);
+}
 .wide {
   font-variation-settings: "wdth" 125;
 }
 .semi-wide {
   font-variation-settings: "wdth" 112;
+}
+
+/* GitHub's own patterns, so every component draws them the same way. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper-2);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+  .btn:hover {
+    background: var(--hover);
+  }
+  .btn[aria-pressed="true"] {
+    background: var(--paper);
+    border-color: var(--ink-2);
+    font-weight: 600;
+  }
+  .btn-primary {
+    border-color: transparent;
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--primary);
+    filter: brightness(1.08);
+  }
+  .topic {
+    border-radius: 9999px;
+    background: var(--label);
+    color: var(--link);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.375rem;
+  }
+  .topic:hover,
+  .topic[aria-pressed="true"] {
+    background: var(--link-strong);
+    color: #fff;
+  }
+  .ref {
+    border-radius: 6px;
+    background: var(--label);
+    color: var(--link);
+    padding: 0 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .box {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .link {
+    color: var(--link);
+  }
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 @keyframes hop {
@@ -80,5 +178,5 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(10 12 14 / 0.45);
+  background: rgb(1 4 9 / 0.5);
 }

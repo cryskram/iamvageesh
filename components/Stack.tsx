@@ -26,11 +26,11 @@ export default function Stack() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-      <div className="border-ink border-t">
+      <div className="box overflow-hidden">
         {layers.map((l) => (
           <div
             key={l.name}
-            className="border-ink grid gap-x-6 gap-y-2 border-b py-3 sm:grid-cols-[9rem_1fr]"
+            className="border-rule grid gap-x-6 gap-y-2 border-b px-4 py-3 last:border-b-0 sm:grid-cols-[8rem_1fr]"
           >
             <p className="text-ink-2 pt-1 text-sm">{l.name}</p>
             <div className="flex flex-wrap gap-1.5">
@@ -41,9 +41,9 @@ export default function Stack() {
                     key={t}
                     aria-pressed={!!pick && "tool" in pick && pick.tool === t}
                     onClick={() => toggle({ tool: t })}
-                    className={`border-ink border px-2.5 py-1 text-[15px] transition-[background-color,color,opacity] ${
-                      lit ? "bg-ink text-paper" : "hover:bg-ink/10"
-                    } ${lit === false ? "opacity-30" : ""}`}
+                    className={`topic transition-[background-color,color,opacity] ${
+                      lit ? "bg-link-strong text-white" : ""
+                    } ${lit === false ? "opacity-35" : ""}`}
                   >
                     {t}
                   </button>
@@ -72,9 +72,9 @@ export default function Stack() {
                   <button
                     aria-pressed={!!pick && "id" in pick && pick.id === e.id}
                     onClick={() => toggle({ id: e.id })}
-                    className={`border-ink border px-2.5 py-1 text-sm transition-[background-color,color,opacity] ${
+                    className={`btn transition-[background-color,color,opacity] ${
                       e.kind === "job" ? "border-dashed" : ""
-                    } ${lit ? "bg-ink text-paper" : "hover:bg-ink/10"} ${lit === false ? "opacity-30" : ""}`}
+                    } ${lit ? "border-link-strong bg-link-strong hover:bg-link-strong text-white" : ""} ${lit === false ? "opacity-35" : ""}`}
                   >
                     {e.name}
                   </button>

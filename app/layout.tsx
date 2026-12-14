@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Archivo, Azeret_Mono } from "next/font/google";
+import { Hubot_Sans } from "next/font/google";
 import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
 import ThemeToggle, { themeScript } from "@/components/ThemeToggle";
 import { SITE_URL, links } from "@/data/site";
 
-const archivo = Archivo({
+const hubot = Hubot_Sans({
   subsets: ["latin"],
   axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-hubot",
 });
-const azeret = Azeret_Mono({ subsets: ["latin"], variable: "--font-azeret" });
 
 const description =
   "Backend and platform engineer in Bengaluru. Go services, deploy platforms, Terraform, Ansible and Nix.";
@@ -83,7 +82,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${azeret.variable} scroll-smooth`}
+      className={`${hubot.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <head>
@@ -96,30 +95,39 @@ export default function RootLayout({
         />
         <a
           href="#main"
-          className="focus:bg-ink focus:text-paper sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2"
+          className="focus:bg-paper focus:box sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2"
         >
           Skip to content
         </a>
-        <div className="relative mx-auto min-h-screen max-w-5xl">
-          <header className="border-rule bg-paper/90 sticky top-0 z-30 flex items-center justify-between border-b px-5 py-3 backdrop-blur sm:px-8">
-            <a href="#" className="semi-wide font-semibold">
-              vageesh.in
+        <header className="border-rule bg-paper-2/95 sticky top-0 z-30 border-b backdrop-blur">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+            <a href="#" className="flex min-w-0 items-center gap-2 text-[15px]">
+              <span className="text-ink-2">cryskram</span>
+              <span className="text-ink-2">/</span>
+              <span className="truncate font-semibold">vageesh.in</span>
+              <span className="border-rule text-ink-2 hidden rounded-full border px-2 text-xs sm:inline">
+                Public
+              </span>
             </a>
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2">
               <CommandPalette />
               <ThemeToggle />
             </div>
-          </header>
+          </div>
+        </header>
 
-          <main id="main">{children}</main>
+        <main id="main" className="mx-auto min-h-screen max-w-5xl">
+          {children}
+        </main>
 
-          <footer className="border-rule text-ink-2 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t px-5 py-6 font-mono text-xs sm:px-8">
+        <footer className="border-rule text-ink-2 border-t">
+          <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-x-6 gap-y-1 px-5 py-6 font-mono text-xs sm:px-8">
             <span>Vageesh G N, Bengaluru</span>
             <span>
               rev {rev}, built {drawn}
             </span>
-          </footer>
-        </div>
+          </div>
+        </footer>
       </body>
     </html>
   );

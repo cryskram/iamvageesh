@@ -5,7 +5,9 @@ import { branches, log, type Commit } from "@/data/log";
 import { projects } from "@/data/projects";
 import { jobs } from "@/data/site";
 
-const NODE_Y = 25; // px from the top of a row to its node, level with the subject line
+const NODE_Y = 25;
+const LANE_COLOR = ["bg-ink-2", "bg-link", "bg-done"]; // main, work, projects
+const LANE_STROKE = ["stroke-ink-2", "stroke-link", "stroke-done"]; // px from the top of a row to its node, level with the subject line
 const BEND = 26; // px a fork or merge curve takes to reach main
 const laneX = (l: number) => 11 + l * 20;
 const idx = (id: string) => log.findIndex((c) => c.id === id);
@@ -50,7 +52,7 @@ function Graph({ i }: { i: number }) {
       {segs.map((s, k) => (
         <span
           key={k}
-          className={`absolute w-[2px] ${s.lane === 0 ? "bg-ink" : "bg-ink-2"}`}
+          className={`absolute w-[2px] ${LANE_COLOR[s.lane]}`}
           style={{
             left: laneX(s.lane) - 1,
             top: s.from === "top" ? 0 : s.from,
@@ -72,7 +74,7 @@ function Graph({ i }: { i: number }) {
                 ? `M${laneX(curve.from)} ${NODE_Y} C${laneX(curve.from)} ${NODE_Y + BEND * 0.7} ${laneX(0)} ${NODE_Y + BEND * 0.3} ${laneX(0)} ${NODE_Y + BEND}`
                 : `M${laneX(curve.from)} ${NODE_Y + BEND} C${laneX(curve.from)} ${NODE_Y + BEND * 0.3} ${laneX(0)} ${NODE_Y + BEND * 0.7} ${laneX(0)} ${NODE_Y}`
             }
-            className="stroke-ink-2 fill-none"
+            className={`${LANE_STROKE[curve.from]} fill-none`}
             strokeWidth={2}
           />
         </svg>
@@ -80,10 +82,10 @@ function Graph({ i }: { i: number }) {
       <span
         className={`absolute rounded-full border-2 ${
           head
-            ? "border-accent bg-accent"
+            ? "border-accent bg-accent ring-accent/30 ring-4"
             : c.kind === "merge"
-              ? "border-ink bg-paper"
-              : "border-ink bg-ink"
+              ? "border-done bg-paper"
+              : `border-paper ${LANE_COLOR[c.lane]}`
         }`}
         style={{
           left: laneX(c.lane) - 6,
@@ -97,7 +99,7 @@ function Graph({ i }: { i: number }) {
 }
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const link = "underline underline-offset-4 hover:no-underline";
+const link = "link";
 
 function Body({ c }: { c: Commit }) {
   const p = projects.find((x) => x.id === c.project);
@@ -113,9 +115,12 @@ function Body({ c }: { c: Commit }) {
         </p>
       )}
       {plus.length > 0 && (
-        <ul className="mt-3 max-w-[66ch] space-y-1 font-mono text-[13px] leading-relaxed">
+        <ul className="box mt-3 max-w-[70ch] overflow-hidden font-mono text-[13px] leading-relaxed">
           {plus.map((line) => (
-            <li key={line} className="text-accent grid grid-cols-[1.2em_1fr]">
+            <li
+              key={line}
+              className="bg-add text-accent grid grid-cols-[1.6em_1fr] py-0.5 pr-3 pl-2"
+            >
               <span>+</span>
               <span className="text-ink">{line}</span>
             </li>
@@ -128,7 +133,7 @@ function Body({ c }: { c: Commit }) {
           <a
             href={`https://github.com/${c.repo}/commit/${c.sha}`}
             {...ext}
-            className="text-ink underline underline-offset-4 hover:no-underline"
+            className="link"
           >
             {c.sha}
           </a>{" "}
@@ -211,19 +216,23 @@ export default function Log() {
     <>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 font-mono text-sm">
         <span className="text-ink-2">$ git log --graph</span>
-        <div role="group" aria-label="Branch" className="flex gap-1">
+        <div
+          role="group"
+          aria-label="Branch"
+          className="box bg-paper-2 flex gap-0.5 p-0.5"
+        >
           {FILTERS.map((f) => (
             <button
               key={f.id}
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className={`border-rule border px-2 py-0.5 ${filter === f.id ? "bg-ink text-paper border-ink" : "hover:border-ink"}`}
+              className={`rounded-md border px-3 py-0.5 ${filter === f.id ? "border-rule bg-paper font-semibold shadow-sm" : "hover:bg-hover border-transparent"}`}
             >
               {f.label === "all" ? "--all" : f.label}
             </button>
           ))}
         </div>
-        <label className="border-rule focus-within:border-ink flex items-center border px-2 py-0.5">
+        <label className="box bg-paper focus-within:border-link-strong focus-within:ring-link-strong flex items-center px-2 py-1 focus-within:ring-1">
           <span className="text-ink-2">--grep=</span>
           <input
             value={grep}
@@ -248,7 +257,7 @@ export default function Log() {
               setGrep("");
               setFilter("all");
             }}
-            className="underline underline-offset-4 hover:no-underline"
+            className="link"
           >
             Clear the filter
           </button>
@@ -265,7 +274,7 @@ export default function Log() {
             >
               <Graph i={i} />
               <details open={c.open} className="group border-rule border-b">
-                <summary className="hover:bg-ink/[0.03] grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3 pr-1 [&::-webkit-details-marker]:hidden">
+                <summary className="hover:bg-paper-2 grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3 pr-1 [&::-webkit-details-marker]:hidden">
                   <span className="min-w-0">
                     <span className="text-ink-2 block font-mono text-xs sm:mr-3 sm:inline-block sm:w-[4.6rem]">
                       {c.date}
@@ -277,25 +286,18 @@ export default function Log() {
                     >
                       {c.subject}
                     </span>
-                    {c.refs && (
-                      <span className="ml-2 font-mono text-xs whitespace-nowrap">
-                        (
-                        {c.refs.map((r, k) => (
-                          <span
-                            key={r}
-                            className={
-                              r.startsWith("HEAD")
-                                ? "text-accent font-semibold"
-                                : "text-ink-2"
-                            }
-                          >
-                            {k > 0 && ", "}
-                            {r}
-                          </span>
-                        ))}
-                        )
+                    {c.refs?.map((r) => (
+                      <span
+                        key={r}
+                        className={`ml-2 ${
+                          r.startsWith("HEAD")
+                            ? "border-accent text-accent rounded-md border px-1.5 font-mono text-xs font-semibold whitespace-nowrap"
+                            : "ref"
+                        }`}
+                      >
+                        {r}
                       </span>
-                    )}
+                    ))}
                   </span>
                   <span className="text-ink-2 flex items-start gap-3 font-mono text-xs leading-6">
                     <span

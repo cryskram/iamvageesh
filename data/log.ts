@@ -25,11 +25,11 @@ export const log: Commit[] = [
     id: "site",
     lane: 0,
     date: "Dec 2026",
-    subject: "docs: rebuild vageesh.in as the log you are reading",
+    subject: "docs: rewrite vageesh.in as a git log",
     refs: ["HEAD -> main"],
     kind: "head",
     added: [
-      "Subjects are mine. Each SHA links to that repo's real first commit.",
+      "Commit subjects are my summaries. Each SHA is the repo's real first commit.",
       "Next.js, no analytics, no cookies.",
     ],
   },
@@ -111,7 +111,7 @@ export const log: Commit[] = [
     date: "Jul 2026",
     subject: "Merge branch 'samsung-rnd'",
     kind: "merge",
-    added: ["Internship complete."],
+    added: ["Six months of research, wrapped up in July 2026."],
   },
   {
     id: "echoself",
@@ -137,7 +137,8 @@ export const log: Commit[] = [
     id: "samsung",
     lane: 1,
     date: "Jan 2026",
-    subject: "feat(work): research intern at Samsung R&D Institute Bangalore",
+    subject:
+      "feat(work): join Samsung R&D Institute Bangalore as a research intern",
     job: "samsung",
   },
   {

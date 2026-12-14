@@ -28,8 +28,12 @@ export default function CommandPalette() {
         label: "Copy email address",
         hint: EMAIL,
         run: () => {
-          navigator.clipboard?.writeText(EMAIL).catch(() => {});
-          setNote(`Copied ${EMAIL}`);
+          // Only claim success once the browser confirms it (no clipboard on http, or when denied).
+          const fail = () => setNote(`Couldn't copy. The address is ${EMAIL}`);
+          if (!navigator.clipboard) return fail();
+          navigator.clipboard
+            .writeText(EMAIL)
+            .then(() => setNote(`Copied ${EMAIL}`), fail);
         },
       },
       { label: "Open resume (PDF)", hint: "new tab", run: () => open(RESUME) },
@@ -46,6 +50,12 @@ export default function CommandPalette() {
     ],
     [],
   );
+
+  useEffect(() => {
+    document
+      .getElementById(`cmd-${index}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [index]);
 
   const shown = actions.filter((a) =>
     `${a.label} ${a.hint}`.toLowerCase().includes(query.trim().toLowerCase()),
@@ -84,16 +94,16 @@ export default function CommandPalette() {
     <>
       <button
         onClick={show}
-        className="border-ink hover:bg-ink hover:text-paper hidden items-center gap-2 border px-2.5 py-1 text-sm sm:flex"
+        className="btn text-ink-2 hidden min-w-[13rem] justify-between font-normal sm:inline-flex"
+        aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K /"
       >
-        Jump to
-        <kbd className="font-mono text-[11px] opacity-70">⌘K</kbd>
+        Type / to search
+        <kbd className="border-rule rounded border px-1 font-mono text-[11px]">
+          ⌘K
+        </kbd>
       </button>
-      <button
-        onClick={show}
-        className="border-ink border px-2.5 py-1 text-sm sm:hidden"
-      >
+      <button onClick={show} className="btn sm:hidden" aria-haspopup="dialog">
         Menu
       </button>
 
@@ -101,7 +111,7 @@ export default function CommandPalette() {
         ref={dialog}
         aria-label="Command menu"
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
-        className="border-ink bg-paper text-ink m-auto mt-[12vh] w-[min(34rem,calc(100vw-2rem))] border-2 p-0"
+        className="box bg-paper text-ink m-auto mt-[12vh] w-[min(34rem,calc(100vw-2rem))] p-0 shadow-2xl"
       >
         <input
           autoFocus
@@ -122,7 +132,7 @@ export default function CommandPalette() {
           aria-label="Search commands"
           aria-controls="palette-list"
           aria-activedescendant={shown[index] ? `cmd-${index}` : undefined}
-          className="border-ink placeholder:text-ink-2 w-full border-b bg-transparent px-4 py-3 outline-none"
+          className="border-rule placeholder:text-ink-2 w-full border-b bg-transparent px-4 py-3 outline-none focus-visible:outline-none"
         />
         <ul
           id="palette-list"
@@ -137,8 +147,8 @@ export default function CommandPalette() {
               aria-selected={i === index}
               onMouseMove={() => setIndex(i)}
               onClick={() => runAt(i)}
-              className={`flex cursor-pointer justify-between gap-4 px-4 py-2 text-sm ${
-                i === index ? "bg-ink text-paper" : ""
+              className={`mx-2 flex cursor-pointer justify-between gap-4 rounded-md px-3 py-2 text-sm ${
+                i === index ? "bg-hover" : ""
               }`}
             >
               <span>{a.label}</span>
@@ -154,7 +164,7 @@ export default function CommandPalette() {
           )}
         </ul>
         <p
-          className="border-ink text-ink-2 border-t px-4 py-2 font-mono text-[11px]"
+          className="border-rule text-ink-2 border-t px-4 py-2 font-mono text-[11px]"
           role="status"
         >
           {note || "↑↓ to move, enter to run, esc to close"}

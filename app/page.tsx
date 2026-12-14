@@ -9,7 +9,7 @@ import { assertStackIsBacked } from "@/data/stack";
 assertStackIsBacked();
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const link = "underline underline-offset-4 hover:no-underline";
+const link = "link";
 
 function Section({
   id,
@@ -73,7 +73,7 @@ export default function Home() {
 
       <Section
         id="log"
-        aside="Jobs branch off main, projects run on their own lane. Open a commit to see what it added."
+        aside="Work branches off main and merges back. Side projects run on their own lane. Open any commit to see its diff."
       >
         <Log />
       </Section>
@@ -97,7 +97,7 @@ export default function Home() {
               things exactly as they were, and READMEs short enough to finish.
             </p>
           </div>
-          <dl className="border-ink self-start border-t text-[15px]">
+          <dl className="box self-start px-4 text-[15px]">
             {[
               ["Currently", "Backend at TapInvest"],
               ["Building", "CommitFM and Orbit"],
@@ -109,7 +109,7 @@ export default function Home() {
             ].map(([k, v]) => (
               <div
                 key={k}
-                className="border-rule grid grid-cols-[7.5rem_1fr] gap-3 border-b py-2.5"
+                className="border-rule grid grid-cols-[7.5rem_1fr] gap-3 border-b py-2.5 last:border-b-0"
               >
                 <dt className="text-ink-2">{k}</dt>
                 <dd>{v}</dd>
@@ -123,13 +123,17 @@ export default function Home() {
         id="orbit"
         aside="Where all of this is heading: an open-source platform that turns a single VM into a personal cloud."
       >
-        <div className="border-ink border">
-          <div className="border-rule flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b px-5 py-4">
-            <p className="font-medium">
-              <span className="border-ink-2 text-ink-2 mr-3 border px-1.5 py-0.5 font-mono text-xs">
-                draft
+        <div className="box">
+          <div className="border-rule bg-paper-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-t-md border-b px-5 py-3">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+              <span className="bg-ink-2 rounded-full px-3 py-1 font-medium text-white">
+                Draft
               </span>
-              orbit into main
+              <span className="text-ink-2">
+                <span className="text-ink font-semibold">cryskram</span> wants
+                to merge into <span className="ref">main</span> from{" "}
+                <span className="ref">orbit</span>
+              </span>
             </p>
             <a
               href="https://github.com/cryskram/orbit"
@@ -179,19 +183,18 @@ export default function Home() {
 
       <Section
         id="stack"
-        aside="Everything here is backed by something I built. Try it."
+        aside="Every tool here shows up in a job or project I can point to. Pick one to see where."
       >
         <Stack />
       </Section>
 
       <Section id="contact">
         <p className="max-w-[44ch] text-lg">
-          Want to talk about Go, deploys or Nix? Email is the fastest way to
-          reach me.
+          Happy to talk Go, deploys or Nix. Email gets the fastest reply.
         </p>
         <a
           href={`mailto:${EMAIL}`}
-          className="border-ink hover:bg-ink hover:text-paper mt-5 inline-block border-b-2 text-[clamp(1.1rem,3vw,1.9rem)] font-semibold break-all"
+          className="link mt-5 inline-block text-[clamp(1.1rem,3vw,1.9rem)] font-semibold break-all"
         >
           {EMAIL}
         </a>
@@ -223,8 +226,8 @@ export default function Home() {
           </ul>
         </div>
         <p className="text-ink-2 mt-16 text-xs">
-          Set in Archivo and Azeret Mono. No analytics, no cookies. Press /
-          anywhere to jump around.
+          Coloured like GitHub, set in Hubot Sans. No analytics, no cookies.
+          Press / anywhere to search.
         </p>
       </Section>
     </>

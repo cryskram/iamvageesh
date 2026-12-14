@@ -5,8 +5,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const ink = "#16181b";
-  const green = "#2c7a4b";
+  const ink = "#1f2328";
+  const green = "#1a7f37";
   return new ImageResponse(
     <div
       style={{
@@ -16,7 +16,7 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 64,
-        background: "#f7f7f5",
+        background: "#ffffff",
         color: ink,
       }}
     >
@@ -32,12 +32,12 @@ export default function OpengraphImage() {
           flexDirection: "column",
           fontSize: 26,
           fontFamily: "monospace",
-          color: "#686f77",
+          color: "#59636e",
         }}
       >
         <div style={{ display: "flex" }}>
           <span style={{ color: green }}>* (HEAD -&gt; main)</span>
-          <span>&nbsp;docs: rebuild vageesh.in as the log you are reading</span>
+          <span>&nbsp;docs: rewrite vageesh.in as a git log</span>
         </div>
         <div style={{ display: "flex" }}>
           * feat(orbit): start a self-hosted personal cloud

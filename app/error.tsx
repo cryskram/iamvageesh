@@ -15,10 +15,7 @@ export default function Error({
         Try loading it again. If it keeps failing, email me and I&apos;ll fix
         it.
       </p>
-      <button
-        onClick={reset}
-        className="border-ink bg-ink text-paper mt-8 border px-4 py-2"
-      >
+      <button onClick={reset} className="btn btn-primary mt-8">
         Load again
       </button>
     </section>

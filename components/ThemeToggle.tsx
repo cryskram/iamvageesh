@@ -17,7 +17,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="border-ink hover:bg-ink hover:text-paper border px-2.5 py-1 text-sm"
+      className="btn"
       aria-label="Switch between light and dark"
     >
       <span className="dark:hidden">Dark</span>
