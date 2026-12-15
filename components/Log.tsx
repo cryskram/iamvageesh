@@ -249,7 +249,7 @@ export default function Log() {
           />
         </label>
         <span className="text-ink-2 text-xs" aria-live="polite">
-          {shown} of {log.length} commits
+          showing {shown} of {log.length}
         </span>
       </div>
 

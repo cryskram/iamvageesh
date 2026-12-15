@@ -85,6 +85,14 @@ export const log: Commit[] = [
     project: "veridb",
   },
   {
+    id: "tapinvest-sre",
+    lane: 1,
+    date: "Oct 2026",
+    subject: "refactor(work): move to site reliability at TapInvest",
+    refs: ["tapinvest"],
+    added: ["Three months in, from backend engineering to SRE."],
+  },
+  {
     id: "kiln-nix",
     lane: 2,
     date: "Sep 2026",
@@ -109,7 +117,6 @@ export const log: Commit[] = [
     lane: 1,
     date: "Jul 2026",
     subject: "feat(work): join TapInvest as a backend engineering intern",
-    refs: ["tapinvest"],
     job: "tapinvest",
   },
   {
@@ -196,7 +203,7 @@ export const log: Commit[] = [
 
 /** Branch spans on the side lanes, as row indices: `tip` is the newest row, `base` the row it forked from main. */
 export const branches = [
-  { lane: 1 as Lane, tip: "tapinvest", base: "tapinvest", merged: false },
+  { lane: 1 as Lane, tip: "tapinvest-sre", base: "tapinvest", merged: false },
   { lane: 1 as Lane, tip: "samsung-merge", base: "samsung", merged: true },
   { lane: 2 as Lane, tip: "orbit", base: "campuswave", merged: false },
 ];

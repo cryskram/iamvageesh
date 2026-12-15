@@ -25,18 +25,6 @@ export default function CommandPalette() {
         run: () => go(sec.id),
       })),
       {
-        label: "Copy email address",
-        hint: "clipboard",
-        run: () => {
-          // Only claim success once the browser confirms it; otherwise hand off to the mail app.
-          const fail = () => (location.href = `mailto:${email()}`);
-          if (!navigator.clipboard) return fail();
-          navigator.clipboard
-            .writeText(email())
-            .then(() => setNote("Email address copied"), fail);
-        },
-      },
-      {
         label: "Write me an email",
         hint: "mail app",
         run: () => (location.href = `mailto:${email()}`),

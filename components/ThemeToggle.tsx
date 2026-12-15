@@ -38,6 +38,9 @@ export function toggleTheme(x = innerWidth - 40, y = 28) {
 }
 
 // Light unless the visitor chose dark. Runs before paint (inlined in <head>) so the page never flashes the wrong theme.
+// Play the splash once per session, never for reduced motion. Runs before paint.
+export const splashScript = `try{if(sessionStorage.getItem("splash")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-splash");else sessionStorage.setItem("splash","1")}catch(e){document.documentElement.classList.add("no-splash")}`;
+
 export const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function ThemeToggle() {

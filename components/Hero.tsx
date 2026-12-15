@@ -22,8 +22,8 @@ const rows: Row[] = [
           Vageesh G&nbsp;N
         </h1>
         <p className="mt-5 max-w-[34ch] text-xl leading-snug md:text-2xl">
-          I build backend services, and the platforms other engineers ship them
-          through.
+          I build backend systems and the infrastructure under them, then work
+          on keeping both boring at 3&nbsp;a.m.
         </p>
       </>
     ),
@@ -59,7 +59,7 @@ const rows: Row[] = [
     content: (
       <>
         <span className="text-ink-2">
-          {log.length} commits since {root.date}.
+          Building things since {root.date.split(" ")[1]}.
         </span>{" "}
         <a href="#log" className="link font-semibold">
           Read the log
@@ -92,7 +92,7 @@ export default function Hero() {
           const last = i === rows.length - 1;
           const y = head ? `calc(${H} * 0.5)` : `${NODE_Y}px`;
           const t = (extra: number) => ({
-            animationDelay: `${(i * STEP + extra).toFixed(2)}s`,
+            animationDelay: `calc(var(--splash) + ${(i * STEP + extra).toFixed(2)}s)`,
           });
           return (
             <li key={i} className="grid grid-cols-[64px_minmax(0,1fr)]">

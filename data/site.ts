@@ -29,7 +29,7 @@ export const jobs: Job[] = [
   {
     id: "tapinvest",
     org: "TapInvest",
-    role: "Backend engineering intern",
+    role: "Backend engineering intern, then SRE intern",
     when: "Jul 2026 – now",
     points: [
       "Go services behind investments, payments and portfolio management, and the integrations with external financial systems.",

@@ -20,40 +20,46 @@ export default function Orbit() {
 
   return (
     <div>
-      <div
-        role="tablist"
-        aria-label="Orbit lifecycle"
-        className="flex flex-wrap gap-2"
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") go((tab + 1) % TABS.length);
-          if (e.key === "ArrowLeft") go((tab + TABS.length - 1) % TABS.length);
-        }}
-      >
-        {TABS.map((t, i) => (
-          <button
-            key={t.id}
-            ref={(el) => {
-              refs.current[i] = el;
-            }}
-            role="tab"
-            id={`orbit-tab-${t.id}`}
-            aria-selected={tab === i}
-            aria-controls={`orbit-panel-${t.id}`}
-            tabIndex={tab === i ? 0 : -1}
-            onClick={() => setTab(i)}
-            className={`flex items-baseline gap-2 rounded-md border px-3 py-2 text-left transition-colors ${
-              tab === i
-                ? "border-ink-2 bg-paper shadow-sm"
-                : "hover:bg-hover border-transparent"
-            }`}
-          >
-            <span className="text-ink-2 font-mono text-xs">{i + 1}</span>
-            <span className="font-mono text-sm font-semibold">{t.label}</span>
-            <span className="text-ink-2 hidden text-sm sm:inline">
-              {t.hint}
-            </span>
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center gap-2">
+        <div
+          role="tablist"
+          aria-label="Orbit lifecycle"
+          className="flex flex-wrap items-center gap-2"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") go((tab + 1) % TABS.length);
+            if (e.key === "ArrowLeft")
+              go((tab + TABS.length - 1) % TABS.length);
+          }}
+        >
+          {TABS.map((t, i) => (
+            <button
+              key={t.id}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              role="tab"
+              id={`orbit-tab-${t.id}`}
+              aria-selected={tab === i}
+              aria-controls={`orbit-panel-${t.id}`}
+              tabIndex={tab === i ? 0 : -1}
+              onClick={() => setTab(i)}
+              className={`flex items-baseline gap-2 rounded-md border px-3 py-2 text-left transition-colors ${
+                tab === i
+                  ? "border-ink-2 bg-paper shadow-sm"
+                  : "hover:bg-hover border-transparent"
+              }`}
+            >
+              <span className="text-ink-2 font-mono text-xs">{i + 1}</span>
+              <span className="font-mono text-sm font-semibold">{t.label}</span>
+              <span className="text-ink-2 hidden text-sm sm:inline">
+                {t.hint}
+              </span>
+            </button>
+          ))}
+        </div>
+        <span className="border-warn text-warn bg-warn-soft ml-auto rounded-full border px-2.5 py-0.5 text-xs font-semibold">
+          Interactive demo
+        </span>
       </div>
 
       {TABS.map((t, i) => (
@@ -74,8 +80,8 @@ export default function Orbit() {
         </div>
       ))}
       <p className="text-ink-2 mt-3 text-xs">
-        Both run only in your browser. The real server is milestone M2, still
-        being built.
+        This is a demo that runs entirely in your browser: nothing here talks to
+        a real server. Orbit itself is still being built (milestone M2).
       </p>
     </div>
   );

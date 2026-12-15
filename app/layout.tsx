@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Hubot_Sans } from "next/font/google";
 import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
-import ThemeToggle, { themeScript } from "@/components/ThemeToggle";
+import ThemeToggle, {
+  splashScript,
+  themeScript,
+} from "@/components/ThemeToggle";
 import { SITE_URL, links } from "@/data/site";
 
 const hubot = Hubot_Sans({
@@ -87,8 +90,24 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
       </head>
       <body className="font-sans antialiased">
+        <div className="splash" aria-hidden="true">
+          <div className="font-mono text-sm sm:text-base">
+            <p className="flex items-center gap-3">
+              <span className="bg-accent ring-accent/25 h-2.5 w-2.5 rounded-full ring-4" />
+              <span>
+                <span className="text-ink-2">$ </span>
+                <span className="splash-type">git clone vageesh.in</span>
+              </span>
+            </p>
+            <p className="splash-done text-ink-2 mt-2 pl-[1.375rem]">
+              Cloning into &apos;vageesh&apos;...{" "}
+              <span className="text-accent">done.</span>
+            </p>
+          </div>
+        </div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

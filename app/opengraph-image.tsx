@@ -24,7 +24,7 @@ export default function OpengraphImage() {
         Vageesh G N
       </div>
       <div style={{ display: "flex", fontSize: 40, maxWidth: 900 }}>
-        Backend services, and the platforms other engineers ship them through.
+        Backend systems and the infrastructure under them, kept boring at 3 a.m.
       </div>
       <div
         style={{

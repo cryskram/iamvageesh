@@ -3,7 +3,7 @@ import Orbit from "@/components/Orbit";
 import Stack from "@/components/Stack";
 import { log } from "@/data/log";
 import { roadmap } from "@/data/orbit";
-import EmailButtons from "@/components/EmailButtons";
+import CommitMail from "@/components/CommitMail";
 import Hero from "@/components/Hero";
 import { RESUME, links, sections } from "@/data/site";
 import { assertStackIsBacked } from "@/data/stack";
@@ -199,10 +199,11 @@ export default function Home() {
 
       <Section id="contact">
         <p className="max-w-[44ch] text-lg">
-          Happy to talk Go, deploys or Nix. Email gets the fastest reply.
+          Happy to talk Go, deploys or Nix. Write a message below and it lands
+          in my inbox.
         </p>
-        <EmailButtons />
-        <div className="mt-12 font-mono text-sm">
+        <CommitMail />
+        <div className="mt-6 font-mono text-sm">
           <p className="text-ink-2">$ git remote -v</p>
           <ul className="mt-2 space-y-1">
             {[

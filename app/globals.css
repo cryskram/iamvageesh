@@ -20,6 +20,8 @@
   --draft: #59636e;
   --danger: #d1242f;
   --danger-soft: #ffebe9;
+  --warn: #9a6700;
+  --warn-soft: #fff8c5;
 }
 
 .dark {
@@ -39,6 +41,8 @@
   --draft: #656c76;
   --danger: #f85149;
   --danger-soft: rgb(248 81 73 / 0.15);
+  --warn: #d29922;
+  --warn-soft: rgb(187 128 9 / 0.15);
 }
 
 @theme inline {
@@ -57,6 +61,8 @@
   --color-draft: var(--draft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
     Arial, sans-serif;
@@ -295,6 +301,57 @@ body {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Splash: a git clone that types, finishes and lifts away. Once per session (see splashScript);
+   the hero's draw-in waits for it through --splash. */
+:root {
+  --splash: 1.35s;
+}
+.no-splash {
+  --splash: 0s;
+}
+.no-splash .splash {
+  display: none;
+}
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  pointer-events: none;
+  animation: splash-out 0.5s cubic-bezier(0.7, 0, 0.3, 1) 1.05s forwards;
+}
+.splash-type {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-right: 2px solid var(--accent);
+  animation: type 0.5s steps(20) 0.15s forwards;
+}
+.splash-done {
+  opacity: 0;
+  animation: fade-in 0.2s 0.75s forwards;
+}
+@keyframes type {
+  to {
+    width: 20ch;
+  }
+}
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes splash-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
