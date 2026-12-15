@@ -3,7 +3,8 @@ import OrbitRoute from "@/components/OrbitRoute";
 import Stack from "@/components/Stack";
 import { log } from "@/data/log";
 import { roadmap } from "@/data/orbit";
-import { EMAIL, RESUME, links, sections } from "@/data/site";
+import EmailButtons from "@/components/EmailButtons";
+import { RESUME, links, sections } from "@/data/site";
 import { assertStackIsBacked } from "@/data/stack";
 
 assertStackIsBacked();
@@ -49,26 +50,101 @@ function Section({
 
 const box = { done: "[x]", now: "[~]", next: "[ ]" };
 const since = log[log.length - 1].date.split(" ")[1];
+const topics = ["go", "kubernetes", "terraform", "ansible", "nix", "docker"];
 
 export default function Home() {
   return (
     <>
-      <header className="px-5 pt-14 pb-12 sm:px-8 md:pt-16 md:pb-14">
-        <p className="text-ink-2 font-mono text-sm">README.md</p>
-        <h1 className="semi-wide mt-6 text-[clamp(2.3rem,9vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.015em]">
-          Vageesh G&nbsp;N
-        </h1>
-        <p className="mt-6 max-w-[34ch] text-xl leading-snug md:text-2xl">
-          I build backend services, and the platforms other engineers ship them
-          through.
-        </p>
-        <p className="text-ink-2 mt-8 font-mono text-sm">
-          <span className="text-accent">HEAD -&gt; main</span>, {log.length}{" "}
-          commits since {since}.{" "}
-          <a href="#log" className={link}>
-            Read the log
+      <header className="grid gap-8 px-5 pt-10 pb-12 sm:px-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="box rise min-w-0 overflow-hidden">
+          <a
+            href="#log"
+            className="border-rule bg-paper-2 hover:bg-hover flex items-center gap-3 border-b px-4 py-2.5 text-sm"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://github.com/cryskram.png?size=48"
+              alt=""
+              width={20}
+              height={20}
+              className="rounded-full"
+            />
+            <span className="font-semibold">cryskram</span>
+            <span className="text-ink-2 min-w-0 flex-1 truncate">
+              {log[0].subject}
+            </span>
+            <span className="text-ink-2 hidden font-mono text-xs sm:inline">
+              {log[0].date}
+            </span>
+            <span className="shrink-0 font-semibold">{log.length} commits</span>
           </a>
-        </p>
+          <p className="border-rule flex items-center gap-2 border-b px-4 py-2.5 text-sm font-semibold">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              className="fill-ink-2"
+            >
+              <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1H7a2 2 0 0 1 1 .27A2 2 0 0 1 9 1h3.5A1.5 1.5 0 0 1 14 2.5v9a1.5 1.5 0 0 1-1.5 1.5H9.25a.75.75 0 0 0-.75.75.75.75 0 0 1-1 0 .75.75 0 0 0-.75-.75H3.5A1.5 1.5 0 0 1 2 11.5v-9Zm1.5 0v9h3.25c.27 0 .52.05.75.14V3a.5.5 0 0 0-.5-.5H3.5Zm5 .5v8.64c.23-.09.48-.14.75-.14h3.25v-9H9a.5.5 0 0 0-.5.5Z" />
+            </svg>
+            README.md
+          </p>
+          <div className="px-5 py-10 sm:px-8 md:py-14">
+            <h1 className="semi-wide text-[clamp(2.3rem,8vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.015em]">
+              Vageesh G&nbsp;N
+            </h1>
+            <p className="mt-5 max-w-[34ch] text-xl leading-snug md:text-2xl">
+              I build backend services, and the platforms other engineers ship
+              them through.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              <a href="#log" className="btn btn-primary">
+                Read the log
+              </a>
+              <a href="#orbit" className="btn">
+                See what&apos;s next
+              </a>
+            </div>
+            <p className="text-ink-2 mt-8 font-mono text-xs">
+              <span className="text-accent">HEAD -&gt; main</span>, {log.length}{" "}
+              commits since {since}
+            </p>
+          </div>
+        </div>
+
+        <aside className="rise text-[15px]" aria-label="About this repository">
+          <h2 className="font-semibold">About</h2>
+          <p className="mt-3">
+            Backend and platform engineer. Go services, deploy platforms, and
+            servers described in code.
+          </p>
+          <ul className="text-ink-2 mt-4 space-y-2 text-sm">
+            <li>Bengaluru, India</li>
+            {links.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} {...ext} className="link font-semibold">
+                  {l.href.replace(/^https:\/\/(www\.)?/, "")}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Topics">
+            {topics.map((t) => (
+              <li key={t}>
+                <a href="#stack" className="topic inline-block">
+                  {t}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <h2 className="border-rule mt-6 border-t pt-4 font-semibold">
+            Releases
+          </h2>
+          <p className="text-ink-2 mt-2 text-sm">
+            No releases published. Orbit is still a draft.
+          </p>
+        </aside>
       </header>
 
       <Section
@@ -82,19 +158,22 @@ export default function Home() {
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <div className="max-w-[60ch] space-y-4 text-lg leading-relaxed">
             <p>
-              I study AI and ML at BMSCE in Bengaluru, and the part I keep
-              coming back to is everything around the models: the services that
-              call them, the pipelines that feed them, and the machines they run
-              on.
+              I like technology most while it&apos;s changing, which works out,
+              because it never stops. Every few months there&apos;s a new
+              runtime, a new way to ship, or an old idea back with a better
+              name, and I want to know how each one actually works. Usually by
+              building something small with it, then breaking it on purpose.
             </p>
             <p>
-              So that&apos;s what I build. Go services, the platforms teams
-              deploy through, and a NixOS setup I can rebuild from a Git repo
-              when I break it, which I do.
+              These days that curiosity lands on backend and infrastructure: Go
+              services, the platforms code ships through, and servers I&apos;d
+              rather describe in a file than click together. Even my laptop is a
+              Git repo. NixOS rebuilds it exactly as it was, which is handy,
+              because I break it more often than I&apos;d like to admit.
             </p>
             <p>
-              I like tools that tell you what they just did, failures that leave
-              things exactly as they were, and READMEs short enough to finish.
+              I&apos;m studying at BMSCE in Bengaluru. The degree says AI and
+              ML. My browser history says everything else.
             </p>
           </div>
           <dl className="box self-start px-4 text-[15px]">
@@ -102,6 +181,7 @@ export default function Home() {
               ["Currently", "Backend at TapInvest"],
               ["Building", "CommitFM and Orbit"],
               ["Runs", "NixOS on niri"],
+              ["Learning", "Kubernetes, the hard way"],
               [
                 "Off the clock",
                 "Cartoons, and more sleep than this site suggests",
@@ -145,9 +225,12 @@ export default function Home() {
           </div>
           <div className="px-5 py-6">
             <p className="semi-wide max-w-[26ch] text-[clamp(1.4rem,3.2vw,2.2rem)] leading-tight font-semibold">
-              git push, and it&apos;s live at https://
-              <wbr />
-              &lt;app&gt;.vageesh.in
+              git push, and it&apos;s live at
+              <span className="block">
+                https://
+                <wbr />
+                &lt;app&gt;.vageesh.in
+              </span>
             </p>
             <div className="mt-8">
               <OrbitRoute />
@@ -194,12 +277,7 @@ export default function Home() {
         <p className="max-w-[44ch] text-lg">
           Happy to talk Go, deploys or Nix. Email gets the fastest reply.
         </p>
-        <a
-          href={`mailto:${EMAIL}`}
-          className="link mt-5 inline-block text-[clamp(1.1rem,3vw,1.9rem)] font-semibold break-all"
-        >
-          {EMAIL}
-        </a>
+        <EmailButtons />
         <div className="mt-12 font-mono text-sm">
           <p className="text-ink-2">$ git remote -v</p>
           <ul className="mt-2 space-y-1">

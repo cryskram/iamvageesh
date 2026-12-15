@@ -1,7 +1,9 @@
 import type { Job } from "@/types/project";
 
 export const SITE_URL = "https://www.vageesh.in";
-export const EMAIL = "vageeshgn2005@gmail.com";
+// Stored reversed and assembled on click, so the address never appears whole in the HTML or JS.
+const MAILBOX = "moc.liamg@5002nghseegav";
+export const email = () => [...MAILBOX].reverse().join("");
 export const RESUME = "/files/Resume.pdf";
 
 export const links = [

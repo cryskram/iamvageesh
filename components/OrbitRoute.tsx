@@ -1,32 +1,152 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Routing rules from orbit/docs/ARCHITECTURE.md: explicit DNS records win, the wildcard goes to the
-// Tunnel, and Traefik answers only for registered services. "notes" and "status" are imagined apps.
-const APPS = ["notes", "status"];
-const EDGE = ["Cloudflare edge", "Tunnel", "cloudflared on the VM", "Traefik"];
+// Tunnel, and Traefik answers only for registered apps. "notes" and "status" are imagined apps;
+// "deploying" one here is simulated in the browser.
+type Kind = "vercel" | "dashboard" | "app" | "missing";
 
-function route(name: string): { hops: string[]; end: string; ok: boolean } {
-  if (name === "" || name === "www")
-    return {
-      hops: ["Cloudflare DNS, explicit record"],
-      end: "Vercel: this website",
-      ok: true,
-    };
-  if (name === "orbit") return { hops: EDGE, end: "Orbit dashboard", ok: true };
-  if (APPS.includes(name))
-    return { hops: EDGE, end: `container: ${name}`, ok: true };
-  return {
-    hops: EDGE,
-    end: `404: nothing is registered as “${name}”`,
-    ok: false,
-  };
+const kindOf = (name: string, apps: string[]): Kind =>
+  name === "" || name === "www"
+    ? "vercel"
+    : name === "orbit"
+      ? "dashboard"
+      : apps.includes(name)
+        ? "app"
+        : "missing";
+
+type Row = { id: string; pre: string; label: string; end?: boolean };
+
+function tree(host: string, apps: string[]): Row[] {
+  const routers = ["orbit", ...apps, "none"];
+  return [
+    { id: "host", pre: "", label: `https://${host}` },
+    { id: "dns", pre: "└─ ", label: "Cloudflare DNS" },
+    { id: "explicit", pre: "   ├─ ", label: "explicit record" },
+    {
+      id: "vercel",
+      pre: "   │  └─ ",
+      label: "Vercel: this website",
+      end: true,
+    },
+    { id: "wild", pre: "   └─ ", label: "*.vageesh.in wildcard" },
+    { id: "tunnel", pre: "      └─ ", label: "Cloudflare Tunnel" },
+    { id: "cfd", pre: "         └─ ", label: "cloudflared on the VM" },
+    { id: "traefik", pre: "            └─ ", label: "Traefik" },
+    ...routers.map((r, i) => ({
+      id: `r:${r}`,
+      pre: `               ${i === routers.length - 1 ? "└─" : "├─"} `,
+      label:
+        r === "orbit"
+          ? "orbit → dashboard"
+          : r === "none"
+            ? "no match → 404"
+            : `${r} → container`,
+      end: true,
+    })),
+  ];
 }
+
+function path(kind: Kind, name: string): string[] {
+  const edge = ["host", "dns", "wild", "tunnel", "cfd", "traefik"];
+  if (kind === "vercel") return ["host", "dns", "explicit", "vercel"];
+  if (kind === "dashboard") return [...edge, "r:orbit"];
+  if (kind === "app") return [...edge, `r:${name}`];
+  return [...edge, "r:none"];
+}
+
+function response(kind: Kind, name: string): string[] {
+  if (kind === "vercel")
+    return ["HTTP/2 200", "server: Vercel", "content-type: text/html"];
+  if (kind === "missing")
+    // Traefik's real default body when no router matches.
+    return [
+      "HTTP/2 404",
+      "server: cloudflare",
+      "content-type: text/plain; charset=utf-8",
+      "",
+      "404 page not found",
+    ];
+  return [
+    "HTTP/2 200",
+    "server: cloudflare",
+    "content-type: text/html",
+    `x-orbit-app: ${kind === "dashboard" ? "dashboard" : name}`,
+  ];
+}
+
+const summary = (kind: Kind, host: string, name: string) =>
+  `${host}: ${
+    {
+      vercel: "served by Vercel, this website",
+      dashboard: "the Orbit dashboard",
+      app: `the ${name} container`,
+      missing: "404, nothing is registered under this name",
+    }[kind]
+  }.`;
+
+const deploySteps = (n: string) => [
+  `remote: building ${n} from main`,
+  "remote: image built",
+  `remote: starting container ${n}`,
+  "remote: health check passed",
+  `remote: route added for ${n}.vageesh.in`,
+  `remote: live at https://${n}.vageesh.in`,
+];
+
+const PRESETS = ["www", "orbit", "notes", "blog"];
 
 export default function OrbitRoute() {
   const [name, setName] = useState("notes");
-  const r = route(name);
+  const [apps, setApps] = useState(["notes", "status"]);
+  const [log, setLog] = useState<string[] | null>(null);
+  const timers = useRef<number[]>([]);
+
+  const host = name ? `${name}.vageesh.in` : "vageesh.in";
+  const kind = kindOf(name, apps);
+  const lit = new Set(path(kind, name));
+
+  const stop = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+  useEffect(() => stop, []);
+
+  const pick = (n: string) => {
+    stop();
+    setLog(null);
+    setName(n);
+  };
+
+  const deploy = () => {
+    const steps = deploySteps(name);
+    const n = name;
+    const gap = matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : 280;
+    stop();
+    setLog([]);
+    steps.forEach((_, i) =>
+      timers.current.push(
+        window.setTimeout(
+          () => {
+            setLog(steps.slice(0, i + 1));
+            // Keep the tree short: the two imagined apps plus the latest three deploys.
+            if (i === steps.length - 1)
+              setApps((a) => [...a.filter((x) => x !== n), n].slice(-5));
+          },
+          gap * (i + 1),
+        ),
+      ),
+    );
+    timers.current.push(
+      window.setTimeout(
+        () => setLog(null),
+        gap * steps.length + (gap ? 1400 : 0),
+      ),
+    );
+  };
 
   return (
     <div className="box">
@@ -40,24 +160,24 @@ export default function OrbitRoute() {
             id="orbit-host"
             value={name}
             onChange={(e) =>
-              setName(
+              pick(
                 e.target.value
                   .toLowerCase()
                   .replace(/[^a-z0-9-]/g, "")
-                  .slice(0, 63),
+                  .slice(0, 30),
               )
             }
             spellCheck={false}
             autoComplete="off"
-            className="w-28 min-w-0 bg-transparent px-1 py-1.5 outline-none focus-visible:outline-none"
+            className="w-24 min-w-0 bg-transparent px-1 py-1.5 outline-none focus-visible:outline-none"
           />
           <span className="text-ink-2 pr-2">.vageesh.in</span>
         </div>
         <div className="flex flex-wrap gap-1.5 text-sm">
-          {["notes", "orbit", "www", "anything"].map((n) => (
+          {PRESETS.map((n) => (
             <button
               key={n}
-              onClick={() => setName(n)}
+              onClick={() => pick(n)}
               aria-pressed={name === n}
               className="btn px-2 py-0 font-mono text-xs"
             >
@@ -67,48 +187,88 @@ export default function OrbitRoute() {
         </div>
       </div>
 
-      {/* Stable live region: the list below remounts per hostname to replay its animation. */}
       <p className="sr-only" aria-live="polite">
-        {`${name ? `${name}.` : ""}vageesh.in goes through ${r.hops.join(", ")}, to ${r.end}.`}
+        {log ? log.at(-1) : summary(kind, host, name)}
       </p>
-      <ol
-        key={name}
-        aria-label="Request path"
-        className="flex flex-col gap-2 p-3 sm:p-4 md:flex-row md:items-stretch md:gap-0"
-      >
-        {["Browser", ...r.hops].map((h, i) => (
-          <li
-            key={h}
-            className="hop-in flex items-center md:flex-1"
-            style={{ animationDelay: `${i * 90}ms` }}
-          >
-            <span className="box bg-paper-2 w-full px-2.5 py-2 text-sm md:text-center">
-              {h}
-            </span>
-            <span
-              aria-hidden="true"
-              className="bg-rule hidden h-px w-4 shrink-0 md:block"
-            />
-          </li>
-        ))}
-        <li
-          className="hop-in flex md:flex-[1.3]"
-          style={{ animationDelay: `${(r.hops.length + 1) * 90}ms` }}
+
+      <div className="grid gap-4 p-3 sm:p-4 md:grid-cols-2">
+        <ol
+          aria-hidden="true"
+          className="overflow-x-auto font-mono text-[13px] leading-6 whitespace-pre"
         >
-          <span
-            className={`flex w-full items-center rounded-md border px-2.5 py-2 text-sm font-medium md:justify-center md:text-center ${
-              r.ok
-                ? "border-accent bg-add text-accent"
-                : "border-rule text-ink-2 border-dashed"
-            }`}
-          >
-            {r.end}
-          </span>
-        </li>
-      </ol>
+          {tree(host, apps).map((r) => {
+            const on = lit.has(r.id);
+            return (
+              <li
+                key={r.id}
+                className={`transition-opacity duration-300 ${on ? "" : "opacity-35"}`}
+              >
+                <span className="text-ink-2">{r.pre}</span>
+                <span
+                  className={
+                    on && r.end
+                      ? `rounded-md px-1.5 py-0.5 font-semibold ${r.id === "r:none" ? "bg-danger-soft text-danger" : "bg-add text-accent"}`
+                      : on
+                        ? "text-ink"
+                        : "text-ink-2"
+                  }
+                >
+                  {r.label}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div className="bg-paper-2 border-rule flex min-h-56 flex-col rounded-md border p-3 font-mono text-[13px] leading-6">
+          {log ? (
+            <>
+              <p>
+                <span className="text-ink-2">$</span> git push orbit main
+              </p>
+              {log.map((l, i) => (
+                <p key={l} className={i === 5 ? "text-accent" : "text-ink-2"}>
+                  {l}
+                </p>
+              ))}
+            </>
+          ) : (
+            <>
+              <p className="break-all">
+                <span className="text-ink-2">$</span> curl -si https://{host}
+              </p>
+              {response(kind, name).map((l, i) => (
+                <p
+                  key={i}
+                  className={
+                    i > 0
+                      ? "text-ink-2 break-all"
+                      : kind === "missing"
+                        ? "text-danger font-semibold"
+                        : "text-accent font-semibold"
+                  }
+                >
+                  {l || "\u00a0"}
+                </p>
+              ))}
+              {kind === "missing" && (
+                <div className="mt-auto pt-4 font-sans">
+                  <p className="text-ink-2 text-sm">
+                    Nothing lives at {host} yet.
+                  </p>
+                  <button onClick={deploy} className="btn btn-primary mt-2">
+                    Deploy {name} with git push
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+
       <p className="text-ink-2 border-rule border-t px-3 py-2 text-xs sm:px-4">
-        How routing will work once ingress lands in M3. The VM opens no inbound
-        ports: traffic only arrives through the Tunnel it dials out.
+        A sketch of how routing will work once ingress lands in M3. The VM opens
+        no inbound ports, and the deploy above runs only in your browser.
       </p>
     </div>
   );

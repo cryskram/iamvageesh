@@ -18,6 +18,8 @@
   --add: #dafbe1;
   --primary: #1f883d;
   --draft: #59636e;
+  --danger: #d1242f;
+  --danger-soft: #ffebe9;
 }
 
 .dark {
@@ -35,6 +37,8 @@
   --add: rgb(46 160 67 / 0.15);
   --primary: #238636;
   --draft: #656c76;
+  --danger: #f85149;
+  --danger-soft: rgb(248 81 73 / 0.15);
 }
 
 @theme inline {
@@ -51,6 +55,8 @@
   --color-hover: var(--hover);
   --color-add: var(--add);
   --color-draft: var(--draft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
     Arial, sans-serif;
@@ -171,7 +177,51 @@ body {
   animation: hop 260ms ease-out both;
 }
 
+/* GitHub's page-load bar: fills, then fades. CSS only, so content never waits on it. */
+@keyframes load-fill {
+  from {
+    transform: scaleX(0);
+  }
+  60% {
+    transform: scaleX(0.85);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes load-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.load-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: var(--link-strong);
+  transform-origin: left;
+  pointer-events: none;
+  animation:
+    load-fill 1s cubic-bezier(0.2, 0.7, 0.3, 1) both,
+    load-fade 0.35s 1s forwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise {
+  animation: rise 0.5s 0.25s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .load-bar {
+    display: none;
+  }
+  .rise,
   .hop-in {
     animation: none;
   }
