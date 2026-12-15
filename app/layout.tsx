@@ -18,10 +18,8 @@ const description =
   "Vageesh G N (cryskram), backend and infrastructure engineer in Bengaluru. Building CommitFM and Orbit with Go, Terraform, Ansible and Nix.";
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f8fa" },
-  ],
+  // The site is dark whatever the OS says; flip() swaps this when the visitor switches.
+  themeColor: "#151b23",
   colorScheme: "dark light",
 };
 
@@ -78,7 +76,7 @@ const person = {
     "@type": "Place",
     name: "Bengaluru, India",
   },
-  alumniOf: {
+  affiliation: {
     "@type": "CollegeOrUniversity",
     name: education.org,
   },
