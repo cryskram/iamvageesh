@@ -95,14 +95,13 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <div className="splash" aria-hidden="true">
           <div className="text-ink-2 w-[min(34rem,calc(100vw-2.5rem))] font-mono text-xs leading-6 sm:text-sm">
-            <p className="text-ink flex items-center gap-3">
-              <span className="bg-accent ring-accent/25 h-2.5 w-2.5 shrink-0 rounded-full ring-4" />
+            <p className="text-ink">
               <span>
                 <span className="text-ink-2">$ </span>
                 <span className="splash-type">git clone vageesh.in</span>
               </span>
             </p>
-            <div className="mt-2 pl-[1.375rem]">
+            <div className="mt-2">
               <p
                 className="splash-line"
                 style={{ "--d": "1.15s" } as React.CSSProperties}
@@ -150,12 +149,13 @@ export default function RootLayout({
         <header className="border-rule bg-paper-2/95 sticky top-0 z-30 border-b backdrop-blur">
           <div className="scroll-progress" aria-hidden="true" />
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-            <a href="#" className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="bg-accent ring-accent/25 h-2.5 w-2.5 rounded-full ring-4"
-              />
-              <span className="semi-wide font-semibold">vageesh.in</span>
+            <a
+              href="#"
+              aria-label="cryskram/vageesh.in, back to top"
+              className="font-mono text-sm whitespace-nowrap hover:underline"
+            >
+              <span className="text-ink-2 max-[379px]:hidden">cryskram / </span>
+              <span className="font-semibold">vageesh.in</span>
             </a>
             <div className="flex shrink-0 items-center gap-2">
               <CommandPalette />
