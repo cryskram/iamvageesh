@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RESUME, email, links, sections } from "@/data/site";
+import { RESUME, links, sections } from "@/data/site";
 import { toggleTheme } from "./ThemeToggle";
 
 type Action = { label: string; hint: string; run: () => void };
@@ -25,9 +25,12 @@ export default function CommandPalette() {
         run: () => go(sec.id),
       })),
       {
-        label: "Write me an email",
-        hint: "mail app",
-        run: () => (location.href = `mailto:${email()}`),
+        label: "Leave me a message",
+        hint: "contact",
+        run: () => {
+          go("contact");
+          document.getElementById("commit-msg")?.focus({ preventScroll: true });
+        },
       },
       { label: "Open resume (PDF)", hint: "new tab", run: () => open(RESUME) },
       ...links.map((l) => ({
@@ -79,8 +82,9 @@ export default function CommandPalette() {
   const runAt = (i: number) => {
     const a = shown[i];
     if (!a) return;
+    // Close first: closing returns focus to the opener, which would undo an action's focus().
+    dialog.current?.close();
     a.run();
-    if (!a.label.startsWith("Copy")) dialog.current?.close();
   };
 
   return (

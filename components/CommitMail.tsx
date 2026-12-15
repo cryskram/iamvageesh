@@ -19,7 +19,11 @@ export default function CommitMail() {
           setNote("Write a message first. Anything works, even “hi”.");
           return input.current?.focus();
         }
-        setNote("Opening your mail app with that as the subject.");
+        // No mail app set up? The click is a user gesture, so the address can also go to the clipboard.
+        navigator.clipboard?.writeText(email()).catch(() => {});
+        setNote(
+          "Opening your mail app. The address is on your clipboard too, in case it doesn't open.",
+        );
         location.href = `mailto:${email()}?subject=${encodeURIComponent(m)}`;
       }}
     >

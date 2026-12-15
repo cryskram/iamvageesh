@@ -103,7 +103,7 @@ function Graph({ i }: { i: number }) {
 }
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const link = "link";
+const link = "link inline-block py-1";
 
 function Body({ c }: { c: Commit }) {
   const p = projects.find((x) => x.id === c.project);
