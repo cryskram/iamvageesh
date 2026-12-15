@@ -100,6 +100,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <header className="border-rule bg-paper-2/95 sticky top-0 z-30 border-b backdrop-blur">
+          <div className="scroll-progress" aria-hidden="true" />
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
             <a href="#" className="flex items-center gap-2.5">
               <span

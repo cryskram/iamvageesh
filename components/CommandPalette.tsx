@@ -50,7 +50,7 @@ export default function CommandPalette() {
       {
         label: "Switch light / dark",
         hint: "theme",
-        run: toggleTheme,
+        run: () => toggleTheme(),
       },
     ],
     [],

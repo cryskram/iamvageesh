@@ -1,5 +1,5 @@
 import Log from "@/components/Log";
-import OrbitRoute from "@/components/OrbitRoute";
+import Orbit from "@/components/Orbit";
 import Stack from "@/components/Stack";
 import { log } from "@/data/log";
 import { roadmap } from "@/data/orbit";
@@ -51,33 +51,6 @@ function Section({
 
 const box = { done: "[x]", now: "[~]", next: "[ ]" };
 const done = roadmap.filter((m) => m.status === "done").length;
-// What exists in the orbit repo today (infra/cloudpe, flake.nix), and how far along it is.
-const iac = [
-  {
-    file: "infra/cloudpe/main.tf",
-    what: "Network, router, an egress-only firewall and the VM",
-    status: "written, first plan next",
-    done: false,
-  },
-  {
-    file: "cloud-init.yaml",
-    what: "First boot: updates, then Tailscale",
-    status: "written",
-    done: false,
-  },
-  {
-    file: "flake.nix",
-    what: "The dev shell, with Terraform pinned",
-    status: "done",
-    done: true,
-  },
-  {
-    file: "Traefik and Docker",
-    what: "Routing and containers on the VM",
-    status: "M3 onwards",
-    done: false,
-  },
-];
 
 export default function Home() {
   return (
@@ -180,28 +153,11 @@ export default function Home() {
               <span className="block">git push ships what runs on it.</span>
             </p>
             <p className="text-ink-2 mt-3 max-w-[60ch]">
-              No clicking around a cloud console. The network, the firewall and
-              the VM are a Terraform file, first boot is cloud-init, and the
-              tooling is pinned in a Nix flake.
+              No clicking around a cloud console. The server is code, and so is
+              everything that runs on it. Try both steps below.
             </p>
-            <ul className="box mt-6 overflow-hidden text-sm">
-              {iac.map((r) => (
-                <li
-                  key={r.file}
-                  className="border-rule grid gap-x-6 gap-y-1 border-b px-4 py-2.5 last:border-b-0 sm:grid-cols-[14rem_minmax(0,1fr)_auto]"
-                >
-                  <span className="font-mono text-[13px]">{r.file}</span>
-                  <span className="text-ink-2">{r.what}</span>
-                  <span
-                    className={`font-mono text-xs sm:text-right ${r.done ? "text-accent" : "text-ink-2"}`}
-                  >
-                    {r.status}
-                  </span>
-                </li>
-              ))}
-            </ul>
             <div className="mt-8">
-              <OrbitRoute />
+              <Orbit />
             </div>
           </div>
           <div className="border-rule grid gap-8 border-t px-5 py-6 md:grid-cols-[minmax(0,1fr)_15rem]">

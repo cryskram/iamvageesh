@@ -84,7 +84,7 @@ function Graph({ i }: { i: number }) {
         </svg>
       )}
       <span
-        className={`absolute rounded-full border-2 ${
+        className={`absolute rounded-full border-2 transition-transform duration-200 group-hover/row:scale-150 ${
           head
             ? "border-accent bg-accent ring-accent/30 ring-4"
             : c.kind === "merge"
@@ -274,10 +274,13 @@ export default function Log() {
           return (
             <li
               key={c.id}
-              className={`grid grid-cols-[64px_minmax(0,1fr)] transition-opacity ${dim ? "opacity-25" : ""}`}
+              className={`group/row grid grid-cols-[64px_minmax(0,1fr)] transition-opacity ${dim ? "opacity-25" : ""}`}
             >
               <Graph i={i} />
-              <details open={c.open} className="group border-rule border-b">
+              <details
+                open={c.open}
+                className="group reveal border-rule border-b"
+              >
                 <summary className="hover:bg-paper-2 grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3 pr-1 [&::-webkit-details-marker]:hidden">
                   <span className="min-w-0">
                     <span className="text-ink-2 block font-mono text-xs sm:mr-3 sm:inline-block sm:w-[4.6rem]">

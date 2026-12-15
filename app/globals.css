@@ -214,6 +214,89 @@ body {
   animation: rise 0.5s ease-out both;
 }
 
+/* Motion tied to what the visitor does. All of it is skipped for reduced motion (below),
+   and browsers without scroll timelines or ::details-content simply show the static page. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: scale(0.92);
+  }
+}
+@keyframes ease-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.scroll-progress {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .scroll-progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @supports selector(::details-content) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.3s ease,
+        content-visibility 0.3s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+  dialog[open] {
+    animation: ease-in 0.18s ease-out;
+  }
+  dialog[open]::backdrop {
+    animation: fade 0.18s ease-out;
+  }
+  .topic[aria-pressed="true"],
+  .btn[aria-pressed="true"] {
+    animation: nudge 0.25s ease-out;
+  }
+}
+/* Theme switch spreads from the button as a circle (View Transitions); the default cross-fade is off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grow-down,
   .pop,
