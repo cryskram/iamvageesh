@@ -303,7 +303,7 @@ body {
   mix-blend-mode: normal;
 }
 
-/* Splash: a git clone that types, finishes and lifts away. Once per session (see splashScript);
+/* Splash: a git clone that types, finishes and lifts away. Every load, skipped for reduced motion (see splashScript);
    the hero's draw-in waits for it through --splash. */
 :root {
   --splash: 3.75s;
