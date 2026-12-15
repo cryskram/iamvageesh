@@ -15,7 +15,7 @@ export const projects: Project[] = [
     ],
     tools: ["Next.js", "TypeScript", "Redis", "MongoDB"],
     repo: gh("commitfm"),
-    live: "https://commitfm.vercel.app",
+    live: "https://commitfm.vageesh.in",
   },
   {
     id: "orbit",
