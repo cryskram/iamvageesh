@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hubot_Sans } from "next/font/google";
 import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
@@ -6,7 +6,7 @@ import ThemeToggle, {
   splashScript,
   themeScript,
 } from "@/components/ThemeToggle";
-import { SITE_URL, links } from "@/data/site";
+import { SITE_URL, education, links } from "@/data/site";
 
 const hubot = Hubot_Sans({
   subsets: ["latin"],
@@ -15,12 +15,20 @@ const hubot = Hubot_Sans({
 });
 
 const description =
-  "Backend and platform engineer in Bengaluru. Go services, deploy platforms, Terraform, Ansible and Nix.";
+  "Vageesh G N (cryskram), backend and infrastructure engineer in Bengaluru. Building CommitFM and Orbit with Go, Terraform, Ansible and Nix.";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0d1117" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fa" },
+  ],
+  colorScheme: "dark light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vageesh G N, backend and platform engineer",
+    default: "Vageesh G N, backend and infrastructure engineer",
     template: "%s | Vageesh G N",
   },
   description,
@@ -41,6 +49,10 @@ export const metadata: Metadata = {
   verification: { google: "w5AEpKTK4j7WT2iTr-uW4B__Q29_Vxk27xneiA4XahY" },
   keywords: [
     "Vageesh G N",
+    "Vageesh GN",
+    "cryskram",
+    "CommitFM",
+    "Orbit",
     "backend engineer",
     "DevOps",
     "Go",
@@ -52,12 +64,24 @@ export const metadata: Metadata = {
   authors: [{ name: "Vageesh G N", url: SITE_URL }],
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+// ProfilePage + Person: how Google ties the name, the handle and the profiles to this site.
+const person = {
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: "Vageesh G N",
+  alternateName: ["Vageesh GN", "cryskram"],
   url: SITE_URL,
-  jobTitle: "Backend and platform engineer",
+  image: `${SITE_URL}/opengraph-image`,
+  jobTitle: "Backend and infrastructure engineer",
+  description,
+  homeLocation: {
+    "@type": "Place",
+    name: "Bengaluru, India",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: education.org,
+  },
   sameAs: links.map((l) => l.href),
   knowsAbout: [
     "Go",
@@ -69,6 +93,27 @@ const jsonLd = {
     "PostgreSQL",
     "AWS",
     "GCP",
+  ],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profile`,
+      url: SITE_URL,
+      name: "Vageesh G N",
+      mainEntity: { "@id": person["@id"] },
+    },
+    person,
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "vageesh.in",
+      author: { "@id": person["@id"] },
+    },
   ],
 };
 

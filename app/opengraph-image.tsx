@@ -1,12 +1,13 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Vageesh G N, backend and platform engineer";
+export const alt =
+  "Vageesh G N: backend systems and the infrastructure under them";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const ink = "#1f2328";
-  const green = "#1a7f37";
+  const ink = "#f0f6fc";
+  const green = "#3fb950";
   return new ImageResponse(
     <div
       style={{
@@ -16,7 +17,7 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 64,
-        background: "#ffffff",
+        background: "#0d1117",
         color: ink,
       }}
     >
@@ -32,7 +33,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           fontSize: 26,
           fontFamily: "monospace",
-          color: "#59636e",
+          color: "#9198a1",
         }}
       >
         <div style={{ display: "flex" }}>
