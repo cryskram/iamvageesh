@@ -153,8 +153,8 @@ export default function Home() {
               <span className="block">git push ships what runs on it.</span>
             </p>
             <p className="text-ink-2 mt-3 max-w-[60ch]">
-              No clicking around a cloud console. The server is code, and so is
-              everything that runs on it. Try both steps below.
+              A small Heroku of my own: push an app, get a URL, and keep every
+              app on one server I control.
             </p>
             <div className="mt-8">
               <Orbit />

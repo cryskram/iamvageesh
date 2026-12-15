@@ -3,7 +3,7 @@ import { jobs } from "./site";
 
 // Ordered from what users touch down to the metal.
 export const layers = [
-  { name: "Product", tools: ["Next.js", "React", "Flutter"] },
+  { name: "Product", tools: ["Next.js", "Flutter"] },
   {
     name: "Services",
     tools: ["Go", "Python", "TypeScript", "Dart", "FastAPI", "GraphQL", "MCP"],

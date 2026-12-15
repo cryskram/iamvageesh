@@ -13,7 +13,7 @@ export const projects: Project[] = [
       "The song is generated in the browser from your commit history, so the same year always plays the same track.",
       "The whole site is a workstation: type commitfm spin @username in its terminal, or open the command palette.",
     ],
-    tools: ["Next.js", "React", "TypeScript", "Redis", "MongoDB"],
+    tools: ["Next.js", "TypeScript", "Redis", "MongoDB"],
     repo: gh("commitfm"),
     live: "https://commitfm.vercel.app",
   },
