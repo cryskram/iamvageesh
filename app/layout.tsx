@@ -89,7 +89,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans antialiased">
-        <div className="load-bar" aria-hidden="true" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -102,14 +101,12 @@ export default function RootLayout({
         </a>
         <header className="border-rule bg-paper-2/95 sticky top-0 z-30 border-b backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-            <a href="#" className="flex min-w-0 items-center gap-2 text-[15px]">
-              <span className="text-ink-2 hidden min-[360px]:inline">
-                cryskram /
-              </span>
-              <span className="truncate font-semibold">vageesh.in</span>
-              <span className="border-rule text-ink-2 hidden rounded-full border px-2 text-xs sm:inline">
-                Public
-              </span>
+            <a href="#" className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="bg-accent ring-accent/25 h-2.5 w-2.5 rounded-full ring-4"
+              />
+              <span className="semi-wide font-semibold">vageesh.in</span>
             </a>
             <div className="flex shrink-0 items-center gap-2">
               <CommandPalette />

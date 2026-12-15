@@ -20,6 +20,13 @@ export interface Commit {
 
 export const LANES = ["main", "work", "projects"] as const;
 
+// Graph drawing, shared by the hero and the log so their lanes line up.
+export const NODE_Y = 25; // px from the top of a row to its node, level with the first text line
+export const BEND = 26; // px a fork or merge curve takes to reach main
+export const laneX = (l: number) => 11 + l * 20;
+export const LANE_COLOR = ["bg-ink-2", "bg-link", "bg-done"]; // main, work, projects
+export const LANE_STROKE = ["stroke-ink-2", "stroke-link", "stroke-done"];
+
 export const log: Commit[] = [
   {
     id: "site",

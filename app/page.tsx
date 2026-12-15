@@ -4,6 +4,7 @@ import Stack from "@/components/Stack";
 import { log } from "@/data/log";
 import { roadmap } from "@/data/orbit";
 import EmailButtons from "@/components/EmailButtons";
+import Hero from "@/components/Hero";
 import { RESUME, links, sections } from "@/data/site";
 import { assertStackIsBacked } from "@/data/stack";
 
@@ -49,103 +50,12 @@ function Section({
 }
 
 const box = { done: "[x]", now: "[~]", next: "[ ]" };
-const since = log[log.length - 1].date.split(" ")[1];
-const topics = ["go", "kubernetes", "terraform", "ansible", "nix", "docker"];
+const done = roadmap.filter((m) => m.status === "done").length;
 
 export default function Home() {
   return (
     <>
-      <header className="grid gap-8 px-5 pt-10 pb-12 sm:px-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_16rem]">
-        <div className="box rise min-w-0 overflow-hidden">
-          <a
-            href="#log"
-            className="border-rule bg-paper-2 hover:bg-hover flex items-center gap-3 border-b px-4 py-2.5 text-sm"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://github.com/cryskram.png?size=48"
-              alt=""
-              width={20}
-              height={20}
-              className="rounded-full"
-            />
-            <span className="font-semibold">cryskram</span>
-            <span className="text-ink-2 min-w-0 flex-1 truncate">
-              {log[0].subject}
-            </span>
-            <span className="text-ink-2 hidden font-mono text-xs sm:inline">
-              {log[0].date}
-            </span>
-            <span className="shrink-0 font-semibold">{log.length} commits</span>
-          </a>
-          <p className="border-rule flex items-center gap-2 border-b px-4 py-2.5 text-sm font-semibold">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              width="16"
-              height="16"
-              className="fill-ink-2"
-            >
-              <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1H7a2 2 0 0 1 1 .27A2 2 0 0 1 9 1h3.5A1.5 1.5 0 0 1 14 2.5v9a1.5 1.5 0 0 1-1.5 1.5H9.25a.75.75 0 0 0-.75.75.75.75 0 0 1-1 0 .75.75 0 0 0-.75-.75H3.5A1.5 1.5 0 0 1 2 11.5v-9Zm1.5 0v9h3.25c.27 0 .52.05.75.14V3a.5.5 0 0 0-.5-.5H3.5Zm5 .5v8.64c.23-.09.48-.14.75-.14h3.25v-9H9a.5.5 0 0 0-.5.5Z" />
-            </svg>
-            README.md
-          </p>
-          <div className="px-5 py-10 sm:px-8 md:py-14">
-            <h1 className="semi-wide text-[clamp(2.3rem,8vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.015em]">
-              Vageesh G&nbsp;N
-            </h1>
-            <p className="mt-5 max-w-[34ch] text-xl leading-snug md:text-2xl">
-              I build backend services, and the platforms other engineers ship
-              them through.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-2">
-              <a href="#log" className="btn btn-primary">
-                Read the log
-              </a>
-              <a href="#orbit" className="btn">
-                See what&apos;s next
-              </a>
-            </div>
-            <p className="text-ink-2 mt-8 font-mono text-xs">
-              <span className="text-accent">HEAD -&gt; main</span>, {log.length}{" "}
-              commits since {since}
-            </p>
-          </div>
-        </div>
-
-        <aside className="rise text-[15px]" aria-label="About this repository">
-          <h2 className="font-semibold">About</h2>
-          <p className="mt-3">
-            Backend and platform engineer. Go services, deploy platforms, and
-            servers described in code.
-          </p>
-          <ul className="text-ink-2 mt-4 space-y-2 text-sm">
-            <li>Bengaluru, India</li>
-            {links.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} {...ext} className="link font-semibold">
-                  {l.href.replace(/^https:\/\/(www\.)?/, "")}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Topics">
-            {topics.map((t) => (
-              <li key={t}>
-                <a href="#stack" className="topic inline-block">
-                  {t}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <h2 className="border-rule mt-6 border-t pt-4 font-semibold">
-            Releases
-          </h2>
-          <p className="text-ink-2 mt-2 text-sm">
-            No releases published. Orbit is still a draft.
-          </p>
-        </aside>
-      </header>
+      <Hero />
 
       <Section
         id="log"
@@ -205,16 +115,30 @@ export default function Home() {
       >
         <div className="box">
           <div className="border-rule bg-paper-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-t-md border-b px-5 py-3">
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
-              <span className="bg-draft rounded-full px-3 py-1 font-medium text-white">
-                Draft
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+              <span className="ref">orbit</span>
+              <span
+                className="flex gap-0.5"
+                role="img"
+                aria-label={`${done} of ${roadmap.length} milestones done`}
+              >
+                {roadmap.map((m) => (
+                  <span
+                    key={m.id}
+                    className={`h-2.5 w-4 rounded-sm ${
+                      m.status === "done"
+                        ? "bg-accent"
+                        : m.status === "now"
+                          ? "bg-accent/40"
+                          : "bg-rule"
+                    }`}
+                  />
+                ))}
               </span>
               <span className="text-ink-2">
-                <span className="text-ink font-semibold">cryskram</span> wants
-                to merge into <span className="ref">main</span> from{" "}
-                <span className="ref">orbit</span>
+                {done} of {roadmap.length} milestones, not merged into main yet
               </span>
-            </p>
+            </div>
             <a
               href="https://github.com/cryskram/orbit"
               {...ext}

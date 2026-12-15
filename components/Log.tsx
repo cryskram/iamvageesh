@@ -1,15 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { branches, log, type Commit } from "@/data/log";
+import {
+  BEND,
+  LANE_COLOR,
+  LANE_STROKE,
+  NODE_Y,
+  branches,
+  laneX,
+  log,
+  type Commit,
+} from "@/data/log";
 import { projects } from "@/data/projects";
 import { jobs } from "@/data/site";
 
-const NODE_Y = 25;
-const LANE_COLOR = ["bg-ink-2", "bg-link", "bg-done"]; // main, work, projects
-const LANE_STROKE = ["stroke-ink-2", "stroke-link", "stroke-done"]; // px from the top of a row to its node, level with the subject line
-const BEND = 26; // px a fork or merge curve takes to reach main
-const laneX = (l: number) => 11 + l * 20;
 const idx = (id: string) => log.findIndex((c) => c.id === id);
 
 type Seg = { lane: number; from: number | "top"; to: number | "bottom" };

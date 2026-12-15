@@ -99,11 +99,11 @@ export default function CommandPalette() {
     <>
       <button
         onClick={show}
-        className="btn text-ink-2 hidden min-w-[13rem] justify-between font-normal sm:inline-flex"
+        className="btn hidden sm:inline-flex"
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K /"
       >
-        Type / to search
+        Jump to
         <kbd className="border-rule rounded border px-1 font-mono text-[11px]">
           ⌘K
         </kbd>
