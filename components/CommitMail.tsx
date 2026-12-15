@@ -34,20 +34,24 @@ export default function CommitMail() {
         Leave me a commit
       </label>
       <div className="box bg-paper-2 focus-within:border-link-strong focus-within:ring-link-strong mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 p-2 font-mono text-sm focus-within:ring-1 sm:flex-nowrap">
-        <span className="text-ink-2 shrink-0 pl-1">$ git commit -m &quot;</span>
-        <input
-          ref={input}
-          id="commit-msg"
-          value={msg}
-          onChange={(e) => {
-            setMsg(e.target.value.slice(0, 120));
-            setNote("");
-          }}
-          placeholder="say hi"
-          autoComplete="off"
-          spellCheck={false}
-          className="placeholder:text-ink-2/70 min-w-0 flex-1 basis-40 bg-transparent py-1 outline-none focus-visible:outline-none"
-        />
+        <span className="text-ink-2 flex min-w-0 flex-1 basis-56 items-center pl-1">
+          <span className="shrink-0 whitespace-pre">
+            $ git commit -m &quot;
+          </span>
+          <input
+            ref={input}
+            id="commit-msg"
+            value={msg}
+            onChange={(e) => {
+              setMsg(e.target.value.slice(0, 120));
+              setNote("");
+            }}
+            placeholder="say hi"
+            autoComplete="off"
+            spellCheck={false}
+            className="text-ink-2 placeholder:text-ink-2/60 min-w-0 flex-1 bg-transparent py-1 outline-none focus-visible:outline-none"
+          />
+        </span>
         <button type="submit" className="btn btn-primary ml-auto font-sans">
           git push
         </button>

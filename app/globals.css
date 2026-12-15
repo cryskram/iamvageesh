@@ -306,7 +306,7 @@ body {
 /* Splash: a git clone that types, finishes and lifts away. Once per session (see splashScript);
    the hero's draw-in waits for it through --splash. */
 :root {
-  --splash: 1.35s;
+  --splash: 3.75s;
 }
 .no-splash {
   --splash: 0s;
@@ -322,7 +322,7 @@ body {
   place-items: center;
   background: var(--paper);
   pointer-events: none;
-  animation: splash-out 0.5s cubic-bezier(0.7, 0, 0.3, 1) 1.05s forwards;
+  animation: splash-out 0.6s cubic-bezier(0.7, 0, 0.3, 1) 3.45s forwards;
 }
 .splash-type {
   display: inline-block;
@@ -331,11 +331,43 @@ body {
   white-space: nowrap;
   vertical-align: bottom;
   border-right: 2px solid var(--accent);
-  animation: type 0.5s steps(20) 0.15s forwards;
+  animation: type 0.8s steps(20) 0.2s forwards;
 }
-.splash-done {
+.splash-line {
   opacity: 0;
-  animation: fade-in 0.2s 0.75s forwards;
+  animation: fade-in 0.15s var(--d) forwards;
+}
+/* Receiving objects: a counter and bar that fill together. */
+@property --pct {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.splash-pct {
+  counter-reset: pct var(--pct);
+  animation: count 0.9s ease-out 1.8s forwards;
+}
+.splash-pct::after {
+  content: counter(pct) "%";
+}
+.splash-bar {
+  display: inline-block;
+  width: 10ch;
+  height: 0.6em;
+  border: 1px solid var(--rule);
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left / 0%
+    100%;
+  animation: fill 0.9s ease-out 1.8s forwards;
+}
+@keyframes count {
+  to {
+    --pct: 100;
+  }
+}
+@keyframes fill {
+  to {
+    background-size: 100% 100%;
+  }
 }
 @keyframes type {
   to {

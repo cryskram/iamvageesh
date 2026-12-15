@@ -94,18 +94,47 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         <div className="splash" aria-hidden="true">
-          <div className="font-mono text-sm sm:text-base">
-            <p className="flex items-center gap-3">
-              <span className="bg-accent ring-accent/25 h-2.5 w-2.5 rounded-full ring-4" />
+          <div className="text-ink-2 w-[min(34rem,calc(100vw-2.5rem))] font-mono text-xs leading-6 sm:text-sm">
+            <p className="text-ink flex items-center gap-3">
+              <span className="bg-accent ring-accent/25 h-2.5 w-2.5 shrink-0 rounded-full ring-4" />
               <span>
                 <span className="text-ink-2">$ </span>
                 <span className="splash-type">git clone vageesh.in</span>
               </span>
             </p>
-            <p className="splash-done text-ink-2 mt-2 pl-[1.375rem]">
-              Cloning into &apos;vageesh&apos;...{" "}
-              <span className="text-accent">done.</span>
-            </p>
+            <div className="mt-2 pl-[1.375rem]">
+              <p
+                className="splash-line"
+                style={{ "--d": "1.15s" } as React.CSSProperties}
+              >
+                Cloning into &apos;vageesh&apos;...
+              </p>
+              <p
+                className="splash-line"
+                style={{ "--d": "1.45s" } as React.CSSProperties}
+              >
+                remote: Enumerating objects: 2021, done.
+              </p>
+              <p
+                className="splash-line"
+                style={{ "--d": "1.75s" } as React.CSSProperties}
+              >
+                Receiving objects: <span className="splash-pct" />{" "}
+                <span className="splash-bar" />
+              </p>
+              <p
+                className="splash-line"
+                style={{ "--d": "2.75s" } as React.CSSProperties}
+              >
+                Resolving deltas: 100% (bugs → features), done.
+              </p>
+              <p
+                className="splash-line text-accent"
+                style={{ "--d": "3.05s" } as React.CSSProperties}
+              >
+                HEAD is now at main. Everything is boring, as intended.
+              </p>
+            </div>
           </div>
         </div>
         <script
