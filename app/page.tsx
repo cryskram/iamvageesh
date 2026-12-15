@@ -51,6 +51,33 @@ function Section({
 
 const box = { done: "[x]", now: "[~]", next: "[ ]" };
 const done = roadmap.filter((m) => m.status === "done").length;
+// What exists in the orbit repo today (infra/cloudpe, flake.nix), and how far along it is.
+const iac = [
+  {
+    file: "infra/cloudpe/main.tf",
+    what: "Network, router, an egress-only firewall and the VM",
+    status: "written, first plan next",
+    done: false,
+  },
+  {
+    file: "cloud-init.yaml",
+    what: "First boot: updates, then Tailscale",
+    status: "written",
+    done: false,
+  },
+  {
+    file: "flake.nix",
+    what: "The dev shell, with Terraform pinned",
+    status: "done",
+    done: true,
+  },
+  {
+    file: "Traefik and Docker",
+    what: "Routing and containers on the VM",
+    status: "M3 onwards",
+    done: false,
+  },
+];
 
 export default function Home() {
   return (
@@ -82,8 +109,8 @@ export default function Home() {
               because I break it more often than I&apos;d like to admit.
             </p>
             <p>
-              I&apos;m studying at BMSCE in Bengaluru. The degree says AI and
-              ML. My browser history says everything else.
+              I&apos;m studying at BMSCE in Bengaluru, where coursework and side
+              projects fight over my evenings. The side projects usually win.
             </p>
           </div>
           <dl className="box self-start px-4 text-[15px]">
@@ -149,13 +176,30 @@ export default function Home() {
           </div>
           <div className="px-5 py-6">
             <p className="semi-wide max-w-[26ch] text-[clamp(1.4rem,3.2vw,2.2rem)] leading-tight font-semibold">
-              git push, and it&apos;s live at
-              <span className="block">
-                https://
-                <wbr />
-                &lt;app&gt;.vageesh.in
-              </span>
+              terraform apply builds the server.
+              <span className="block">git push ships what runs on it.</span>
             </p>
+            <p className="text-ink-2 mt-3 max-w-[60ch]">
+              No clicking around a cloud console. The network, the firewall and
+              the VM are a Terraform file, first boot is cloud-init, and the
+              tooling is pinned in a Nix flake.
+            </p>
+            <ul className="box mt-6 overflow-hidden text-sm">
+              {iac.map((r) => (
+                <li
+                  key={r.file}
+                  className="border-rule grid gap-x-6 gap-y-1 border-b px-4 py-2.5 last:border-b-0 sm:grid-cols-[14rem_minmax(0,1fr)_auto]"
+                >
+                  <span className="font-mono text-[13px]">{r.file}</span>
+                  <span className="text-ink-2">{r.what}</span>
+                  <span
+                    className={`font-mono text-xs sm:text-right ${r.done ? "text-accent" : "text-ink-2"}`}
+                  >
+                    {r.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
             <div className="mt-8">
               <OrbitRoute />
             </div>
@@ -229,10 +273,6 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <p className="text-ink-2 mt-16 text-xs">
-          Coloured like GitHub, set in Hubot Sans. No analytics, no cookies.
-          Press / anywhere to search.
-        </p>
       </Section>
     </>
   );

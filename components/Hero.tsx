@@ -1,12 +1,10 @@
 import { BEND, LANE_COLOR, LANE_STROKE, laneX, log } from "@/data/log";
-import { jobs } from "@/data/site";
 
 // The tip of the commit graph: it draws itself row by row on load (CSS only, off for reduced motion).
 const H = "clamp(2.4rem,8vw,5.75rem)"; // name size; the HEAD node sits on its first line
 const STEP = 0.22; // seconds between rows
 const NODE_Y = 28; // px to the node on branch rows: half of py-3.5 + a 28px line
 
-const now = jobs[0];
 const root = log[log.length - 1];
 
 type Row = { lane: number; content: React.ReactNode; refs?: string[] };
@@ -32,11 +30,11 @@ const rows: Row[] = [
   },
   {
     lane: 1,
-    refs: [now.id],
+    refs: ["lab"],
     content: (
       <>
-        <span className="text-ink-2">now</span> {now.role.toLowerCase()} at{" "}
-        <span className="font-semibold">{now.org}</span>
+        <span className="text-ink-2">exploring</span> Nix, Kubernetes, and
+        whatever ships next
       </>
     ),
   },
