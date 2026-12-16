@@ -88,7 +88,6 @@ export default function Home() {
           </div>
           <dl className="box self-start px-4 text-[15px]">
             {[
-              ["Currently", "Backend at TapInvest"],
               ["Building", "CommitFM and Orbit"],
               ["Runs", "NixOS on niri"],
               ["Learning", "Kubernetes, the hard way"],
@@ -152,36 +151,38 @@ export default function Home() {
               terraform apply builds the server.
               <span className="block">git push ships what runs on it.</span>
             </p>
-            <dl className="mt-6 max-w-[64ch]">
-              <dt className="font-semibold not-first:mt-5">
-                So, what's Orbit?
-              </dt>
-              <dd className="text-ink-2 mt-1">
-                My own small Heroku. It turns one rented server into a place to
-                run apps: push code from Git, and Orbit builds it, gives it a
-                URL under vageesh.in and keeps it running.
-              </dd>
-              <dt className="font-semibold not-first:mt-5">
-                Why not just use Vercel?
-              </dt>
-              <dd className="text-ink-2 mt-1">
-                My side projects are spread across free tiers, each with its own
-                dashboard and limits. I'd rather run one server I understand end
-                to end, and building the platform is how I learn what actually
-                happens during a deploy.
-              </dd>
-              <dt className="font-semibold not-first:mt-5">
-                What am I working on?
-              </dt>
-              <dd className="text-ink-2 mt-1">
-                Writing the server itself in Terraform. The domain is done;
-                routing and deploys from git push come after.
-              </dd>
-              <dt className="font-semibold not-first:mt-5">Can you use it?</dt>
-              <dd className="text-ink-2 mt-1">
-                Not yet. It goes open source, under MIT, once a git push
-                reliably turns into a running app.
-              </dd>
+            <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              <div>
+                <dt className="font-semibold">So, what's Orbit?</dt>
+                <dd className="text-ink-2 mt-1">
+                  My own small Heroku. It turns one rented server into a place
+                  to run apps: push code from Git, and Orbit builds it, gives it
+                  a URL under vageesh.in and keeps it running.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Why not just use Vercel?</dt>
+                <dd className="text-ink-2 mt-1">
+                  My side projects are spread across free tiers, each with its
+                  own dashboard and limits. I'd rather run one server I
+                  understand end to end, and building the platform is how I
+                  learn what actually happens during a deploy.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold">What am I working on?</dt>
+                <dd className="text-ink-2 mt-1">
+                  Writing the server itself in Terraform. The domain is done;
+                  routing and deploys from git push come after.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Can you use it?</dt>
+                <dd className="text-ink-2 mt-1">
+                  Not yet. It goes open source, under MIT, once a git push
+                  reliably turns into a running app.
+                </dd>
+              </div>
             </dl>
             <p className="text-ink-2 mt-8 text-sm">
               Curious how it will work? Run both steps below.
