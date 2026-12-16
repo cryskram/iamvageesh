@@ -152,36 +152,39 @@ export default function Home() {
               terraform apply builds the server.
               <span className="block">git push ships what runs on it.</span>
             </p>
-            <dl className="mt-6 grid max-w-[68ch] gap-x-6 gap-y-1 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-y-4">
-              <dt className="font-semibold not-first:mt-4 sm:not-first:mt-0">
-                What it is
+            <dl className="mt-6 max-w-[64ch]">
+              <dt className="font-semibold not-first:mt-5">
+                So, what's Orbit?
               </dt>
-              <dd className="text-ink-2">
-                A small Heroku of my own. Orbit takes one rented server and
-                turns it into a place to run apps: push code from Git, and it
-                builds a container, gives it a URL under vageesh.in and keeps it
-                running.
+              <dd className="text-ink-2 mt-1">
+                My own small Heroku. It turns one rented server into a place to
+                run apps: push code from Git, and Orbit builds it, gives it a
+                URL under vageesh.in and keeps it running.
               </dd>
-              <dt className="font-semibold not-first:mt-4 sm:not-first:mt-0">
-                Why build it
+              <dt className="font-semibold not-first:mt-5">
+                Why not just use Vercel?
               </dt>
-              <dd className="text-ink-2">
-                My side projects are scattered across free tiers, each with its
-                own dashboard and limits. I want one server I understand end to
-                end, and building the platform myself is the best way to learn
-                what happens under a deploy.
+              <dd className="text-ink-2 mt-1">
+                My side projects are spread across free tiers, each with its own
+                dashboard and limits. I'd rather run one server I understand end
+                to end, and building the platform is how I learn what actually
+                happens during a deploy.
               </dd>
-              <dt className="font-semibold not-first:mt-4 sm:not-first:mt-0">
-                Where it stands
+              <dt className="font-semibold not-first:mt-5">
+                What am I working on?
               </dt>
-              <dd className="text-ink-2">
-                The domain is set up and the server is being written in
-                Terraform. The deploy pipeline comes next. It will be open
-                source once it works.
+              <dd className="text-ink-2 mt-1">
+                Writing the server itself in Terraform. The domain is done;
+                routing and deploys from git push come after.
+              </dd>
+              <dt className="font-semibold not-first:mt-5">Can you use it?</dt>
+              <dd className="text-ink-2 mt-1">
+                Not yet. It goes open source, under MIT, once a git push
+                reliably turns into a running app.
               </dd>
             </dl>
             <p className="text-ink-2 mt-8 text-sm">
-              Below is how it will work, step by step. Run it yourself.
+              Curious how it will work? Run both steps below.
             </p>
             <div className="mt-3">
               <Orbit />
