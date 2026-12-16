@@ -52,6 +52,6 @@ export const jobs: Job[] = [
 
 export const education = {
   org: "B.M.S. College of Engineering, Bengaluru",
-  role: "B.E. in Artificial Intelligence and Machine Learning, CGPA 9.09",
+  role: "B.E. in Artificial Intelligence and Machine Learning, CGPA 9.02",
   when: "2023 – 2027",
 };
