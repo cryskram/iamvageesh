@@ -152,11 +152,38 @@ export default function Home() {
               terraform apply builds the server.
               <span className="block">git push ships what runs on it.</span>
             </p>
-            <p className="text-ink-2 mt-3 max-w-[60ch]">
-              A small Heroku of my own: push an app, get a URL, and keep every
-              app on one server I control.
+            <dl className="mt-6 grid max-w-[68ch] gap-x-6 gap-y-1 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-y-4">
+              <dt className="font-semibold not-first:mt-4 sm:not-first:mt-0">
+                What it is
+              </dt>
+              <dd className="text-ink-2">
+                A small Heroku of my own. Orbit takes one rented server and
+                turns it into a place to run apps: push code from Git, and it
+                builds a container, gives it a URL under vageesh.in and keeps it
+                running.
+              </dd>
+              <dt className="font-semibold not-first:mt-4 sm:not-first:mt-0">
+                Why build it
+              </dt>
+              <dd className="text-ink-2">
+                My side projects are scattered across free tiers, each with its
+                own dashboard and limits. I want one server I understand end to
+                end, and building the platform myself is the best way to learn
+                what happens under a deploy.
+              </dd>
+              <dt className="font-semibold not-first:mt-4 sm:not-first:mt-0">
+                Where it stands
+              </dt>
+              <dd className="text-ink-2">
+                The domain is set up and the server is being written in
+                Terraform. The deploy pipeline comes next. It will be open
+                source once it works.
+              </dd>
+            </dl>
+            <p className="text-ink-2 mt-8 text-sm">
+              Below is how it will work, step by step. Run it yourself.
             </p>
-            <div className="mt-8">
+            <div className="mt-3">
               <Orbit />
             </div>
           </div>
