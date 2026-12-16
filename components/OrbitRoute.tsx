@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 // Routing rules from orbit/docs/ARCHITECTURE.md: explicit DNS records win, the wildcard goes to the
-// Tunnel, and Traefik answers only for registered apps. "notes" and "status" are imagined apps;
-// "deploying" one here is simulated in the browser.
+// Tunnel, and Traefik answers only for registered apps. "commitfm" (moving
+// off Vercel later) and "status" are example apps; "deploying" one here is simulated in the browser.
 type Kind = "vercel" | "dashboard" | "app" | "missing";
 
 const kindOf = (name: string, apps: string[]): Kind =>
@@ -95,11 +95,11 @@ const deploySteps = (n: string) => [
   `remote: live at https://${n}.vageesh.in`,
 ];
 
-const PRESETS = ["www", "orbit", "notes", "blog"];
+const PRESETS = ["www", "orbit", "commitfm", "blog"];
 
 export default function OrbitRoute() {
-  const [name, setName] = useState("notes");
-  const [apps, setApps] = useState(["notes", "status"]);
+  const [name, setName] = useState("commitfm");
+  const [apps, setApps] = useState(["commitfm", "status"]);
   const [log, setLog] = useState<string[] | null>(null);
   const timers = useRef<number[]>([]);
 
@@ -132,7 +132,7 @@ export default function OrbitRoute() {
         window.setTimeout(
           () => {
             setLog(steps.slice(0, i + 1));
-            // Keep the tree short: the two imagined apps plus the latest three deploys.
+            // Keep the tree short: the two example apps plus the latest three deploys.
             if (i === steps.length - 1)
               setApps((a) => [...a.filter((x) => x !== n), n].slice(-5));
           },
