@@ -23,24 +23,27 @@ export function toggleTheme(x = innerWidth - 40, y = 28) {
     Math.max(x, innerWidth - x),
     Math.max(y, innerHeight - y),
   );
-  document.startViewTransition(flip).ready.then(() =>
-    document.documentElement.animate(
-      {
-        clipPath: [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${r}px at ${x}px ${y}px)`,
-        ],
-      },
-      {
-        duration: 450,
-        easing: "ease-in-out",
-        pseudoElement: "::view-transition-new(root)",
-      },
-    ),
-  );
+  // A second click mid-animation skips this transition; the theme still flips, so drop the rejection.
+  document
+    .startViewTransition(flip)
+    .ready.then(() =>
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${r}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 450,
+          easing: "ease-in-out",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      ),
+    )
+    .catch(() => {});
 }
 
-// Light unless the visitor chose dark. Runs before paint (inlined in <head>) so the page never flashes the wrong theme.
 // Play the splash on every load, never for reduced motion. Runs before paint.
 export const splashScript = `if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-splash")`;
 
