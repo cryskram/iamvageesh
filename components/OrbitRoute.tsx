@@ -23,20 +23,20 @@ function tree(host: string, apps: string[]): Row[] {
   return [
     { id: "host", pre: "", label: `https://${host}` },
     { id: "dns", pre: "└─ ", label: "Cloudflare DNS" },
-    { id: "explicit", pre: "   ├─ ", label: "explicit record" },
+    { id: "explicit", pre: "  ├─ ", label: "explicit record" },
     {
       id: "vercel",
-      pre: "   │  └─ ",
+      pre: "  │ └─ ",
       label: "Vercel: this website",
       end: true,
     },
-    { id: "wild", pre: "   └─ ", label: "*.vageesh.in wildcard" },
-    { id: "tunnel", pre: "      └─ ", label: "Cloudflare Tunnel" },
-    { id: "cfd", pre: "         └─ ", label: "cloudflared on the VM" },
-    { id: "traefik", pre: "            └─ ", label: "Traefik" },
+    { id: "wild", pre: "  └─ ", label: "*.vageesh.in wildcard" },
+    { id: "tunnel", pre: "    └─ ", label: "Cloudflare Tunnel" },
+    { id: "cfd", pre: "      └─ ", label: "cloudflared on the VM" },
+    { id: "traefik", pre: "        └─ ", label: "Traefik" },
     ...routers.map((r, i) => ({
       id: `r:${r}`,
-      pre: `               ${i === routers.length - 1 ? "└─" : "├─"} `,
+      pre: `          ${i === routers.length - 1 ? "└─" : "├─"} `,
       label:
         r === "orbit"
           ? "orbit → dashboard"
@@ -194,7 +194,7 @@ export default function OrbitRoute() {
       <div className="grid gap-4 p-3 sm:p-4 md:grid-cols-2">
         <ol
           aria-hidden="true"
-          className="overflow-x-auto font-mono text-[13px] leading-6 whitespace-pre"
+          className="overflow-x-auto font-mono text-[12px] leading-6 whitespace-pre sm:text-[13px]"
         >
           {tree(host, apps).map((r) => {
             const on = lit.has(r.id);
