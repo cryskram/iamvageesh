@@ -177,7 +177,7 @@ export const log: Commit[] = [
     lane: 0,
     date: "Aug 2023",
     subject: "feat: start a B.E. in AI and ML at BMSCE, Bengaluru",
-    added: ["CGPA 9.09 / 10, graduating 2027."],
+    added: ["CGPA 9.02 / 10, graduating 2027."],
   },
   {
     id: "discogen",
