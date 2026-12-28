@@ -14,8 +14,8 @@ npm run build    # static production build
 
 ## Where things live
 
-- `data/`: everything the page says. The log, projects, stack and Orbit roadmap are plain TypeScript, so editing content never touches a component.
+- `data/`: the log, projects, jobs, stack and Orbit roadmap, in plain TypeScript. The build fails if the stack lists a tool no job or project uses.
 - `components/`: the log graph, the Orbit demos, the stack map, the command palette (`Ctrl K` or `/`) and the contact box.
-- `app/`: the page, metadata, Open Graph image, icons, sitemap and robots.
+- `app/`: the page and its copy, metadata, Open Graph image, icons, sitemap and robots.
 
 Built with Next.js and Tailwind CSS, set in Hubot Sans, with GitHub's Primer colours. Deployed on Vercel.

@@ -37,7 +37,7 @@ export const log: Commit[] = [
     kind: "head",
     added: [
       "Commit subjects are my summaries. Each SHA is the repo's real first commit.",
-      "Next.js, no analytics, no cookies.",
+      "No analytics, no cookies.",
     ],
   },
   {
@@ -78,7 +78,7 @@ export const log: Commit[] = [
     id: "veridb",
     lane: 2,
     date: "Oct 2026",
-    subject: "feat(veridb): give AI agents a database they can't misuse",
+    subject: "feat(veridb): give AI agents a database with house rules",
     sha: "979cd8f",
     first: "feat: policy-controlled PostgreSQL MCP server with audit viewer",
     repo: "cryskram/veridb",
@@ -90,7 +90,7 @@ export const log: Commit[] = [
     date: "Oct 2026",
     subject: "refactor(work): move to site reliability at TapInvest",
     refs: ["tapinvest"],
-    added: ["Three months in, from backend engineering to SRE."],
+    added: ["Moved from backend to SRE after three months."],
   },
   {
     id: "kiln-nix",

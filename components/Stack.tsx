@@ -57,7 +57,7 @@ export default function Stack() {
       <div>
         <p className="text-ink-2 text-sm" aria-live="polite">
           {!pick
-            ? "Pick a tool to see where I used it, or pick a project to see what it's made of."
+            ? "Pick a tool to see where I used it, or a project to see what's in it."
             : "tool" in pick
               ? `${pick.tool}: used in ${users.map((u) => u.name).join(", ")}.`
               : `Made of: ${evidence.find((e) => e.id === pick.id)?.tools.join(", ") || "nothing listed"}.`}

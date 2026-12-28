@@ -104,7 +104,7 @@ export default function OrbitProvision({ onNext }: { onNext: () => void }) {
         >
           {lines.length === 0 ? (
             <p className="text-ink-2">
-              Nothing exists yet. Every box on the right is only a plan.
+              Nothing exists yet. Every box in the diagram is only a plan.
             </p>
           ) : (
             lines.map((l, i) => (

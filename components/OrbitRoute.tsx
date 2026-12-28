@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Routing rules from orbit/docs/ARCHITECTURE.md: explicit DNS records win, the wildcard goes to the
+// Orbit's planned routing rules: explicit DNS records win, the wildcard goes to the
 // Tunnel, and Traefik answers only for registered apps. "commitfm" (moving
 // off Vercel later) and "status" are example apps; "deploying" one here is simulated in the browser.
 type Kind = "vercel" | "dashboard" | "app" | "missing";
@@ -267,8 +267,8 @@ export default function OrbitRoute() {
       </div>
 
       <p className="text-ink-2 border-rule border-t px-3 py-2 text-xs sm:px-4">
-        A sketch of how routing will work once ingress lands in M3. The VM opens
-        no inbound ports, and the deploy above runs only in your browser.
+        How routing should work once M3 lands. The server opens no inbound
+        ports.
       </p>
     </div>
   );

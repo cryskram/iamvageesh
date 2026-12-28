@@ -6,8 +6,8 @@ import { toggleTheme } from "./ThemeToggle";
 
 type Action = { label: string; hint: string; run: () => void };
 
-const go = (id: string) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+// Smooth or instant comes from CSS, which respects reduced motion.
+const go = (id: string) => document.getElementById(id)?.scrollIntoView();
 const open = (href: string) =>
   window.open(href, "_blank", "noopener,noreferrer");
 
@@ -15,7 +15,6 @@ export default function CommandPalette() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
-  const [note, setNote] = useState("");
 
   const actions: Action[] = useMemo(
     () => [
@@ -75,7 +74,6 @@ export default function CommandPalette() {
   const show = () => {
     setQuery("");
     setIndex(0);
-    setNote("");
     if (!dialog.current?.open) dialog.current?.showModal();
   };
 
@@ -97,7 +95,7 @@ export default function CommandPalette() {
       >
         Jump to
         <kbd className="border-rule rounded border px-1 font-mono text-[11px]">
-          ⌘K
+          /
         </kbd>
       </button>
       <button onClick={show} className="btn sm:hidden" aria-haspopup="dialog">
@@ -125,7 +123,9 @@ export default function CommandPalette() {
               (e.preventDefault(), setIndex((i) => Math.max(i - 1, 0)));
             if (e.key === "Enter") (e.preventDefault(), runAt(index));
           }}
-          placeholder="Go to a section, copy my email, open a link"
+          placeholder="Jump to a section or open a link"
+          role="combobox"
+          aria-expanded="true"
           aria-label="Search commands"
           aria-controls="palette-list"
           aria-activedescendant={shown[index] ? `cmd-${index}` : undefined}
@@ -160,11 +160,8 @@ export default function CommandPalette() {
             </li>
           )}
         </ul>
-        <p
-          className="border-rule text-ink-2 border-t px-4 py-2 font-mono text-[11px]"
-          role="status"
-        >
-          {note || "↑↓ to move, enter to run, esc to close"}
+        <p className="border-rule text-ink-2 border-t px-4 py-2 font-mono text-[11px]">
+          ↑↓ to move, enter to run, esc to close
         </p>
       </dialog>
     </>

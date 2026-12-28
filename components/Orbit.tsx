@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { roadmap } from "@/data/orbit";
 import OrbitProvision from "./OrbitProvision";
 import OrbitRoute from "./OrbitRoute";
 
@@ -8,6 +9,8 @@ const TABS = [
   { id: "provision", label: "terraform apply", hint: "build the server" },
   { id: "ship", label: "git push and curl", hint: "ship and reach an app" },
 ] as const;
+
+const now = roadmap.find((m) => m.status === "now");
 
 export default function Orbit() {
   const [tab, setTab] = useState(0);
@@ -80,8 +83,8 @@ export default function Orbit() {
         </div>
       ))}
       <p className="text-ink-2 mt-3 text-xs">
-        This is a demo that runs entirely in your browser: nothing here talks to
-        a real server. Orbit itself is still being built (milestone M2).
+        Just a demo: it all runs in your browser and never touches a real
+        server. The real Orbit is at milestone {now?.id}.
       </p>
     </div>
   );

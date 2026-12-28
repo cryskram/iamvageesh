@@ -1,4 +1,5 @@
 import { BEND, LANE_COLOR, LANE_STROKE, laneX, log } from "@/data/log";
+import Ref from "./Ref";
 
 // The tip of the commit graph: it draws itself row by row on load (CSS only, off for reduced motion).
 const H = "clamp(2.4rem,8vw,5.75rem)"; // name size; the HEAD node sits on its first line
@@ -22,8 +23,8 @@ const rows: Row[] = [
           Vageesh G&nbsp;N
         </h1>
         <p className="mt-5 max-w-[34ch] text-xl leading-snug md:text-2xl">
-          I build backend systems and the infrastructure under them, then work
-          on keeping both boring at 3&nbsp;a.m.
+          I build backend systems and the infrastructure under them, and try to
+          keep both boring at 3&nbsp;a.m.
         </p>
       </>
     ),
@@ -33,8 +34,8 @@ const rows: Row[] = [
     refs: ["lab"],
     content: (
       <>
-        <span className="text-ink-2">exploring</span> Nix, Kubernetes, and
-        whatever ships next
+        <span className="text-ink-2">exploring</span> Nix and Kubernetes, mostly
+        by breaking them
       </>
     ),
   },
@@ -65,20 +66,6 @@ const rows: Row[] = [
     ),
   },
 ];
-
-function Ref({ r }: { r: string }) {
-  return (
-    <span
-      className={`ml-2 align-middle ${
-        r.startsWith("HEAD")
-          ? "border-accent text-accent rounded-md border px-1.5 font-mono text-xs font-semibold whitespace-nowrap"
-          : "ref"
-      }`}
-    >
-      {r}
-    </span>
-  );
-}
 
 export default function Hero() {
   return (

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* GitHub's Primer colours: green for HEAD and added lines, blue for links and labels, purple for merged. */
 :root {
@@ -17,7 +17,6 @@
   --hover: #eff2f5;
   --add: #dafbe1;
   --primary: #1f883d;
-  --draft: #59636e;
   --danger: #d1242f;
   --danger-soft: #ffebe9;
   --warn: #9a6700;
@@ -38,7 +37,6 @@
   --hover: #212830;
   --add: rgb(46 160 67 / 0.15);
   --primary: #238636;
-  --draft: #656c76;
   --danger: #f85149;
   --danger-soft: rgb(248 81 73 / 0.15);
   --warn: #d29922;
@@ -54,11 +52,9 @@
   --color-paper-2: var(--paper-2);
   --color-link: var(--link);
   --color-link-strong: var(--link-strong);
-  --color-label: var(--label);
   --color-done: var(--done);
   --color-hover: var(--hover);
   --color-add: var(--add);
-  --color-draft: var(--draft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warn: var(--warn);
@@ -303,16 +299,10 @@ body {
   mix-blend-mode: normal;
 }
 
-/* Splash: a git clone that types, finishes and lifts away. Every load, skipped for reduced motion (see splashScript);
+/* Splash: a git clone that types, finishes and lifts away. Every load, skipped for reduced motion (below);
    the hero's draw-in waits for it through --splash. */
 :root {
   --splash: 3.75s;
-}
-.no-splash {
-  --splash: 0s;
-}
-.no-splash .splash {
-  display: none;
 }
 .splash {
   position: fixed;
@@ -387,6 +377,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --splash: 0s;
+  }
   .splash {
     display: none;
   }

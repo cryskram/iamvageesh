@@ -6,6 +6,8 @@ const MAILBOX = "moc.liamg@5002nghseegav";
 export const email = () => [...MAILBOX].reverse().join("");
 export const RESUME = "/files/Resume.pdf";
 
+export const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
 export const links = [
   { label: "GitHub", handle: "cryskram", href: "https://github.com/cryskram" },
   {
@@ -22,8 +24,6 @@ export const sections = [
   { id: "stack", title: "Stack" },
   { id: "contact", title: "Contact" },
 ] as const;
-
-export type SectionId = (typeof sections)[number]["id"];
 
 export const jobs: Job[] = [
   {
@@ -49,9 +49,3 @@ export const jobs: Job[] = [
     tools: ["Python", "Transformers"],
   },
 ];
-
-export const education = {
-  org: "B.M.S. College of Engineering, Bengaluru",
-  role: "B.E. in Artificial Intelligence and Machine Learning, CGPA 9.02",
-  when: "2023 – 2027",
-};

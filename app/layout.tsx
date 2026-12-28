@@ -2,11 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Hubot_Sans } from "next/font/google";
 import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
-import ThemeToggle, {
-  splashScript,
-  themeScript,
-} from "@/components/ThemeToggle";
-import { SITE_URL, education, links } from "@/data/site";
+import ThemeToggle, { themeScript } from "@/components/ThemeToggle";
+import { SITE_URL, links } from "@/data/site";
 
 const hubot = Hubot_Sans({
   subsets: ["latin"],
@@ -15,7 +12,7 @@ const hubot = Hubot_Sans({
 });
 
 const description =
-  "Vageesh G N (cryskram), backend and infrastructure engineer in Bengaluru. Works with Go, Terraform, Ansible and Nix. Building Orbit, a self-hosted deployment platform.";
+  "I'm Vageesh G N (cryskram). I build backend systems and the servers they run on, mostly in Go, Terraform and Nix. Right now that's Orbit, my own small Heroku.";
 
 export const viewport: Viewport = {
   // The site is dark whatever the OS says; flip() swaps this when the visitor switches.
@@ -31,34 +28,15 @@ export const metadata: Metadata = {
   },
   description,
   alternates: { canonical: "/" },
+  // Titles and descriptions for link previews are inherited from the two above.
   openGraph: {
-    title: "Vageesh G N",
-    description,
     url: SITE_URL,
-    siteName: "Vageesh G N",
+    siteName: "vageesh.in",
     locale: "en_IN",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vageesh G N",
-    description,
-  },
+  twitter: { card: "summary_large_image" },
   verification: { google: "w5AEpKTK4j7WT2iTr-uW4B__Q29_Vxk27xneiA4XahY" },
-  keywords: [
-    "Vageesh G N",
-    "Vageesh GN",
-    "cryskram",
-    "CommitFM",
-    "Orbit",
-    "backend engineer",
-    "DevOps",
-    "Go",
-    "Terraform",
-    "Ansible",
-    "Kubernetes",
-    "Nix",
-  ],
   authors: [{ name: "Vageesh G N", url: SITE_URL }],
 };
 
@@ -71,27 +49,15 @@ const person = {
   url: SITE_URL,
   image: `${SITE_URL}/opengraph-image`,
   jobTitle: "Backend and infrastructure engineer",
-  description,
   homeLocation: {
     "@type": "Place",
     name: "Bengaluru, India",
   },
   affiliation: {
     "@type": "CollegeOrUniversity",
-    name: education.org,
+    name: "B.M.S. College of Engineering, Bengaluru",
   },
   sameAs: links.map((l) => l.href),
-  knowsAbout: [
-    "Go",
-    "Terraform",
-    "Ansible",
-    "Kubernetes",
-    "Docker",
-    "Nix",
-    "PostgreSQL",
-    "AWS",
-    "GCP",
-  ],
 };
 
 const jsonLd = {
@@ -128,12 +94,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${hubot.variable} scroll-smooth`}
+      className={`${hubot.variable} dark scroll-smooth`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
       </head>
       <body className="font-sans antialiased">
         <div className="splash" aria-hidden="true">

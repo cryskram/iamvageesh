@@ -44,11 +44,8 @@ export function toggleTheme(x = innerWidth - 40, y = 28) {
     .catch(() => {});
 }
 
-// Play the splash on every load, never for reduced motion. Runs before paint.
-export const splashScript = `if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-splash")`;
-
-// Dark by default; a saved "light" choice wins.
-export const themeScript = `var d=document.documentElement;d.classList.add("dark");try{if(localStorage.getItem("theme")==="light"){d.classList.remove("dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f6f8fa")}}catch(e){}`;
+// <html> ships with class "dark"; a saved "light" choice removes it before first paint.
+export const themeScript = `try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#f6f8fa")}}catch(e){}`;
 
 export default function ThemeToggle() {
   // Label comes from CSS, so the server and client render the same markup.

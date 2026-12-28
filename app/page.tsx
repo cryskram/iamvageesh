@@ -1,17 +1,13 @@
 import Log from "@/components/Log";
 import Orbit from "@/components/Orbit";
 import Stack from "@/components/Stack";
-import { log } from "@/data/log";
 import { roadmap } from "@/data/orbit";
 import CommitMail from "@/components/CommitMail";
 import Hero from "@/components/Hero";
-import { RESUME, links, sections } from "@/data/site";
+import { RESUME, ext, links, sections } from "@/data/site";
 import { assertStackIsBacked } from "@/data/stack";
 
 assertStackIsBacked();
-
-const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const link = "link";
 
 function Section({
   id,
@@ -59,7 +55,7 @@ export default function Home() {
 
       <Section
         id="log"
-        aside="Work branches off main and merges back. Side projects run on their own lane. Open any commit to see its diff."
+        aside="Jobs and side projects each get a branch. Open a commit to see what went into it."
       >
         <Log />
       </Section>
@@ -68,18 +64,16 @@ export default function Home() {
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <div className="max-w-[60ch] space-y-4 text-lg leading-relaxed">
             <p>
-              I like technology most while it&apos;s changing, which works out,
-              because it never stops. Every few months there&apos;s a new
-              runtime, a new way to ship, or an old idea back with a better
-              name, and I want to know how each one actually works. Usually by
-              building something small with it, then breaking it on purpose.
+              I learn things by building something small with them and then
+              breaking it. That&apos;s how I ended up with a toy programming
+              language in 2021, a Discord bot generator on npm two months later,
+              and most of the log above.
             </p>
             <p>
-              These days that curiosity lands on backend and infrastructure: Go
-              services, the platforms code ships through, and servers I&apos;d
-              rather describe in a file than click together. Even my laptop is a
-              Git repo. NixOS rebuilds it exactly as it was, which is handy,
-              because I break it more often than I&apos;d like to admit.
+              Lately it&apos;s backend and infrastructure: Go services, deploy
+              tooling, and servers I&apos;d rather describe in a file than click
+              together. My laptop is a Git repo too. NixOS can rebuild it from
+              scratch, which is handy, because I break that as well.
             </p>
             <p>
               I&apos;m studying at BMSCE in Bengaluru, where coursework and side
@@ -110,7 +104,7 @@ export default function Home() {
 
       <Section
         id="orbit"
-        aside="Where all of this is heading: an open-source platform that turns a single VM into a personal cloud."
+        aside="The big one: a platform for running all my apps on a single server."
       >
         <div className="box">
           <div className="border-rule bg-paper-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-t-md border-b px-5 py-3">
@@ -141,7 +135,7 @@ export default function Home() {
             <a
               href="https://github.com/cryskram/orbit"
               {...ext}
-              className={`${link} text-sm`}
+              className="link text-sm"
             >
               Follow along on GitHub
             </a>
@@ -153,46 +147,47 @@ export default function Home() {
             </p>
             <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
               <div>
-                <dt className="font-semibold">So, what's Orbit?</dt>
+                <dt className="font-semibold">So, what&apos;s Orbit?</dt>
                 <dd className="text-ink-2 mt-1">
-                  My own small Heroku. It turns one rented server into a place
-                  to run apps: push code from Git, and Orbit builds it, gives it
-                  a URL under vageesh.in and keeps it running.
+                  My own small Heroku. The idea: I push code, and Orbit builds
+                  it, gives it a URL under vageesh.in and keeps it running, all
+                  on one rented server.
                 </dd>
               </div>
               <div>
                 <dt className="font-semibold">Why not just use Vercel?</dt>
                 <dd className="text-ink-2 mt-1">
                   My side projects are spread across free tiers, each with its
-                  own dashboard and limits. I'd rather run one server I
-                  understand end to end, and building the platform is how I
-                  learn what actually happens during a deploy.
+                  own dashboard and limits. I&apos;d rather have one server I
+                  understand. Also, I want to know what actually happens during
+                  a deploy.
                 </dd>
               </div>
               <div>
                 <dt className="font-semibold">What am I working on?</dt>
                 <dd className="text-ink-2 mt-1">
-                  Writing the server itself in Terraform. The domain is done;
-                  routing and deploys from git push come after.
+                  Moving the Cloudflare setup into Terraform. The server&apos;s
+                  config is written too, but it&apos;s on hold until I pick a
+                  provider.
                 </dd>
               </div>
               <div>
                 <dt className="font-semibold">Can you use it?</dt>
                 <dd className="text-ink-2 mt-1">
-                  Not yet. It goes open source, under MIT, once a git push
-                  reliably turns into a running app.
+                  Not yet. The code is on GitHub under MIT, but it can&apos;t
+                  deploy anything so far. You can watch it get there.
                 </dd>
               </div>
             </dl>
             <p className="text-ink-2 mt-8 text-sm">
-              Curious how it will work? Run both steps below.
+              Here&apos;s the plan. Run both steps:
             </p>
             <div className="mt-3">
               <Orbit />
             </div>
           </div>
           <div className="border-rule grid gap-8 border-t px-5 py-6 md:grid-cols-[minmax(0,1fr)_15rem]">
-            <ul className="grid gap-x-8 text-sm sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-5">
+            <ul className="grid gap-x-8 text-sm sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-6">
               {roadmap.map((m) => (
                 <li key={m.id} className="border-rule flex gap-3 border-b py-2">
                   <span
@@ -215,7 +210,8 @@ export default function Home() {
             </ul>
             <p className="text-ink-2 text-sm">
               Go for the CLI and agent, Docker to run apps, Traefik to route
-              them, Cloudflare Tunnel for ingress, Terraform for the VM.
+              them, Cloudflare Tunnel for ingress, Terraform for the server and
+              DNS.
             </p>
           </div>
         </div>
@@ -223,15 +219,15 @@ export default function Home() {
 
       <Section
         id="stack"
-        aside="Every tool here shows up in a job or project I can point to. Pick one to see where."
+        aside="Only things I've used in a job or a project. The build fails if I pad the list."
       >
         <Stack />
       </Section>
 
       <Section id="contact">
         <p className="max-w-[44ch] text-lg">
-          Happy to talk Go, deploys or Nix. Write a message below and it lands
-          in my inbox.
+          Happy to talk Go, deploys or Nix. Your commit message becomes the
+          subject line of an email to me.
         </p>
         <CommitMail />
         <div className="mt-6 font-mono text-sm">
@@ -254,7 +250,7 @@ export default function Home() {
                 className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3"
               >
                 <span className="text-ink-2">{r.label}</span>
-                <a href={r.href} {...ext} className={`${link} truncate`}>
+                <a href={r.href} {...ext} className="link truncate">
                   {r.text}
                 </a>
               </li>

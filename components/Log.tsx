@@ -12,7 +12,8 @@ import {
   type Commit,
 } from "@/data/log";
 import { projects } from "@/data/projects";
-import { jobs } from "@/data/site";
+import { ext, jobs } from "@/data/site";
+import Ref from "./Ref";
 
 const idx = (id: string) => log.findIndex((c) => c.id === id);
 
@@ -102,7 +103,6 @@ function Graph({ i }: { i: number }) {
   );
 }
 
-const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const link = "link inline-block py-1";
 
 function Body({ c }: { c: Commit }) {
@@ -172,7 +172,7 @@ function Body({ c }: { c: Commit }) {
         )}
         {c.id === "orbit" && (
           <a href="#orbit" className={link}>
-            Read the draft
+            Try the demo
           </a>
         )}
         {c.project && !c.repo && (
@@ -294,16 +294,7 @@ export default function Log() {
                       {c.subject}
                     </span>
                     {c.refs?.map((r) => (
-                      <span
-                        key={r}
-                        className={`ml-2 ${
-                          r.startsWith("HEAD")
-                            ? "border-accent text-accent rounded-md border px-1.5 font-mono text-xs font-semibold whitespace-nowrap"
-                            : "ref"
-                        }`}
-                      >
-                        {r}
-                      </span>
+                      <Ref key={r} r={r} />
                     ))}
                   </span>
                   <span className="text-ink-2 flex items-start gap-3 font-mono text-xs leading-6">
