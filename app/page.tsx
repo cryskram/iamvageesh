@@ -90,7 +90,7 @@ export default function Home() {
             {[
               ["Building", "Orbit"],
               ["Runs", "NixOS on niri"],
-              ["Learning", "Kubernetes, the hard way"],
+              ["Learning", "Why things go down, and how to keep them up"],
               [
                 "Off the clock",
                 "Cartoons, and more sleep than this site suggests",

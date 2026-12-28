@@ -15,7 +15,7 @@ const hubot = Hubot_Sans({
 });
 
 const description =
-  "Vageesh G N (cryskram), backend and infrastructure engineer in Bengaluru. Shipped CommitFM; now building Orbit with Go, Terraform, Ansible and Nix.";
+  "Vageesh G N (cryskram), backend and infrastructure engineer in Bengaluru. Works with Go, Terraform, Ansible and Nix. Building Orbit, a self-hosted deployment platform.";
 
 export const viewport: Viewport = {
   // The site is dark whatever the OS says; flip() swaps this when the visitor switches.
