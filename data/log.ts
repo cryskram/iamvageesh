@@ -50,6 +50,7 @@ export const log: Commit[] = [
     first: "chore: scaffold compose stack, justfile and agent house rules",
     repo: "cryskram/nightjar",
     project: "nightjar",
+    open: true,
   },
   {
     id: "orbit",
@@ -72,7 +73,6 @@ export const log: Commit[] = [
     first: "chore: begin of project",
     repo: "cryskram/commitfm",
     project: "commitfm",
-    open: true,
   },
   {
     id: "bastionzero",
