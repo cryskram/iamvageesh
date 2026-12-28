@@ -41,6 +41,17 @@ export const log: Commit[] = [
     ],
   },
   {
+    id: "nightjar",
+    lane: 2,
+    date: "Dec 2026",
+    subject: "feat(nightjar): keep a night watch over my websites",
+    refs: ["tag: on-watch"],
+    sha: "82efb1d",
+    first: "chore: scaffold compose stack, justfile and agent house rules",
+    repo: "cryskram/nightjar",
+    project: "nightjar",
+  },
+  {
     id: "orbit",
     lane: 2,
     date: "Dec 2026",
@@ -205,5 +216,5 @@ export const log: Commit[] = [
 export const branches = [
   { lane: 1 as Lane, tip: "tapinvest-sre", base: "tapinvest", merged: false },
   { lane: 1 as Lane, tip: "samsung-merge", base: "samsung", merged: true },
-  { lane: 2 as Lane, tip: "orbit", base: "campuswave", merged: false },
+  { lane: 2 as Lane, tip: "nightjar", base: "campuswave", merged: false },
 ];

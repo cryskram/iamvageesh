@@ -17,6 +17,20 @@ export const projects: Project[] = [
     live: "https://commitfm.vageesh.in",
   },
   {
+    id: "nightjar",
+    name: "Nightjar",
+    summary:
+      "A public status page for my websites, this one included, and the uptime monitor behind it.",
+    details: [
+      "It began as an experiment: 32 AI models, one feature each. The repo has the leaderboard, including the one that never wrote a line.",
+      "I then moved the backend from Python to Go so it fits a small server: about 4 MB of memory per process when idle.",
+      "It runs on its own VPS behind a Cloudflare Tunnel, apart from the sites it watches.",
+    ],
+    tools: ["Go", "PostgreSQL", "Docker", "Terraform", "Cloudflare"],
+    repo: gh("nightjar"),
+    live: "https://nightjar.vageesh.in",
+  },
+  {
     id: "orbit",
     name: "Orbit",
     summary:
