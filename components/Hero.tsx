@@ -44,13 +44,10 @@ const rows: Row[] = [
     content: (
       <>
         <span className="text-ink-2">building</span>{" "}
-        <a href="#log" className="link font-semibold">
-          CommitFM
-        </a>{" "}
-        and{" "}
         <a href="#orbit" className="link font-semibold">
           Orbit
         </a>
+        , my own small Heroku
       </>
     ),
   },

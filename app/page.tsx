@@ -88,7 +88,7 @@ export default function Home() {
           </div>
           <dl className="box self-start px-4 text-[15px]">
             {[
-              ["Building", "CommitFM and Orbit"],
+              ["Building", "Orbit"],
               ["Runs", "NixOS on niri"],
               ["Learning", "Kubernetes, the hard way"],
               [
