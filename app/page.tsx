@@ -81,7 +81,7 @@ export default function Home() {
               projects fight over my evenings. The side projects usually win.
             </p>
           </div>
-          <dl className="box self-start px-4 text-[15px]">
+          <dl className="box reveal self-start px-4 text-[15px]">
             {[
               ["Building", "Orbit"],
               ["Runs", "NixOS on niri"],
@@ -93,7 +93,7 @@ export default function Home() {
             ].map(([k, v]) => (
               <div
                 key={k}
-                className="reveal border-rule grid grid-cols-[7.5rem_1fr] gap-3 border-b py-2.5 last:border-b-0"
+                className="border-rule grid grid-cols-[7.5rem_1fr] gap-3 border-b py-2.5 last:border-b-0"
               >
                 <dt className="text-ink-2">{k}</dt>
                 <dd>{v}</dd>
@@ -188,12 +188,9 @@ export default function Home() {
             </div>
           </div>
           <div className="border-rule grid gap-8 border-t px-5 py-6 md:grid-cols-[minmax(0,1fr)_15rem]">
-            <ul className="grid gap-x-8 text-sm sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-6">
+            <ul className="reveal grid gap-x-8 text-sm sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-6">
               {roadmap.map((m) => (
-                <li
-                  key={m.id}
-                  className="reveal border-rule flex gap-3 border-b py-2"
-                >
+                <li key={m.id} className="border-rule flex gap-3 border-b py-2">
                   <span
                     aria-hidden="true"
                     className={`font-mono ${m.status === "done" ? "text-accent" : "text-ink-2"}`}

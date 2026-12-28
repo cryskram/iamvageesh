@@ -278,10 +278,7 @@ export default function Log() {
               className={`graph-row group/row grid grid-cols-[64px_minmax(0,1fr)] transition-opacity ${dim ? "opacity-25" : ""}`}
             >
               <Graph i={i} />
-              <details
-                open={c.open}
-                className="group reveal border-rule border-b"
-              >
+              <details open={c.open} className="group border-rule border-b">
                 <summary className="hover:bg-paper-2 grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3 pr-1 [&::-webkit-details-marker]:hidden">
                   <span className="min-w-0">
                     <span className="text-ink-2 block font-mono text-xs sm:mr-3 sm:inline-block sm:w-[4.6rem]">
@@ -301,7 +298,7 @@ export default function Log() {
                   <span className="text-ink-2 flex items-start gap-3 font-mono text-xs leading-6">
                     <span
                       aria-hidden="true"
-                      className="transition-transform group-open:rotate-90"
+                      className="transition-transform duration-300 group-open:rotate-90"
                     >
                       ›
                     </span>

@@ -195,7 +195,7 @@ body {
 }
 .grow-down {
   transform-origin: top;
-  animation: grow-down 0.4s ease-out both;
+  animation: grow-down 0.18s linear both; /* each row sets its own duration, so the line moves without stopping */
 }
 @keyframes pop {
   from {
@@ -212,7 +212,7 @@ body {
 }
 .draw {
   stroke-dasharray: 1;
-  animation: draw 0.4s ease-out both;
+  animation: draw 0.25s ease-out both;
 }
 @keyframes rise {
   from {
@@ -229,7 +229,7 @@ body {
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
 }
 @keyframes progress {
@@ -240,7 +240,7 @@ body {
 @keyframes hash {
   from {
     opacity: 0;
-    transform: translateX(-1.5rem);
+    transform: translateX(-0.5rem);
   }
 }
 @keyframes nudge {
@@ -264,15 +264,23 @@ body {
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* Ranges are in px, not %: a tall block must not stay faded until most of it is on screen,
+       and opening a row must not fade it again. */
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      animation-range: entry-crossing 0px entry-crossing 90px;
     }
-    /* The log's graph draws down to a line 15% above the bottom of the screen, whatever each row's height. */
+    /* The log draws down to a line 8% above the bottom of the screen, whatever each row's height.
+       A row's text shares that timeline, so it appears as the graph reaches it. */
     .graph-row {
       view-timeline: --row;
-      view-timeline-inset: 0 15%;
+      view-timeline-inset: 0 8%;
+    }
+    .graph-row > details {
+      animation: fade linear both;
+      animation-timeline: --row;
+      animation-range: entry-crossing 0px entry-crossing 50px;
     }
     .graph-line,
     .graph-curve,
@@ -298,7 +306,7 @@ body {
     .hash {
       animation: hash linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 25%;
+      animation-range: entry-crossing 0px entry-crossing 90px;
     }
     .milestones {
       view-timeline: --bar;
@@ -307,8 +315,8 @@ body {
       transform-origin: left;
       animation: progress linear both;
       animation-timeline: --bar;
-      animation-range: cover calc(8% + var(--i) * 2%) cover
-        calc(12% + var(--i) * 2%);
+      animation-range: cover calc(5% + var(--i) * 1%) cover
+        calc(8% + var(--i) * 1%);
     }
     .scroll-progress {
       display: block;
@@ -357,7 +365,7 @@ body {
 /* Splash: a git clone that types, finishes and lifts away. Every load, skipped for reduced motion (below);
    the hero's draw-in waits for it through --splash. */
 :root {
-  --splash: 3.75s;
+  --splash: 3.85s;
 }
 .splash {
   position: fixed;

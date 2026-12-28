@@ -26,11 +26,11 @@ export default function Stack() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-      <div className="box overflow-clip">
+      <div className="box reveal overflow-clip">
         {layers.map((l, i) => (
           <div
             key={l.name}
-            className="reveal border-rule grid gap-x-6 gap-y-2 border-b px-4 py-3 last:border-b-0 sm:grid-cols-[8rem_1fr]"
+            className="border-rule grid gap-x-6 gap-y-2 border-b px-4 py-3 last:border-b-0 sm:grid-cols-[8rem_1fr]"
           >
             <p className="text-ink-2 pt-1 text-sm">{l.name}</p>
             <div className="flex flex-wrap gap-1.5">
@@ -41,7 +41,14 @@ export default function Stack() {
                     key={t}
                     aria-pressed={!!pick && "tool" in pick && pick.tool === t}
                     onClick={() => toggle({ tool: t })}
-                    style={{ animationDelay: `${i * 45}ms` }}
+                    style={
+                      lit
+                        ? {
+                            animationDelay: `${i * 45}ms`,
+                            transitionDelay: `${i * 45}ms`,
+                          }
+                        : undefined
+                    }
                     className={`topic transition-[background-color,color,opacity] ${
                       lit ? "lit bg-link-strong text-white" : ""
                     } ${lit === false ? "opacity-35" : ""}`}
