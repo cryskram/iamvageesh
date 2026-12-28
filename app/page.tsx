@@ -32,7 +32,7 @@ function Section({
         >
           <span
             aria-hidden="true"
-            className="text-ink-2 mr-3 font-mono font-normal"
+            className="hash text-ink-2 mr-3 inline-block font-mono font-normal"
           >
             ##
           </span>
@@ -64,16 +64,17 @@ export default function Home() {
         <div className="grid gap-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <div className="max-w-[60ch] space-y-4 text-lg leading-relaxed">
             <p>
-              I learn things by building something small with them and then
-              breaking it. That&apos;s how I ended up with a toy programming
-              language in 2021, a Discord bot generator on npm two months later,
-              and most of the log above.
+              I like technology most while it&apos;s changing, which works out,
+              because it never stops. Every few months there&apos;s a new
+              runtime, a new way to ship, or an old idea back with a better
+              name, and I want to know how each one actually works. I usually
+              find out by building something small with it.
             </p>
             <p>
               Lately it&apos;s backend and infrastructure: Go services, deploy
               tooling, and servers I&apos;d rather describe in a file than click
-              together. My laptop is a Git repo too. NixOS can rebuild it from
-              scratch, which is handy, because I break that as well.
+              together. My laptop works the same way: clone one repo, rebuild,
+              and NixOS gives me the same machine back, theme and all.
             </p>
             <p>
               I&apos;m studying at BMSCE in Bengaluru, where coursework and side
@@ -84,7 +85,7 @@ export default function Home() {
             {[
               ["Building", "Orbit"],
               ["Runs", "NixOS on niri"],
-              ["Learning", "Why things go down, and how to keep them up"],
+              ["Learning", "How to run systems people rely on"],
               [
                 "Off the clock",
                 "Cartoons, and more sleep than this site suggests",
@@ -92,7 +93,7 @@ export default function Home() {
             ].map(([k, v]) => (
               <div
                 key={k}
-                className="border-rule grid grid-cols-[7.5rem_1fr] gap-3 border-b py-2.5 last:border-b-0"
+                className="reveal border-rule grid grid-cols-[7.5rem_1fr] gap-3 border-b py-2.5 last:border-b-0"
               >
                 <dt className="text-ink-2">{k}</dt>
                 <dd>{v}</dd>
@@ -111,13 +112,14 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
               <span className="ref">orbit</span>
               <span
-                className="flex gap-0.5"
+                className="milestones flex gap-0.5"
                 role="img"
                 aria-label={`${done} of ${roadmap.length} milestones done`}
               >
-                {roadmap.map((m) => (
+                {roadmap.map((m, i) => (
                   <span
                     key={m.id}
+                    style={{ "--i": i } as React.CSSProperties}
                     className={`h-2.5 w-4 rounded-sm ${
                       m.status === "done"
                         ? "bg-accent"
@@ -146,15 +148,15 @@ export default function Home() {
               <span className="block">git push ships what runs on it.</span>
             </p>
             <dl className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-              <div>
+              <div className="reveal">
                 <dt className="font-semibold">So, what&apos;s Orbit?</dt>
                 <dd className="text-ink-2 mt-1">
                   My own small Heroku. The idea: I push code, and Orbit builds
                   it, gives it a URL under vageesh.in and keeps it running, all
-                  on one rented server.
+                  on one VPS.
                 </dd>
               </div>
-              <div>
+              <div className="reveal">
                 <dt className="font-semibold">Why not just use Vercel?</dt>
                 <dd className="text-ink-2 mt-1">
                   My side projects are spread across free tiers, each with its
@@ -163,15 +165,14 @@ export default function Home() {
                   a deploy.
                 </dd>
               </div>
-              <div>
+              <div className="reveal">
                 <dt className="font-semibold">What am I working on?</dt>
                 <dd className="text-ink-2 mt-1">
-                  Moving the Cloudflare setup into Terraform. The server&apos;s
-                  config is written too, but it&apos;s on hold until I pick a
-                  provider.
+                  Moving the Cloudflare setup into Terraform. Next is the server
+                  itself, which will be a plain VPS.
                 </dd>
               </div>
-              <div>
+              <div className="reveal">
                 <dt className="font-semibold">Can you use it?</dt>
                 <dd className="text-ink-2 mt-1">
                   Not yet. The code is on GitHub under MIT, but it can&apos;t
@@ -189,7 +190,10 @@ export default function Home() {
           <div className="border-rule grid gap-8 border-t px-5 py-6 md:grid-cols-[minmax(0,1fr)_15rem]">
             <ul className="grid gap-x-8 text-sm sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-6">
               {roadmap.map((m) => (
-                <li key={m.id} className="border-rule flex gap-3 border-b py-2">
+                <li
+                  key={m.id}
+                  className="reveal border-rule flex gap-3 border-b py-2"
+                >
                   <span
                     aria-hidden="true"
                     className={`font-mono ${m.status === "done" ? "text-accent" : "text-ink-2"}`}
@@ -219,7 +223,7 @@ export default function Home() {
 
       <Section
         id="stack"
-        aside="Only things I've used in a job or a project. The build fails if I pad the list."
+        aside="Only things I've used in a job or a project. The build checks."
       >
         <Stack />
       </Section>

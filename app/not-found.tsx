@@ -11,7 +11,7 @@ export default function NotFound() {
         fatal: path does not exist in &apos;main&apos;
       </p>
       <p className="text-ink-2 mt-2 text-lg">
-        The link is broken or has a typo.
+        Nothing here. The link probably has a typo.
       </p>
       <Link href="/" className="btn btn-primary mt-8">
         Back to main

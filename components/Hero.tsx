@@ -34,8 +34,8 @@ const rows: Row[] = [
     refs: ["lab"],
     content: (
       <>
-        <span className="text-ink-2">exploring</span> Nix and Kubernetes, mostly
-        by breaking them
+        <span className="text-ink-2">exploring</span> Kubernetes, Nix and how
+        deploy platforms work
       </>
     ),
   },

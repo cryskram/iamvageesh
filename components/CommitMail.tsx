@@ -1,15 +1,43 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { email } from "@/data/site";
 
 // Contact as a commit: the message becomes the email's subject. The address is assembled on submit.
-const PLACEHOLDER = "say hi";
+// Typed into the empty box once, when it scrolls into view. The last one stays.
+const HINTS = ["feat: an idea for you", "docs: loved the log", "say hi"];
+const LAST = HINTS.length - 1;
 
 export default function CommitMail() {
   const [msg, setMsg] = useState("");
   const [note, setNote] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const [hint, setHint] = useState(HINTS[LAST]);
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0;
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      let i = 0;
+      let n = 0;
+      timer = window.setInterval(() => {
+        n++;
+        if (n <= HINTS[i].length) setHint(HINTS[i].slice(0, n));
+        else if (i === LAST) clearInterval(timer);
+        else if (n > HINTS[i].length + 18) {
+          i++;
+          n = 0;
+        }
+      }, 70);
+    });
+    seen.observe(input.current!);
+    return () => {
+      seen.disconnect();
+      clearInterval(timer);
+    };
+  }, []);
 
   return (
     <form
@@ -51,10 +79,10 @@ export default function CommitMail() {
               setMsg(e.target.value.slice(0, 120));
               setNote("");
             }}
-            placeholder={PLACEHOLDER}
+            placeholder={hint}
             // As wide as its text (monospace, plus the caret), so the closing quote follows what is typed.
             style={{
-              width: `calc(${msg.length || PLACEHOLDER.length}ch + 2px)`,
+              width: `calc(${msg.length || hint.length}ch + 2px)`,
             }}
             autoComplete="off"
             spellCheck={false}

@@ -119,6 +119,9 @@ body {
   .btn:hover {
     background: var(--hover);
   }
+  .btn:active {
+    scale: 0.97;
+  }
   .btn[aria-pressed="true"] {
     background: var(--paper);
     border-color: var(--ink-2);
@@ -163,9 +166,14 @@ body {
   .link {
     color: var(--link);
   }
+  /* The underline is drawn left to right on hover. */
+  .link {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0
+      1px;
+    transition: background-size 0.25s ease-out;
+  }
   .link:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background-size: 100% 1px;
   }
 }
 
@@ -229,6 +237,12 @@ body {
     transform: scaleX(0);
   }
 }
+@keyframes hash {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+}
 @keyframes nudge {
   50% {
     transform: scale(0.92);
@@ -254,6 +268,47 @@ body {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
+    }
+    /* The log's graph draws down to a line 15% above the bottom of the screen, whatever each row's height. */
+    .graph-row {
+      view-timeline: --row;
+      view-timeline-inset: 0 15%;
+    }
+    .graph-line,
+    .graph-curve,
+    .graph-node {
+      animation: grow-down linear both;
+      animation-timeline: --row;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+    .graph-line {
+      transform-origin: top;
+    }
+    .graph-curve {
+      stroke-dasharray: 1;
+      animation-name: draw;
+      animation-range: entry-crossing calc(0% + 25px) entry-crossing
+        calc(0% + 51px);
+    }
+    .graph-node {
+      animation-name: pop;
+      animation-range: entry-crossing calc(0% + 10px) entry-crossing
+        calc(0% + 40px);
+    }
+    .hash {
+      animation: hash linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    .milestones {
+      view-timeline: --bar;
+    }
+    .milestones > span {
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: --bar;
+      animation-range: cover calc(8% + var(--i) * 2%) cover
+        calc(12% + var(--i) * 2%);
     }
     .scroll-progress {
       display: block;
@@ -287,7 +342,7 @@ body {
   dialog[open]::backdrop {
     animation: fade 0.18s ease-out;
   }
-  .topic[aria-pressed="true"],
+  .topic.lit,
   .btn[aria-pressed="true"] {
     animation: nudge 0.25s ease-out;
   }

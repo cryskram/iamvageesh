@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RESUME, links, sections } from "@/data/site";
 import { toggleTheme } from "./ThemeToggle";
 
@@ -11,40 +11,37 @@ const go = (id: string) => document.getElementById(id)?.scrollIntoView();
 const open = (href: string) =>
   window.open(href, "_blank", "noopener,noreferrer");
 
+const actions: Action[] = [
+  ...sections.map((sec) => ({
+    label: sec.title,
+    hint: "jump",
+    run: () => go(sec.id),
+  })),
+  {
+    label: "Leave me a message",
+    hint: "contact",
+    run: () => {
+      go("contact");
+      document.getElementById("commit-msg")?.focus({ preventScroll: true });
+    },
+  },
+  { label: "Open resume (PDF)", hint: "new tab", run: () => open(RESUME) },
+  ...links.map((l) => ({
+    label: `Open ${l.label}`,
+    hint: l.handle,
+    run: () => open(l.href),
+  })),
+  {
+    label: "Switch light / dark",
+    hint: "theme",
+    run: () => toggleTheme(),
+  },
+];
+
 export default function CommandPalette() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
-
-  const actions: Action[] = useMemo(
-    () => [
-      ...sections.map((sec) => ({
-        label: sec.title,
-        hint: "jump",
-        run: () => go(sec.id),
-      })),
-      {
-        label: "Leave me a message",
-        hint: "contact",
-        run: () => {
-          go("contact");
-          document.getElementById("commit-msg")?.focus({ preventScroll: true });
-        },
-      },
-      { label: "Open resume (PDF)", hint: "new tab", run: () => open(RESUME) },
-      ...links.map((l) => ({
-        label: `Open ${l.label}`,
-        hint: l.handle,
-        run: () => open(l.href),
-      })),
-      {
-        label: "Switch light / dark",
-        hint: "theme",
-        run: () => toggleTheme(),
-      },
-    ],
-    [],
-  );
 
   useEffect(() => {
     document
@@ -116,12 +113,14 @@ export default function CommandPalette() {
             setIndex(0);
           }}
           onKeyDown={(e) => {
-            if (e.key === "ArrowDown")
-              (e.preventDefault(),
-                setIndex((i) => Math.min(i + 1, shown.length - 1)));
-            if (e.key === "ArrowUp")
-              (e.preventDefault(), setIndex((i) => Math.max(i - 1, 0)));
-            if (e.key === "Enter") (e.preventDefault(), runAt(index));
+            const move = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+            if (!move && e.key !== "Enter") return;
+            e.preventDefault();
+            if (move)
+              setIndex((i) =>
+                Math.max(0, Math.min(i + move, shown.length - 1)),
+              );
+            else runAt(index);
           }}
           placeholder="Jump to a section or open a link"
           role="combobox"

@@ -7,7 +7,7 @@ export const roadmap: {
   { id: "M0", title: "Repository, Nix shell, CLI skeleton", status: "done" },
   { id: "M1", title: "vageesh.in on Cloudflare, with DNSSEC", status: "done" },
   { id: "M1.5", title: "Cloudflare as code", status: "now" },
-  { id: "M2", title: "The VM, in Terraform", status: "next" },
+  { id: "M2", title: "The server: a VPS, in Terraform", status: "next" },
   { id: "M3", title: "Tunnel and Traefik ingress", status: "next" },
   { id: "M4", title: "orbit CLI: init, doctor, version", status: "next" },
   { id: "M5", title: "Container lifecycle and health checks", status: "next" },

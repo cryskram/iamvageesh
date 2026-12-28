@@ -57,7 +57,7 @@ function Graph({ i }: { i: number }) {
       {segs.map((s, k) => (
         <span
           key={k}
-          className={`absolute w-[2px] ${LANE_COLOR[s.lane]}`}
+          className={`graph-line absolute w-[2px] ${LANE_COLOR[s.lane]}`}
           style={{
             left: laneX(s.lane) - 1,
             top: s.from === "top" ? 0 : s.from,
@@ -79,13 +79,14 @@ function Graph({ i }: { i: number }) {
                 ? `M${laneX(curve.from)} ${NODE_Y} C${laneX(curve.from)} ${NODE_Y + BEND * 0.7} ${laneX(0)} ${NODE_Y + BEND * 0.3} ${laneX(0)} ${NODE_Y + BEND}`
                 : `M${laneX(curve.from)} ${NODE_Y + BEND} C${laneX(curve.from)} ${NODE_Y + BEND * 0.3} ${laneX(0)} ${NODE_Y + BEND * 0.7} ${laneX(0)} ${NODE_Y}`
             }
-            className={`${LANE_STROKE[curve.from]} fill-none`}
+            pathLength={1}
+            className={`graph-curve ${LANE_STROKE[curve.from]} fill-none`}
             strokeWidth={2}
           />
         </svg>
       )}
       <span
-        className={`absolute rounded-full border-2 transition-transform duration-200 group-hover/row:scale-150 ${
+        className={`graph-node absolute rounded-full border-2 transition-transform duration-200 group-hover/row:scale-150 ${
           head
             ? "border-accent bg-accent ring-accent/30 ring-4"
             : c.kind === "merge"
@@ -274,7 +275,7 @@ export default function Log() {
           return (
             <li
               key={c.id}
-              className={`group/row grid grid-cols-[64px_minmax(0,1fr)] transition-opacity ${dim ? "opacity-25" : ""}`}
+              className={`graph-row group/row grid grid-cols-[64px_minmax(0,1fr)] transition-opacity ${dim ? "opacity-25" : ""}`}
             >
               <Graph i={i} />
               <details

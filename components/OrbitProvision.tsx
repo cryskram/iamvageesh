@@ -2,19 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// A simulated `terraform apply` of Orbit's server: the same seven resources the real
-// configuration declares, named generically. Nothing is provisioned; it all runs in the browser.
+// A simulated `terraform apply` of the server Orbit is planned to run on: one VPS, reached only
+// through Cloudflare. Nothing is provisioned; it all runs in the browser.
 const RESOURCES = [
-  { id: "network", secs: 3 },
-  { id: "subnet", secs: 2 },
-  { id: "router", secs: 4 },
-  { id: "router_interface", secs: 3 },
-  { id: "firewall", secs: 1 },
   { id: "ssh_key", secs: 1 },
-  { id: "vm", secs: 41 },
+  { id: "firewall", secs: 1 },
+  { id: "vps", secs: 41 },
+  { id: "tunnel", secs: 2 },
+  { id: "wildcard_dns", secs: 1 },
 ] as const;
+const TOTAL = RESOURCES.length;
 type Id = (typeof RESOURCES)[number]["id"];
 type Phase = "planned" | "applying" | "up" | "destroying";
+
+function Wire({ on }: { on: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`-my-3 ml-6 h-4 w-0.5 transition-colors duration-500 ${on ? "bg-accent" : "bg-rule"}`}
+    />
+  );
+}
 
 export default function OrbitProvision({ onNext }: { onNext: () => void }) {
   const [phase, setPhase] = useState<Phase>("planned");
@@ -32,14 +40,14 @@ export default function OrbitProvision({ onNext }: { onNext: () => void }) {
     const gap = matchMedia("(prefers-reduced-motion: reduce)").matches
       ? 0
       : 260;
-    const order = destroy ? [...RESOURCES].reverse() : RESOURCES;
+    const order = destroy ? RESOURCES.toReversed() : RESOURCES;
     const steps: (() => void)[] = [
       () =>
         setLines([
           `$ terraform ${destroy ? "destroy" : "apply"} -auto-approve`,
           destroy
-            ? "Plan: 0 to add, 0 to change, 7 to destroy."
-            : "Plan: 7 to add, 0 to change, 0 to destroy.",
+            ? `Plan: 0 to add, 0 to change, ${TOTAL} to destroy.`
+            : `Plan: ${TOTAL} to add, 0 to change, 0 to destroy.`,
         ]),
     ];
     for (const r of order) {
@@ -50,7 +58,7 @@ export default function OrbitProvision({ onNext }: { onNext: () => void }) {
           `${name}: ${destroy ? "Destroying..." : "Creating..."}`,
         ]),
       );
-      if (r.id === "vm" && !destroy)
+      if (r.id === "vps" && !destroy)
         steps.push(() =>
           setLines((l) => [...l, `${name}: Still creating... [20s elapsed]`]),
         );
@@ -74,8 +82,8 @@ export default function OrbitProvision({ onNext }: { onNext: () => void }) {
         ...l,
         "",
         destroy
-          ? "Destroy complete! Resources: 7 destroyed."
-          : "Apply complete! Resources: 7 added, 0 changed, 0 destroyed.",
+          ? `Destroy complete! Resources: ${TOTAL} destroyed.`
+          : `Apply complete! Resources: ${TOTAL} added, 0 changed, 0 destroyed.`,
       ]);
       setPhase(destroy ? "planned" : "up");
     });
@@ -147,11 +155,11 @@ export default function OrbitProvision({ onNext }: { onNext: () => void }) {
 
       <figure
         className="order-first flex flex-col gap-3 text-sm md:order-none"
-        aria-label={`Infrastructure diagram: ${built.size} of 7 resources created`}
+        aria-label={`Infrastructure diagram: ${built.size} of ${TOTAL} resources created`}
       >
         <div className="flex items-center justify-between gap-3 font-mono text-xs">
           <span
-            className={`transition-colors ${on("router") ? "text-ink" : "text-ink-2"}`}
+            className={`transition-colors ${on("wildcard_dns") ? "text-ink" : "text-ink-2"}`}
           >
             internet
           </span>
@@ -165,29 +173,24 @@ export default function OrbitProvision({ onNext }: { onNext: () => void }) {
             </span>
           </span>
         </div>
-        <div className={`${box("router")} self-start px-3 py-1.5`}>router</div>
-        <span
-          aria-hidden="true"
-          className={`-my-3 ml-6 h-4 w-0.5 transition-colors duration-500 ${on("router_interface") ? "bg-accent" : "bg-rule"}`}
-        />
-        <div className={`${box("network")} p-3`}>
-          <p className="mb-2 font-mono text-xs">network</p>
-          <div className={`${box("subnet")} p-3`}>
-            <p className="mb-2 font-mono text-xs">subnet</p>
-            <div className={`${box("firewall")} p-3`}>
-              <p className="mb-2 font-mono text-xs">firewall: egress only</p>
-              <div className="flex flex-wrap items-center gap-2">
-                <div
-                  className={`${box("vm")} flex-1 px-3 py-4 text-center font-semibold ${on("vm") ? "text-accent" : ""}`}
-                >
-                  vm: orbit
-                </div>
-                <div
-                  className={`${box("ssh_key")} px-2 py-1 font-mono text-xs`}
-                >
-                  ssh key
-                </div>
-              </div>
+        <div className={`${box("wildcard_dns")} self-start px-3 py-1.5`}>
+          DNS: *.vageesh.in
+        </div>
+        <Wire on={on("wildcard_dns")} />
+        <div className={`${box("tunnel")} self-start px-3 py-1.5`}>
+          Cloudflare Tunnel
+        </div>
+        <Wire on={on("tunnel")} />
+        <div className={`${box("firewall")} p-3`}>
+          <p className="mb-2 font-mono text-xs">firewall: outbound only</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              className={`${box("vps")} flex-1 px-3 py-6 text-center font-semibold ${on("vps") ? "text-accent" : ""}`}
+            >
+              vps: orbit
+            </div>
+            <div className={`${box("ssh_key")} px-2 py-1 font-mono text-xs`}>
+              ssh key
             </div>
           </div>
         </div>

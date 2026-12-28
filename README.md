@@ -14,7 +14,7 @@ npm run build    # static production build
 
 ## Where things live
 
-- `data/`: the log, projects, jobs, stack and Orbit roadmap, in plain TypeScript. The build fails if the stack lists a tool no job or project uses.
+- `data/`: the log, projects, jobs, stack and Orbit roadmap, in plain TypeScript. The build checks that every tool in the stack is used by a job or project.
 - `components/`: the log graph, the Orbit demos, the stack map, the command palette (`Ctrl K` or `/`) and the contact box.
 - `app/`: the page and its copy, metadata, Open Graph image, icons, sitemap and robots.
 

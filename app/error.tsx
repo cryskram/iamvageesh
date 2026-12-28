@@ -11,10 +11,10 @@ export default function Error({
   return (
     <section className="px-5 py-24 sm:px-8">
       <h1 className="wide text-4xl font-semibold">
-        This page failed to render
+        This page didn&apos;t load
       </h1>
       <p className="text-ink-2 mt-4 text-lg">
-        Try loading it again. If it keeps failing, tell me on{" "}
+        Try once more. If it still doesn&apos;t, tell me on{" "}
         <a
           href={`${links[0].href}/iamvageesh/issues`}
           {...ext}

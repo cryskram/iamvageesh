@@ -32,7 +32,7 @@ function tree(host: string, apps: string[]): Row[] {
     },
     { id: "wild", pre: "  └─ ", label: "*.vageesh.in wildcard" },
     { id: "tunnel", pre: "    └─ ", label: "Cloudflare Tunnel" },
-    { id: "cfd", pre: "      └─ ", label: "cloudflared on the VM" },
+    { id: "cfd", pre: "      └─ ", label: "cloudflared on the VPS" },
     { id: "traefik", pre: "        └─ ", label: "Traefik" },
     ...routers.map((r, i) => ({
       id: `r:${r}`,
