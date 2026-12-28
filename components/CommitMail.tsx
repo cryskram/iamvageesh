@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { email } from "@/data/site";
 
 // Contact as a commit: the message becomes the email's subject. The address is assembled on submit.
+const PLACEHOLDER = "say hi";
+
 export default function CommitMail() {
   const [msg, setMsg] = useState("");
   const [note, setNote] = useState("");
@@ -34,7 +36,10 @@ export default function CommitMail() {
         Leave me a commit
       </label>
       <div className="box bg-paper-2 focus-within:border-link-strong focus-within:ring-link-strong mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 p-2 font-mono text-sm focus-within:ring-1 sm:flex-nowrap">
-        <span className="text-ink-2 flex min-w-0 flex-1 basis-56 items-center pl-1">
+        <span
+          onClick={() => input.current?.focus()}
+          className="text-ink-2 flex min-w-0 flex-1 basis-56 cursor-text items-center pl-1"
+        >
           <span className="shrink-0 whitespace-pre">
             $ git commit -m &quot;
           </span>
@@ -46,11 +51,16 @@ export default function CommitMail() {
               setMsg(e.target.value.slice(0, 120));
               setNote("");
             }}
-            placeholder="say hi"
+            placeholder={PLACEHOLDER}
+            // As wide as its text (monospace, plus the caret), so the closing quote follows what is typed.
+            style={{
+              width: `calc(${msg.length || PLACEHOLDER.length}ch + 2px)`,
+            }}
             autoComplete="off"
             spellCheck={false}
-            className="text-ink-2 placeholder:text-ink-2/60 min-w-0 flex-1 bg-transparent py-1 outline-none focus-visible:outline-none"
+            className="text-ink-2 placeholder:text-ink-2/60 min-w-0 bg-transparent py-1 outline-none focus-visible:outline-none"
           />
+          <span aria-hidden="true">&quot;</span>
         </span>
         <button type="submit" className="btn btn-primary ml-auto font-sans">
           git push
