@@ -53,11 +53,11 @@ function Graph({ i }: { i: number }) {
   const { segs, curve } = geometry(i);
   const head = c.kind === "head";
   return (
-    <div aria-hidden="true" className="relative">
+    <div aria-hidden="true" className="graph relative">
       {segs.map((s, k) => (
         <span
           key={k}
-          className={`graph-line absolute w-[2px] ${LANE_COLOR[s.lane]}`}
+          className={`absolute w-[2px] ${LANE_COLOR[s.lane]}`}
           style={{
             left: laneX(s.lane) - 1,
             top: s.from === "top" ? 0 : s.from,
@@ -79,8 +79,7 @@ function Graph({ i }: { i: number }) {
                 ? `M${laneX(curve.from)} ${NODE_Y} C${laneX(curve.from)} ${NODE_Y + BEND * 0.7} ${laneX(0)} ${NODE_Y + BEND * 0.3} ${laneX(0)} ${NODE_Y + BEND}`
                 : `M${laneX(curve.from)} ${NODE_Y + BEND} C${laneX(curve.from)} ${NODE_Y + BEND * 0.3} ${laneX(0)} ${NODE_Y + BEND * 0.7} ${laneX(0)} ${NODE_Y}`
             }
-            pathLength={1}
-            className={`graph-curve ${LANE_STROKE[curve.from]} fill-none`}
+            className={`${LANE_STROKE[curve.from]} fill-none`}
             strokeWidth={2}
           />
         </svg>
@@ -120,10 +119,11 @@ function Body({ c }: { c: Commit }) {
         </p>
       )}
       {plus.length > 0 && (
-        <ul className="box mt-3 max-w-[70ch] overflow-hidden font-mono text-[13px] leading-relaxed">
-          {plus.map((line) => (
+        <ul className="added box mt-3 max-w-[70ch] overflow-hidden font-mono text-[13px] leading-relaxed">
+          {plus.map((line, i) => (
             <li
               key={line}
+              style={{ "--i": i } as React.CSSProperties}
               className="bg-add text-accent grid grid-cols-[1.6em_1fr] py-0.5 pr-3 pl-2"
             >
               <span>+</span>

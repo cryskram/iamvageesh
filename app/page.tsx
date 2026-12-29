@@ -4,6 +4,7 @@ import Stack from "@/components/Stack";
 import { roadmap } from "@/data/orbit";
 import CommitMail from "@/components/CommitMail";
 import Hero from "@/components/Hero";
+import Motion from "@/components/Motion";
 import { RESUME, ext, links, sections } from "@/data/site";
 import { assertStackIsBacked } from "@/data/stack";
 
@@ -51,6 +52,7 @@ const done = roadmap.filter((m) => m.status === "done").length;
 export default function Home() {
   return (
     <>
+      <Motion />
       <Hero />
 
       <Section

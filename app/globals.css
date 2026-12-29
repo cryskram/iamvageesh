@@ -224,12 +224,12 @@ body {
   animation: rise 0.5s ease-out both;
 }
 
-/* Motion tied to what the visitor does. All of it is skipped for reduced motion (below),
-   and browsers without scroll timelines or ::details-content simply show the static page. */
+/* Motion that plays once. components/Motion.tsx sets data-seen the first time an element is on screen and
+   never removes it, so nothing rewinds. Skipped for print, reduced motion (below) and without JS. */
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px);
   }
 }
 @keyframes progress {
@@ -240,7 +240,17 @@ body {
 @keyframes hash {
   from {
     opacity: 0;
-    transform: translateX(-0.5rem);
+    transform: translateX(-0.75rem);
+  }
+}
+@keyframes trace {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(
+      0 0 -4px 0
+    ); /* a fork's curve can end just below its row */
   }
 }
 @keyframes nudge {
@@ -262,62 +272,52 @@ body {
 .scroll-progress {
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* Ranges are in px, not %: a tall block must not stay faded until most of it is on screen,
-       and opening a row must not fade it again. */
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry-crossing 0px entry-crossing 90px;
-    }
-    /* The log draws down to a line 8% above the bottom of the screen, whatever each row's height.
-       A row's text shares that timeline, so it appears as the graph reaches it. */
-    .graph-row {
-      view-timeline: --row;
-      view-timeline-inset: 0 8%;
-    }
-    .graph-row > details {
-      animation: fade linear both;
-      animation-timeline: --row;
-      animation-range: entry-crossing 0px entry-crossing 50px;
-    }
-    .graph-line,
-    .graph-curve,
-    .graph-node {
-      animation: grow-down linear both;
-      animation-timeline: --row;
-      animation-range: entry-crossing 0% entry-crossing 100%;
-    }
-    .graph-line {
-      transform-origin: top;
-    }
-    .graph-curve {
-      stroke-dasharray: 1;
-      animation-name: draw;
-      animation-range: entry-crossing calc(0% + 25px) entry-crossing
-        calc(0% + 51px);
-    }
-    .graph-node {
-      animation-name: pop;
-      animation-range: entry-crossing calc(0% + 10px) entry-crossing
-        calc(0% + 40px);
-    }
-    .hash {
-      animation: hash linear both;
-      animation-timeline: view();
-      animation-range: entry-crossing 0px entry-crossing 90px;
-    }
-    .milestones {
-      view-timeline: --bar;
-    }
-    .milestones > span {
-      transform-origin: left;
-      animation: progress linear both;
-      animation-timeline: --bar;
-      animation-range: cover calc(5% + var(--i) * 1%) cover
-        calc(8% + var(--i) * 1%);
-    }
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion] {
+    --glide: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-motion] .reveal {
+    animation: reveal 0.6s var(--glide) var(--delay, 0s) both paused;
+  }
+  [data-motion] .hash {
+    animation: hash 0.5s var(--glide) var(--delay, 0s) both paused;
+  }
+  [data-motion] .milestones > span {
+    transform-origin: left;
+    animation: progress 0.25s ease-out calc(0.2s + var(--i) * 70ms) both paused;
+  }
+  /* The log: one line runs down the graph, and each row's node and text arrive as it passes. */
+  [data-motion] .graph {
+    animation: trace var(--dur, 0.1s) linear var(--delay, 0s) both paused;
+  }
+  [data-motion] .graph-node {
+    animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1)
+      calc(var(--delay, 0s) + 20ms) both paused;
+  }
+  [data-motion] .graph-row > details {
+    animation: reveal 0.5s var(--glide) var(--delay, 0s) both paused;
+  }
+  /* Added lines land one by one, the first time an entry is opened. */
+  [data-motion] details[data-opened] .added > li {
+    animation: hop 0.3s ease-out calc(var(--delay, 0s) + 0.1s + var(--i) * 90ms)
+      both;
+  }
+  [data-motion]
+    :is(
+      .reveal[data-seen],
+      .hash[data-seen],
+      .milestones[data-seen] > span,
+      .graph-row[data-seen] :is(.graph, .graph-node),
+      .graph-row[data-seen] > details
+    ) {
+    animation-play-state: running;
+  }
+  [data-motion] [data-seen="now"],
+  [data-motion] [data-seen="now"] :is(.graph, .graph-node, details),
+  [data-motion] .milestones[data-seen="now"] > span {
+    animation: none;
+  }
+  @supports (animation-timeline: scroll()) {
     .scroll-progress {
       display: block;
       position: absolute;
