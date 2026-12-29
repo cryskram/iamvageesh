@@ -3,18 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 
 // Orbit's planned routing rules: explicit DNS records win, the wildcard goes to the
-// Tunnel, and Traefik answers only for registered apps. "commitfm" (moving
-// off Vercel later) and "status" are example apps; "deploying" one here is simulated in the browser.
-type Kind = "vercel" | "dashboard" | "app" | "missing";
+// Tunnel, and Traefik answers only for registered apps. Nightjar is real and
+// stays outside Orbit, on its own tunnel and server (D017 in the orbit repo). "commitfm" (moving off
+// Vercel later) is an example app; "deploying" one here is simulated in the browser.
+type Kind = "vercel" | "nightjar" | "dashboard" | "app" | "missing";
 
-const kindOf = (name: string, apps: string[]): Kind =>
-  name === "" || name === "www"
-    ? "vercel"
-    : name === "orbit"
-      ? "dashboard"
-      : apps.includes(name)
-        ? "app"
-        : "missing";
+const kindOf = (name: string, apps: string[]): Kind => {
+  if (name === "" || name === "www") return "vercel";
+  if (name === "nightjar") return "nightjar";
+  if (name === "orbit") return "dashboard";
+  return apps.includes(name) ? "app" : "missing";
+};
 
 type Row = { id: string; pre: string; label: string; end?: boolean };
 
@@ -23,11 +22,17 @@ function tree(host: string, apps: string[]): Row[] {
   return [
     { id: "host", pre: "", label: `https://${host}` },
     { id: "dns", pre: "└─ ", label: "Cloudflare DNS" },
-    { id: "explicit", pre: "  ├─ ", label: "explicit record" },
+    { id: "explicit", pre: "  ├─ ", label: "explicit records" },
     {
       id: "vercel",
-      pre: "  │ └─ ",
+      pre: "  │ ├─ ",
       label: "Vercel: this website",
+      end: true,
+    },
+    {
+      id: "nightjar",
+      pre: "  │ └─ ",
+      label: "own tunnel: Nightjar",
       end: true,
     },
     { id: "wild", pre: "  └─ ", label: "*.vageesh.in wildcard" },
@@ -50,7 +55,8 @@ function tree(host: string, apps: string[]): Row[] {
 
 function path(kind: Kind, name: string): string[] {
   const edge = ["host", "dns", "wild", "tunnel", "cfd", "traefik"];
-  if (kind === "vercel") return ["host", "dns", "explicit", "vercel"];
+  if (kind === "vercel" || kind === "nightjar")
+    return ["host", "dns", "explicit", kind];
   if (kind === "dashboard") return [...edge, "r:orbit"];
   if (kind === "app") return [...edge, `r:${name}`];
   return [...edge, "r:none"];
@@ -59,6 +65,8 @@ function path(kind: Kind, name: string): string[] {
 function response(kind: Kind, name: string): string[] {
   if (kind === "vercel")
     return ["HTTP/2 200", "server: Vercel", "content-type: text/html"];
+  if (kind === "nightjar")
+    return ["HTTP/2 200", "server: cloudflare", "content-type: text/html"];
   if (kind === "missing")
     // Traefik's real default body when no router matches.
     return [
@@ -80,6 +88,7 @@ const summary = (kind: Kind, host: string, name: string) =>
   `${host}: ${
     {
       vercel: "served by Vercel, this website",
+      nightjar: "Nightjar, on its own tunnel and server",
       dashboard: "the Orbit dashboard",
       app: `the ${name} container`,
       missing: "404, nothing is registered under this name",
@@ -95,11 +104,11 @@ const deploySteps = (n: string) => [
   `remote: live at https://${n}.vageesh.in`,
 ];
 
-const PRESETS = ["www", "orbit", "commitfm", "blog"];
+const PRESETS = ["www", "nightjar", "orbit", "commitfm", "blog"];
 
 export default function OrbitRoute() {
   const [name, setName] = useState("commitfm");
-  const [apps, setApps] = useState(["commitfm", "status"]);
+  const [apps, setApps] = useState(["commitfm"]);
   const [log, setLog] = useState<string[] | null>(null);
   const timers = useRef<number[]>([]);
 
@@ -132,7 +141,7 @@ export default function OrbitRoute() {
         window.setTimeout(
           () => {
             setLog(steps.slice(0, i + 1));
-            // Keep the tree short: the two example apps plus the latest three deploys.
+            // Keep the tree short: the latest five apps.
             if (i === steps.length - 1)
               setApps((a) => [...a.filter((x) => x !== n), n].slice(-5));
           },
@@ -267,8 +276,8 @@ export default function OrbitRoute() {
       </div>
 
       <p className="text-ink-2 border-rule border-t px-3 py-2 text-xs sm:px-4">
-        How routing should work once M3 lands. The server opens no inbound
-        ports.
+        www and nightjar already work this way. The wildcard side is the plan
+        for M3. The server opens no inbound ports.
       </p>
     </div>
   );
