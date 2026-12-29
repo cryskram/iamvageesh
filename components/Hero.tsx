@@ -150,7 +150,7 @@ export default function Hero() {
                 {head ? (
                   <>
                     {row.content}
-                    <p className="mt-4 [&>span]:ml-0">
+                    <p className="mt-4">
                       {row.refs?.map((r) => (
                         <Ref key={r} r={r} />
                       ))}
